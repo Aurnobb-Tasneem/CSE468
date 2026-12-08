@@ -70,3 +70,10 @@ Observations (for review; nothing frozen):
 2. "rickshaw" (385) is intermediate: a familiar word, but rare. "auto rickshaw" (76) is rare, and "cng" is almost absent.
 3. **New proposal:** "microbus" (0) and "covered van" (1) have unfamiliar names but probably familiar appearance (a Toyota HiAce-style van; a box truck). If the appearance proxy confirms this, they fill the "unfamiliar name / familiar appearance" cell with **real** classes, alongside the nonce controls. That would make the 2×2 much stronger.
 4. Caveat: CC3M captions were hypernymized (proper nouns replaced), but common nouns like these are kept. Counts are corpus proxies, not the detectors' actual training data.
+
+## Visual check of RSUD20K train crops (2026-12-09, 6 crops per class, Claude Code)
+A small sample, so these are leads for E5 and the label audit, not findings:
+- "micro bus" crops include vehicles that look like SUVs or sedans. Possible overlap or label noise with "private car".
+- "human hauler" crops include green and yellow legunas, but also white van-like vehicles. Possible overlap with "micro bus".
+- "covered van" = small box trucks; "rickshaw van" = flat pedal cargo carts; "auto rickshaw" = green caged CNGs. These all match the intended meaning.
+- Some crops are night shots (headlights only) or near-copies from consecutive frames. The P2 crop step now filters both (commit after 0f15e8a).
