@@ -51,3 +51,8 @@ OWLv2's image-guided head picks its query object inside the exemplar crop, and a
 
 ## 2026-12-09: Poribohon-BD re-split (PROPOSAL, awaiting the user)
 The official Roboflow splits leak: 46% of test images have a near-duplicate (DINOv2 cos > 0.95) in train or valid. Proposal: pool all 5,205 images, group near-duplicates (single-linkage at 0.95), and make a **group-aware seeded split** (60/20/20 fewshot_pool+train / dev / test), so no duplicate group spans two splits. Report the official-split numbers nowhere. Bicycle (13 test instances) would be dropped from Poribohon-BD, since bicycle is well covered in RSUD20K. The same group-aware procedure would be used for BNVD's split.
+
+## 2026-12-09: User decisions on splits
+- **RSUD20K:** keep the official splits (test locked; val = dev; train = fewshot_pool and supervised training). Truck (29), human hauler (39) and covered van (24) stay, reported with bootstrap CIs and flagged as low-n; BNVD is the main evidence for these classes. *(Decided by the user.)*
+- **Poribohon-BD and BNVD:** group-aware seeded 60/20/20 split (fewshot_pool+train / dev / test). Near-duplicate groups (DINOv2 cos > 0.95, single-linkage) never cross splits. Poribohon-BD's bicycle class is dropped (13 test instances). Poribohon's official splits are not used. *(Decided by the user.)*
+- **Label harmonization** (human hauler = leguna? auto rickshaw = CNG? Van = rickshaw van? MPV = micro bus?): the user asked to see example images first. Pending.
