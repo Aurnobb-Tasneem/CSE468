@@ -48,9 +48,10 @@ def bundle(commit):
 
 def kaggle_user():
     out = sh(["kaggle", "kernels", "list", "--mine", "--page-size", "1", "--csv"]).stdout.splitlines()
-    if len(out) < 2:
+    refs = [l.split("/")[0] for l in out[1:] if "/" in l]  # the CLI puts blank lines between CSV rows
+    if not refs:
         sys.exit("Could not find your Kaggle username; pass --user.")
-    return out[1].split("/")[0]
+    return refs[0]
 
 
 def main():
