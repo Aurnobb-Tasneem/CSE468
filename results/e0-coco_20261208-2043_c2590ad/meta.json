@@ -1,0 +1,101 @@
+{
+ "script": "src/e0_coco.py",
+ "args": {
+  "models": "gdino-tiny,gdino-base,owlv2,yolo-world,yoloe",
+  "n": 50,
+  "seed": 0,
+  "data": "data/coco",
+  "out": "results/e0-coco_20261208-2043_c2590ad"
+ },
+ "image_ids": [
+  1000,
+  11760,
+  35770,
+  58393,
+  59386,
+  69356,
+  89761,
+  91495,
+  95786,
+  97679,
+  135561,
+  135872,
+  143068,
+  181796,
+  192607,
+  206838,
+  231125,
+  236721,
+  245513,
+  247806,
+  269866,
+  290081,
+  295713,
+  301718,
+  310980,
+  314541,
+  319534,
+  339442,
+  343706,
+  368335,
+  379842,
+  386352,
+  402992,
+  415990,
+  424642,
+  453302,
+  456865,
+  457559,
+  464358,
+  471893,
+  481582,
+  489014,
+  499031,
+  509719,
+  526256,
+  530099,
+  537355,
+  546717,
+  562243,
+  579307
+ ],
+ "seconds_per_model": {
+  "gdino-tiny": 114.2,
+  "gdino-base": 136.5,
+  "owlv2": 27.5,
+  "yolo-world": 22.5,
+  "yoloe": 26.1
+ },
+ "checkpoints": {
+  "gdino-tiny": [
+   "IDEA-Research/grounding-dino-tiny",
+   "a2bb814dd30d776dcf7e30523b00659f4f141c71"
+  ],
+  "gdino-base": [
+   "IDEA-Research/grounding-dino-base",
+   "12bdfa3120f3e7ec7b434d90674b3396eccf88eb"
+  ],
+  "owlv2": [
+   "google/owlv2-base-patch16-ensemble",
+   "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+  ],
+  "yolo-world": [
+   "yolov8l-worldv2.pt",
+   null
+  ],
+  "yoloe": [
+   "yoloe-11l-seg.pt",
+   null
+  ]
+ },
+ "python": "3.13.16",
+ "gpu": "Tesla T4",
+ "packages": {
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "transformers": "5.27.0",
+  "ultralytics": "8.4.230",
+  "pycocotools": "2.0.11"
+ },
+ "commit": "c2590ada15827824aceed4208b63f12a4b352ed0"
+}

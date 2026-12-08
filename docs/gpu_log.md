@@ -2,3 +2,4 @@
 
 | Date | Account | Kernel / run id | GPU | Hours | Purpose | Commit |
 |------|---------|-----------------|-----|-------|---------|--------|
+| 2026-12-09 | aurnobb | cse468-e0-coco / e0-coco_20261208-2043_c2590ad | Kaggle GPU | <= 0.13 | e0-coco | c2590ad |

@@ -1,0 +1,6 @@
+model,AP,AP50,n_images,n_preds,status
+gdino-tiny,55.8,69.01,50,15000,ok
+gdino-base,67.56,83.11,50,15000,ok
+owlv2,59.36,77.83,50,15000,ok
+yolo-world,53.48,70.75,50,3820,ok
+yoloe,51.29,68.12,50,3643,ok
