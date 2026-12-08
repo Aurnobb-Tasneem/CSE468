@@ -1,0 +1,49 @@
+[{"stream_name":"stderr","time":21.661823585,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":21.66187211,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":21.661882595,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":21.661886453,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":2342.194668132,"data":"train {'images': 18681, 'instances': 118810}\n"}
+,{"stream_name":"stdout","time":2464.535647196,"data":"val {'images': 1004, 'instances': 7385}\n"}
+,{"stream_name":"stdout","time":2543.249226571,"data":"test {'images': 649, 'instances': 3805}\n"}
+,{"stream_name":"stderr","time":2552.574498825,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":2556.796762932,"data":"\rLoading weights:   0%|          | 0/223 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 223/223 [00:00\u003c00:00, 2894.40it/s]\n"}
+,{"stream_name":"stdout","time":2565.272312619,"data":"embedded 0/20334\n"}
+,{"stream_name":"stdout","time":2762.28832302,"data":"embedded 3200/20334\n"}
+,{"stream_name":"stdout","time":2967.317107534,"data":"embedded 6400/20334\n"}
+,{"stream_name":"stdout","time":3173.297559525,"data":"embedded 9600/20334\n"}
+,{"stream_name":"stdout","time":3380.479321532,"data":"embedded 12800/20334\n"}
+,{"stream_name":"stdout","time":3585.525860672,"data":"embedded 16000/20334\n"}
+,{"stream_name":"stdout","time":3817.285053228,"data":"embedded 19200/20334\n"}
+,{"stream_name":"stdout","time":3886.033351939,"data":"{\n"}
+,{"stream_name":"stdout","time":3886.033391612,"data":" \"dataset\": \"rsud20k\",\n"}
+,{"stream_name":"stdout","time":3886.033397514,"data":" \"root\": \"/kaggle/input/datasets/hasibzunair/rsud20k-bangladesh-road-scene-understanding/rsud20k\",\n"}
+,{"stream_name":"stdout","time":3886.033404005,"data":" \"splits\": {\n"}
+,{"stream_name":"stdout","time":3886.033411571,"data":"  \"train\": {\n"}
+,{"stream_name":"stdout","time":3886.033414516,"data":"   \"images\": 18681,\n"}
+,{"stream_name":"stdout","time":3886.033417485,"data":"   \"instances\": 118810\n"}
+,{"stream_name":"stdout","time":3886.033420421,"data":"  },\n"}
+,{"stream_name":"stdout","time":3886.033425435,"data":"  \"val\": {\n"}
+,{"stream_name":"stdout","time":3886.03342832,"data":"   \"images\": 1004,\n"}
+,{"stream_name":"stdout","time":3886.033431207,"data":"   \"instances\": 7385\n"}
+,{"stream_name":"stdout","time":3886.033434092,"data":"  },\n"}
+,{"stream_name":"stdout","time":3886.033436829,"data":"  \"test\": {\n"}
+,{"stream_name":"stdout","time":3886.033440054,"data":"   \"images\": 649,\n"}
+,{"stream_name":"stdout","time":3886.033460735,"data":"   \"instances\": 3805\n"}
+,{"stream_name":"stdout","time":3886.03346584,"data":"  }\n"}
+,{"stream_name":"stdout","time":3886.03347028,"data":" },\n"}
+,{"stream_name":"stdout","time":3886.033474963,"data":" \"near_duplicate_pairs_cos_gt_0.95\": {\n"}
+,{"stream_name":"stdout","time":3886.033479667,"data":"  \"within_train\": 144310,\n"}
+,{"stream_name":"stdout","time":3886.033483507,"data":"  \"within_val\": 278,\n"}
+,{"stream_name":"stdout","time":3886.033487797,"data":"  \"within_test\": 136\n"}
+,{"stream_name":"stdout","time":3886.033507924,"data":" },\n"}
+,{"stream_name":"stdout","time":3886.033512048,"data":" \"dinov2\": \"facebook/dinov2-base\",\n"}
+,{"stream_name":"stdout","time":3886.033515662,"data":" \"dinov2_revision\": \"f9e44c814b77203eaa57a6bdbbd535f21ede1415\",\n"}
+,{"stream_name":"stdout","time":3886.033519395,"data":" \"commit\": \"78d7480f76bbaa4675ce1db1d0720315f7dee5be\"\n"}
+,{"stream_name":"stdout","time":3886.03352319,"data":"}\n"}
+,{"stream_name":"stderr","time":3893.207771856,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3893.207808612,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3893.439948319,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3893.439984047,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3894.239790969,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3895.18166694,"data":"[NbConvertApp] Writing 289337 bytes to __results__.html\n"}
+]

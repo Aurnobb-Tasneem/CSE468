@@ -62,3 +62,17 @@ Dated entries: what ran, results (with links to result files), interpretation, o
   - The N=50 run was 5–11 AP high on every model, so that sample was easy. At N=500 the three checkable models are within +0.5 to +2.5 AP of their published numbers.
 - **Week 1 exit criterion "E0 matches published numbers" is met.** Details in `docs/e0_reference.md`.
 - GPU used so far: about 0.94 h (upper bound, wall time incl. queueing).
+
+## 2026-12-09 (Week 1, iteration 4): RSUD20K audit
+**What ran:** `src/audit.py` on RSUD20K ([results/audit-rsud20k_20261208-2052_78d7480/](results/audit-rsud20k_20261208-2052_78d7480/), commit 78d7480, ≤1.10 GPU-h wall time). DINOv2-base CLS embeddings for all 20,334 images, cosine > 0.95.
+
+**Results**
+- Images / instances: train 18,681 / 118,810; val 1,004 / 7,385; test 649 / 3,805.
+- **Cross-split near-duplicates: 0.** The official splits do not leak into each other at cos > 0.95.
+- Within-split near-duplicate pairs: train 144,310; val 278; test 136. Single-linkage groups give about 7,936 effectively unique train images (of 18,681), about 830 val (of 1,004) and about 551 test (of 649). **Train is heavily redundant** (it looks like video frames), so few-shot sampling must draw at most one image per duplicate group, or k-shot "examples" will be near-copies.
+- Label checks: 0 degenerate boxes, 0 out-of-bounds boxes, 0 exact duplicate boxes, 0 malformed lines, 0 images without a label file, in every split. (These are format checks only; semantic label errors need a visual check.)
+- Test instances per class: rickshaw 1,129, person 844, motorcycle 509, private car 543, auto rickshaw 228, bicycle 121, micro bus 105, bus 86, rickshaw van 83, pickup truck 65, **human hauler 39, truck 29, covered van 24**.
+
+**Problem (needs the user's decision):** CLAUDE.md §4 says drop or merge classes with fewer than ~50 test instances. Three RSUD20K classes fall below that. Two of them are central to the 2×2: truck (familiar name, unfamiliar appearance) and human hauler/leguna (unfamiliar name, unfamiliar appearance). Options are in `docs/decisions.md`.
+
+**Next steps:** P2 crops and appearance proxy (running); BNVD and Poribohon-BD audits (queued).

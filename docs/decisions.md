@@ -39,3 +39,9 @@ Keeping the official splits makes our numbers directly comparable to the publish
 - **BNVD** on Kaggle is one flat folder (`ODS_New/images`, `ODS_New/labels`, 17,326 images). Its data.yaml mentions train/valid/test, but those folders are not in the upload, so **there are no official splits**. We will create seeded splits (stratified by class where possible) after the audit, then freeze them under `splits/`. Proposed ratio: 60/20/20 for fewshot_pool+train / dev / test.
 - **Poribohon-BD** uses Roboflow's train/valid/test layout. We keep its official splits (valid = dev).
 - `src/yolo_data.py` now detects all three layouts; a self-test on tiny fake datasets passes.
+
+## 2026-12-09: RSUD20K classes below 50 test instances (OPEN, needs the user)
+RSUD20K official test has human hauler 39, truck 29 and covered van 24 instances. Options:
+1. **(Recommended)** Keep RSUD20K's official test for comparability. Report these three classes with bootstrap CIs and flag them as low-n. Make **BNVD** (Truck 3,516, Leguna 1,192 total instances; our own splits) the main evidence for these classes. Pooled cross-dataset numbers are reported only as secondary.
+2. Re-split RSUD20K (pool val+test, or move whole duplicate groups from train into test). This gives more test instances, but loses comparability with published RSUD20K numbers, and moving train images risks near-duplicate leakage.
+3. Drop the three classes from RSUD20K entirely. This loses truck and leguna there.
