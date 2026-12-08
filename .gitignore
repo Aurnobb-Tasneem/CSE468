@@ -19,3 +19,5 @@ kaggle/build/
 # P2 crops come from licensed datasets; share the zip, do not commit it
 results/*/crops/
 .venv-ml/
+p2_kit/
+p2_kit_rsud20k.zip
