@@ -34,3 +34,8 @@ Keeping the official splits makes our numbers directly comparable to the publish
   - Images may be shared across these datasets, so the audit adds a cross-dataset near-duplicate check before any split is frozen.
 - **Cloud:** local only for now. The user will say when to move to the cloud.
 - **P2 writers:** three people. The user and two teammates each write a full P2 set **independently**: no sharing drafts until all three are submitted. Each writer works from **training-split crops only** (CLAUDE.md §E1), so dev and test images are never seen. Descriptions must be name-free and at most 14 CLIP tokens. Analysis: run all three sets, report AP for each writer and the mean, and report the pairwise per-class AP spread as the inter-annotator check (§10.3). Claude does not write P2.
+
+## 2026-12-09: BNVD and Poribohon-BD layouts
+- **BNVD** on Kaggle is one flat folder (`ODS_New/images`, `ODS_New/labels`, 17,326 images). Its data.yaml mentions train/valid/test, but those folders are not in the upload, so **there are no official splits**. We will create seeded splits (stratified by class where possible) after the audit, then freeze them under `splits/`. Proposed ratio: 60/20/20 for fewshot_pool+train / dev / test.
+- **Poribohon-BD** uses Roboflow's train/valid/test layout. We keep its official splits (valid = dev).
+- `src/yolo_data.py` now detects all three layouts; a self-test on tiny fake datasets passes.

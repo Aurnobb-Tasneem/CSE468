@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from yolo_data import find_root, load_yolo
+from yolo_data import find_root, load_yolo, split_dirs
 
 DINO = ("facebook/dinov2-base", None)  # revision recorded in summary.json at run time
 
@@ -37,9 +37,9 @@ def label_checks(coco, root, split):
             n["unknown_class_id"] += 1
         seen[(a["image_id"], a["category_id"], *[round(v) for v in a["bbox"]])] += 1
     n["exact_duplicate_box"] = sum(c - 1 for c in seen.values() if c > 1)
-    labs = {p.stem for p in (Path(root) / "labels" / split).glob("*.txt")}
+    labs = {p.stem for p in split_dirs(Path(root), split)[1].glob("*.txt")}
     n["image_without_label_file"] = sum(Path(i["file_name"]).stem not in labs for i in coco["images"])
-    n["malformed_label_line"] = sum(len(l.split()) != 5 for p in (Path(root) / "labels" / split).glob("*.txt")
+    n["malformed_label_line"] = sum(len(l.split()) != 5 for p in split_dirs(Path(root), split)[1].glob("*.txt")
                                     for l in p.read_text().splitlines() if l.strip())
     return n
 
@@ -76,7 +76,7 @@ def near_dup_pairs(emb, thr=0.95, chunk=2048):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", required=True)
-    ap.add_argument("--splits", default="train,val,test")
+    ap.add_argument("--splits", default="train,val,test", help="use \"\" for a flat dataset with no splits (BNVD)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     out = Path(args.out)
@@ -85,7 +85,7 @@ def main():
 
     counts, checks, all_paths, owner = [], [], [], []
     summary = {"dataset": args.dataset, "root": str(root), "splits": {}}
-    for split in args.splits.split(","):
+    for split in args.splits.split(",") if args.splits else [""]:
         coco = load_yolo(root, split)
         names = {c["id"]: c["name"] for c in coco["categories"]}
         inst = Counter(a["category_id"] for a in coco["annotations"])

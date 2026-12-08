@@ -1,0 +1,40 @@
+split,class,instances,images
+train,person,32884,10323
+train,rickshaw,22694,10514
+train,rickshaw van,2727,2237
+train,auto rickshaw,12509,6588
+train,truck,1506,1381
+train,pickup truck,1035,972
+train,private car,18117,10204
+train,motorcycle,14801,9405
+train,bicycle,2716,2323
+train,bus,5761,4926
+train,micro bus,2977,2674
+train,covered van,628,578
+train,human hauler,455,413
+val,person,1917,566
+val,rickshaw,1587,648
+val,rickshaw van,240,160
+val,auto rickshaw,590,388
+val,truck,65,62
+val,pickup truck,74,66
+val,private car,1420,776
+val,motorcycle,860,550
+val,bicycle,146,135
+val,bus,182,169
+val,micro bus,241,215
+val,covered van,40,38
+val,human hauler,23,22
+test,person,844,365
+test,rickshaw,1129,511
+test,rickshaw van,83,78
+test,auto rickshaw,228,168
+test,truck,29,23
+test,pickup truck,65,65
+test,private car,543,355
+test,motorcycle,509,343
+test,bicycle,121,114
+test,bus,86,66
+test,micro bus,105,105
+test,covered van,24,24
+test,human hauler,39,28
