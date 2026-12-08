@@ -1,0 +1,11 @@
+class,fewshot_pool,dev,test
+(images),3158,1050,997
+bike,930,310,310
+bus,669,224,224
+car,1287,429,429
+cng,863,288,288
+easybike,756,250,251
+leguna,370,126,126
+rickshaw,1396,467,466
+truck,796,267,266
+van,871,291,293
