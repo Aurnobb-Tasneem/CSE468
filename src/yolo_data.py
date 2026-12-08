@@ -62,7 +62,12 @@ def load_yolo(root, split):
             if len(parts) != 5:
                 continue  # counted as malformed by audit.py
             c, cx, cy, bw, bh = int(parts[0]), *map(float, parts[1:])
+            # Clip to the image: 1.3% of BNVD boxes extend past the border (audit, 2026-12-09).
+            x1, y1 = max(0.0, (cx - bw / 2) * w), max(0.0, (cy - bh / 2) * h)
+            x2, y2 = min(float(w), (cx + bw / 2) * w), min(float(h), (cy + bh / 2) * h)
+            if x2 <= x1 or y2 <= y1:
+                continue
             coco["annotations"].append({
                 "id": len(coco["annotations"]), "image_id": img_id, "category_id": c, "iscrowd": 0,
-                "bbox": [(cx - bw / 2) * w, (cy - bh / 2) * h, bw * w, bh * h], "area": bw * w * bh * h})
+                "bbox": [x1, y1, x2 - x1, y2 - y1], "area": (x2 - x1) * (y2 - y1)})
     return coco

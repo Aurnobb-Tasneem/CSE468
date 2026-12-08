@@ -37,10 +37,10 @@ def sh(cmd):
     return subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
 
 
-def bundle(commit):
+def bundle(commit, include=()):
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in sorted((ROOT / "src").rglob("*.py")):
+        for p in sorted((ROOT / "src").rglob("*.py")) + [ROOT / f for f in include]:
             z.write(p, p.relative_to(ROOT).as_posix())
         z.writestr("COMMIT", commit)
     return base64.b64encode(buf.getvalue()).decode()
@@ -60,11 +60,12 @@ def main():
     ap.add_argument("--cmd", required=True, help="command run from the repo root; {run_id} is substituted")
     ap.add_argument("--user", help="Kaggle username (default: read from your own kernel list)")
     ap.add_argument("--datasets", default="", help="comma-separated Kaggle dataset refs to attach")
+    ap.add_argument("--include", default="", help="comma-separated committed repo files to ship with src/ (e.g. audit outputs)")
     ap.add_argument("--cpu", action="store_true", help="no GPU (data prep jobs); saves quota and GPU session slots")
     ap.add_argument("--wait", action="store_true")
     args = ap.parse_args()
 
-    if sh(["git", "status", "--porcelain", "src"]).stdout.strip():
+    if sh(["git", "status", "--porcelain", "src", *[f for f in args.include.split(",") if f]]).stdout.strip():
         sys.exit("src/ has uncommitted changes; commit first so the result can name its commit.")
     commit = sh(["git", "rev-parse", "HEAD"]).stdout.strip()
     run_id = f"{args.name}_{datetime.now(timezone.utc):%Y%m%d-%H%M}_{commit[:7]}"
@@ -74,7 +75,7 @@ def main():
     build = ROOT / "kaggle" / "build" / run_id
     build.mkdir(parents=True)
     cmd = args.cmd.format(run_id=run_id)
-    (build / "run.py").write_text(f"BUNDLE = {bundle(commit)!r}\nPIP = {PIP!r}\nCMD = {cmd!r}\n" + KERNEL)
+    (build / "run.py").write_text(f"BUNDLE = {bundle(commit, [f for f in args.include.split(',') if f])!r}\nPIP = {PIP!r}\nCMD = {cmd!r}\n" + KERNEL)
     (build / "kernel-metadata.json").write_text(json.dumps({
         "id": f"{user}/{slug}", "title": slug, "code_file": "run.py", "language": "python",
         "kernel_type": "script", "is_private": True, "enable_gpu": not args.cpu, "enable_internet": True,
