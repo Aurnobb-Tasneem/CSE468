@@ -1,0 +1,13 @@
+{
+ "dataset": "bangladeshi-native",
+ "source_splits": "",
+ "dups": "results/audit-bnvd_20261208-2158_f7705e1/near_duplicates.csv.gz",
+ "drop": "",
+ "ratios": "0.6,0.2,0.2",
+ "seed": 0,
+ "out": "results/splits-bnvd_20261208-2307_fd2d06b",
+ "n_images": 17326,
+ "n_groups": 15087,
+ "dropped": [],
+ "commit": "fd2d06b20d86a208f5d55a12a2c3c447bf4550a1"
+}
