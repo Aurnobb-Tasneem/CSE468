@@ -25,3 +25,11 @@ RSUD20K ships official train/val/test splits. Proposal:
 - `fewshot_pool` = a seeded sample from official train; the supervised upper bound trains on official train.
 
 Keeping the official splits makes our numbers directly comparable to the published RSUD20K baselines. The split file lists are written to `splits/` once the audit confirms there are no cross-split near-duplicates. If there are, the duplicates are removed from dev and test, and the counts are logged.
+
+## 2026-12-09: User decisions
+- **OWLv2 16-token limit:** the user left this to Claude. Decision: every text prompt in every condition (P0–P6, C1, C2) is capped at **14 CLIP BPE tokens**, so OWLv2 never truncates and all detectors see the same text. `prompts/v1.json` will be checked by a script that rejects longer prompts. Reason: comparisons across detectors stay fair. The cost is that descriptions must be short. Report this in the paper's limitations.
+- **Datasets:** the user chose to use **all three**: RSUD20K (primary), BNVD and Poribohon-BD. Conditions:
+  - BNVD's license is unknown, so it stays out of any public release until that's resolved. We only ever ship conversion scripts, not data.
+  - Poribohon-BD images are stretched to 640×640, so its results are reported separately and flagged as distorted. They are not pooled with the others.
+  - Images may be shared across these datasets, so the audit adds a cross-dataset near-duplicate check before any split is frozen.
+- **Cloud:** local only for now. The user will say when to move to the cloud.
