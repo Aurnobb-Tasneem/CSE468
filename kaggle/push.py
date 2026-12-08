@@ -60,6 +60,7 @@ def main():
     ap.add_argument("--cmd", required=True, help="command run from the repo root; {run_id} is substituted")
     ap.add_argument("--user", help="Kaggle username (default: read from your own kernel list)")
     ap.add_argument("--datasets", default="", help="comma-separated Kaggle dataset refs to attach")
+    ap.add_argument("--cpu", action="store_true", help="no GPU (data prep jobs); saves quota and GPU session slots")
     ap.add_argument("--wait", action="store_true")
     args = ap.parse_args()
 
@@ -76,12 +77,17 @@ def main():
     (build / "run.py").write_text(f"BUNDLE = {bundle(commit)!r}\nPIP = {PIP!r}\nCMD = {cmd!r}\n" + KERNEL)
     (build / "kernel-metadata.json").write_text(json.dumps({
         "id": f"{user}/{slug}", "title": slug, "code_file": "run.py", "language": "python",
-        "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
+        "kernel_type": "script", "is_private": True, "enable_gpu": not args.cpu, "enable_internet": True,
         "dataset_sources": [d for d in args.datasets.split(",") if d], "competition_sources": [], "kernel_sources": []}, indent=1))
-    r = sh(["kaggle", "kernels", "push", "-p", str(build)])
-    print(r.stdout, r.stderr)
-    if r.returncode:
-        sys.exit(1)
+    for attempt in range(25):  # Kaggle allows 2 concurrent GPU sessions; wait for a free slot (up to ~2 h)
+        r = sh(["kaggle", "kernels", "push", "-p", str(build)])
+        print(r.stdout, r.stderr, flush=True)
+        if "session count" not in (r.stdout + r.stderr).lower():
+            break
+        time.sleep(300)
+    # The CLI can report a failed push with exit code 0, so check the text too.
+    if r.returncode or "error" in (r.stdout + r.stderr).lower():
+        sys.exit("push failed")
     print("run_id:", run_id)
     if not args.wait:
         return
@@ -89,9 +95,10 @@ def main():
     t0 = time.time()
     while True:
         time.sleep(60)
-        status = sh(["kaggle", "kernels", "status", f"{user}/{slug}"]).stdout.lower()
-        print(f"{(time.time() - t0) / 60:.0f} min: {status.strip()}", flush=True)
-        if any(s in status for s in ("complete", "error", "cancel")):
+        st = sh(["kaggle", "kernels", "status", f"{user}/{slug}"])
+        status = (st.stdout + st.stderr).lower()
+        print(f"{(time.time() - t0) / 60:.0f} min: {status.strip()[-200:]}", flush=True)
+        if any(s in status for s in ("complete", "error", "cancel", "not found")):
             break
     dest = ROOT / "results" / run_id
     print(sh(["kaggle", "kernels", "output", f"{user}/{slug}", "-p", str(ROOT / "results")]).stdout[-500:])
@@ -100,7 +107,7 @@ def main():
         log.replace(dest / "kaggle.log")
     hours = (time.time() - t0) / 3600  # wall time incl. queueing: an upper bound on GPU time
     with open(ROOT / "docs" / "gpu_log.md", "a", encoding="utf-8") as f:
-        f.write(f"| {datetime.now():%Y-%m-%d} | {user} | {slug} / {run_id} | Kaggle GPU | <= {hours:.2f} "
+        f.write(f"| {datetime.now():%Y-%m-%d} | {user} | {slug} / {run_id} | Kaggle {'CPU' if args.cpu else 'GPU'} | {'0 (CPU)' if args.cpu else f'<= {hours:.2f}'} "
                 f"| {args.name} | {commit[:7]} |\n")
     final = "complete" if "complete" in status else "FAILED"
     print(f"{final}: results in {dest}")
