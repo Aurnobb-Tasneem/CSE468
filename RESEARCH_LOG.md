@@ -55,3 +55,10 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 **Interpretation:** the lexical axis of the 2×2 is measurable and wide, a precondition for H1/H2.
 
 **Next steps:** E0 at N=500, RSUD20K audit, P2 crops (all still running); appearance-familiarity proxy (DINOv2 crop similarity to COCO classes) once a GPU slot is free.
+
+## 2026-12-09 (Week 1, iteration 3, continued): E0 passed
+- E0 at N=500 COCO val2017 images ([results/e0-coco_20261208-2051_faaf4d8/metrics.csv](results/e0-coco_20261208-2051_faaf4d8/metrics.csv), commit faaf4d8, ≤0.81 GPU-h).
+  - AP: GDINO-T 50.92 (published 48.4), GDINO-B 57.98 (56.7, saw COCO), YOLO-World v2-L 46.34 (45.8), OWLv2 48.22 and YOLOE-11L 41.53 (no published COCO AP).
+  - The N=50 run was 5–11 AP high on every model, so that sample was easy. At N=500 the three checkable models are within +0.5 to +2.5 AP of their published numbers.
+- **Week 1 exit criterion "E0 matches published numbers" is met.** Details in `docs/e0_reference.md`.
+- GPU used so far: about 0.94 h (upper bound, wall time incl. queueing).
