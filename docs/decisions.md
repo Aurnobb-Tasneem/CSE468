@@ -17,3 +17,11 @@ Checked with the Kaggle CLI (`kaggle datasets list/files/download -f`). Only cla
 
 **Proposed:** RSUD20K is the primary Bangladesh dataset: largest, published, official splits, clear license, and the only one with a published Grounding DINO baseline (~9 mAP). BNVD is secondary, because it is the only one with easybike, leguna and CNG labelled separately at scale; its license must be resolved first. Poribohon-BD's stretched images distort vehicle shape, which matters for an appearance study, so it is used at most as a sanity check. DhakaAI's licence provenance is unclear.
 **Status:** proposal, awaiting the user's OK.
+
+## 2026-12-09: Proposed split protocol for RSUD20K (proposal, not frozen)
+RSUD20K ships official train/val/test splits. Proposal:
+- `test` = official test (locked until week 6);
+- `dev` = official val;
+- `fewshot_pool` = a seeded sample from official train; the supervised upper bound trains on official train.
+
+Keeping the official splits makes our numbers directly comparable to the published RSUD20K baselines. The split file lists are written to `splits/` once the audit confirms there are no cross-split near-duplicates. If there are, the duplicates are removed from dev and test, and the counts are logged.
