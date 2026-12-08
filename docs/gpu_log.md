@@ -6,3 +6,4 @@
 | 2026-12-09 | aurnobb | cse468-name-freq / name-freq_20261208-2126_575abc5 | Kaggle CPU | 0 (CPU) | name-freq | 575abc5 |
 | 2026-12-09 | aurnobb | cse468-e0-coco / e0-coco_20261208-2051_faaf4d8 | Kaggle GPU | <= 0.81 | e0-coco | faaf4d8 |
 | 2026-12-09 | aurnobb | cse468-audit-rsud20k / audit-rsud20k_20261208-2052_78d7480 | Kaggle GPU | <= 1.10 | audit-rsud20k | 78d7480 |
+| 2026-12-09 | aurnobb | cse468-p2-crops-rsud20k / p2-crops-rsud20k_20261208-2124_0f15e8a | Kaggle CPU | 0 (CPU) | p2-crops-rsud20k | 0f15e8a |

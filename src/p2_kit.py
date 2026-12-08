@@ -1,7 +1,7 @@
 """P2 writing kit: training-split crops for the human writers, and a checker for their files.
 
 1. crops (Kaggle, dataset attached): saves up to N crops per class from the TRAIN split only,
-   one crop per image, short side >= 48 px, plus an empty template.json to fill in.
+   one crop per image, short side >= 48 px, no dark or near-duplicate crops, plus an empty template.json to fill in.
      python src/p2_kit.py crops --dataset rsud20k --out results/{run_id}
 2. check (local): validates a filled template. Each description must be at most 14 CLIP tokens
    (OWLv2's limit, see docs/decisions.md) and must not contain the class's own name or aliases.
@@ -28,9 +28,17 @@ ALIASES = {
 }
 
 
+DARK = 80      # mean grey level (0-255) below which a crop is skipped as too dark
+DUP_COS = 0.90 # DINOv2 cosine at or above which two crops count as near-copies (consecutive video frames)
+
+
 def crops(args):
-    from PIL import Image
+    import torch
+    from PIL import Image, ImageStat
+    from transformers import AutoImageProcessor, AutoModel
     from yolo_data import find_root, load_yolo
+    proc = AutoImageProcessor.from_pretrained("facebook/dinov2-base")
+    model = AutoModel.from_pretrained("facebook/dinov2-base").eval()
     root = find_root(args.dataset)
     coco = load_yolo(root, "train")
     names = {c["id"]: c["name"] for c in coco["categories"]}
@@ -40,10 +48,12 @@ def crops(args):
             by_cls[a["category_id"]].append(a)
     rng = random.Random(args.seed)
     out = Path(args.out)
+    kept_counts, sources = {}, {}
     for cid, anns in sorted(by_cls.items()):
         rng.shuffle(anns)
-        used, d = set(), out / "crops" / names[cid].replace(" ", "_")
+        d = out / "crops" / names[cid].replace(" ", "_")
         d.mkdir(parents=True, exist_ok=True)
+        used, kept = set(), []  # kept: (crop, embedding, file_name)
         for a in anns:
             if a["image_id"] in used:
                 continue
@@ -51,14 +61,25 @@ def crops(args):
             im = coco["images"][a["image_id"]]
             x, y, w, h = a["bbox"]
             pad = 0.1 * max(w, h)  # a little context around the object
-            Image.open(root / im["file_name"]).convert("RGB").crop(
-                (max(0, x - pad), max(0, y - pad), min(im["width"], x + w + pad), min(im["height"], y + h + pad))
-            ).save(d / f"{len(used):02d}.jpg", quality=90)
-            if len(used) == args.per_class:
+            c = Image.open(root / im["file_name"]).convert("RGB").crop(
+                (max(0, x - pad), max(0, y - pad), min(im["width"], x + w + pad), min(im["height"], y + h + pad)))
+            if ImageStat.Stat(c.convert("L")).mean[0] < DARK:
+                continue  # night crops show little but headlights
+            with torch.no_grad():
+                e = torch.nn.functional.normalize(model(**proc(images=c, return_tensors="pt")).last_hidden_state[0, 0], dim=0)
+            if any(float(e @ k[1]) >= DUP_COS for k in kept):
+                continue
+            kept.append((c, e, im["file_name"]))
+            if len(kept) == args.per_class or len(used) > 50 * args.per_class:
                 break
+        for i, (c, _, f) in enumerate(kept, 1):
+            c.save(d / f"{i:02d}.jpg", quality=90)
+            sources[f"{d.name}/{i:02d}.jpg"] = f
+        kept_counts[names[cid]] = len(kept)
     template = {"writer": "YOUR NAME", "dataset": args.dataset, "descriptions": {n: "" for n in names.values()}}
     (out / "template.json").write_text(json.dumps(template, indent=1))
-    print({names[c]: min(len(v), args.per_class) for c, v in by_cls.items()})
+    (out / "crop_sources.json").write_text(json.dumps(sources, indent=1))  # which train image each crop came from
+    print(kept_counts)
 
 
 def check(args):
