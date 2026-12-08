@@ -90,6 +90,24 @@ class OWLv2:
         boxes = torch.stack([(cx - bw / 2), (cy - bh / 2), (cx + bw / 2), (cy + bh / 2)], -1) * side
         return _topk(boxes.numpy(), scores.numpy(), labels.numpy())
 
+    @torch.no_grad()
+    def predict_exemplars(self, image, exemplars):
+        """P7: image-guided detection of ONE class from k exemplar crops (PIL images).
+        Runs OWLv2's image-guided head once per exemplar and averages the logits per box,
+        a simple ensemble that needs no access to model internals. Labels are all 0."""
+        logits, boxes = [], None
+        for ex in exemplars:
+            inputs = self.proc(images=image, query_images=ex, return_tensors="pt").to(DEVICE)
+            out = self.model.image_guided_detection(**inputs)
+            logits.append(out.logits[0, :, 0].cpu())
+            boxes = out.target_pred_boxes[0].cpu()
+        # Image-guided logits are large (up to ~13 seen); float64 keeps sigmoid from tying top scores at 1.0.
+        scores = torch.stack(logits).mean(0).double().sigmoid()
+        side = max(image.size)  # same square padding as predict()
+        cx, cy, bw, bh = boxes.unbind(-1)
+        xyxy = torch.stack([(cx - bw / 2), (cy - bh / 2), (cx + bw / 2), (cy + bh / 2)], -1) * side
+        return _topk(xyxy.numpy(), scores.numpy(), np.zeros(len(scores), dtype=int))
+
 
 class Ultralytics:
     def __init__(self, weights, kind):
