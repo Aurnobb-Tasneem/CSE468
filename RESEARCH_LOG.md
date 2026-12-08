@@ -20,3 +20,22 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - Teammates' GPU quota: how to use it without sharing credentials (see `docs/decisions.md`).
 
 **Next steps:** verify the Bangladesh datasets, then draft the 2×2 assignment.
+
+## 2026-12-09 (Week 1, iteration 2)
+
+**What ran**
+- `src/tokenizer_check.py` (CPU, local) → [results/tokenizer_check/tokens.csv](results/tokenizer_check/tokens.csv). Tokenizers: Grounding DINO's BERT-uncased and OWLv2's CLIP BPE, revisions pinned in the script.
+- Wrote `src/models.py` (wrappers: Grounding DINO T/B, OWLv2, YOLO-World v2-L, YOLOE-11L), `src/e0_coco.py` (E0) and `kaggle/push.py` (bundles src/ + commit hash into a Kaggle kernel, polls, downloads, logs GPU time).
+- Published E0 reference numbers collected in `docs/e0_reference.md`. Only GDINO-T (48.4) and YOLO-World v2-L (45.8) have usable zero-shot COCO references. GDINO-B (56.7) was trained on COCO. OWLv2 and YOLOE have no published COCO AP.
+- E0 pushed to Kaggle (kernel `aurnobb/cse468-e0-coco`). The first push failed because of a username-parsing bug in push.py, fixed in c2590ad.
+
+**Results (tokenizer check)**
+1. **Contradicts the CLAUDE.md expectation:** Grounding DINO's BERT tokenizer does **not** map Bangla to [UNK]. 0 of 11 Bangla strings produced an unknown token. It splits Bangla into single characters (e.g. সিএনজি → স ##ি ##এ ##ন ##জ ##ি, 6 tokens). CLIP BPE (OWLv2, and likely YOLO-World and YOLOE) splits Bangla into raw UTF-8 byte pieces, about 2 tokens per character (সিএনজি → 12 tokens). So H3 should be framed as "tokenized to characters or bytes, with no word-level unit", not "unknown tokens".
+2. **OWLv2's text encoder accepts at most 16 tokens** (model_max_length = 16, including start/end tokens). The Bangla word for motorcycle already takes 19 CLIP tokens. Any P2/P3/P4 description longer than about 14 CLIP tokens will be **truncated** for OWLv2. This is a protocol issue that must be settled before prompts v1 are frozen and before teammates write P2.
+3. "CNG" is a single CLIP token (`cng`), while BERT splits it (`cn ##g`). "easybike" → `easy bike` (CLIP) / `easy ##bi ##ke` (BERT). Sub-token counts of local names are low (1–5), so token count alone will not separate familiar from unfamiliar names. The corpus-frequency and embedding-similarity proxies will be needed.
+
+**Open questions**
+- How to handle OWLv2's 16-token limit: cap all descriptions at about 14 CLIP tokens for every model (fair comparison), or allow longer descriptions and report OWLv2 truncation as a limitation?
+- Bangla spellings in the probe list need a native-speaker check before they become P5 prompts.
+
+**Next steps:** read E0 results; if wrappers match references, start the familiarity proxies and the RSUD20K loader.
