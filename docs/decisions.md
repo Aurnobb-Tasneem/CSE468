@@ -33,3 +33,4 @@ Keeping the official splits makes our numbers directly comparable to the publish
   - Poribohon-BD images are stretched to 640×640, so its results are reported separately and flagged as distorted. They are not pooled with the others.
   - Images may be shared across these datasets, so the audit adds a cross-dataset near-duplicate check before any split is frozen.
 - **Cloud:** local only for now. The user will say when to move to the cloud.
+- **P2 writers:** three people. The user and two teammates each write a full P2 set **independently**: no sharing drafts until all three are submitted. Each writer works from **training-split crops only** (CLAUDE.md §E1), so dev and test images are never seen. Descriptions must be name-free and at most 14 CLIP tokens. Analysis: run all three sets, report AP for each writer and the mean, and report the pairwise per-class AP spread as the inter-annotator check (§10.3). Claude does not write P2.
