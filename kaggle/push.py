@@ -59,6 +59,7 @@ def main():
     ap.add_argument("--name", required=True, help="experiment name; one Kaggle kernel per name, new version per push")
     ap.add_argument("--cmd", required=True, help="command run from the repo root; {run_id} is substituted")
     ap.add_argument("--user", help="Kaggle username (default: read from your own kernel list)")
+    ap.add_argument("--datasets", default="", help="comma-separated Kaggle dataset refs to attach")
     ap.add_argument("--wait", action="store_true")
     args = ap.parse_args()
 
@@ -76,7 +77,7 @@ def main():
     (build / "kernel-metadata.json").write_text(json.dumps({
         "id": f"{user}/{slug}", "title": slug, "code_file": "run.py", "language": "python",
         "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-        "dataset_sources": [], "competition_sources": [], "kernel_sources": []}, indent=1))
+        "dataset_sources": [d for d in args.datasets.split(",") if d], "competition_sources": [], "kernel_sources": []}, indent=1))
     r = sh(["kaggle", "kernels", "push", "-p", str(build)])
     print(r.stdout, r.stderr)
     if r.returncode:
