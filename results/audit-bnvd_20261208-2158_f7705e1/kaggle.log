@@ -1,0 +1,36 @@
+[{"stream_name":"stderr","time":30.92936813,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":30.929442112,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":30.929449878,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":30.929454102,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":2963.899318472,"data":" {'images': 17326, 'instances': 81542}\n"}
+,{"stream_name":"stderr","time":2977.489196374,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":2982.214195143,"data":"\rLoading weights:   0%|          | 0/223 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 223/223 [00:00\u003c00:00, 2756.09it/s]\n"}
+,{"stream_name":"stdout","time":2996.781444489,"data":"embedded 0/17326\n"}
+,{"stream_name":"stdout","time":3189.246123779,"data":"embedded 3200/17326\n"}
+,{"stream_name":"stdout","time":3348.972443232,"data":"embedded 6400/17326\n"}
+,{"stream_name":"stdout","time":3502.801522013,"data":"embedded 9600/17326\n"}
+,{"stream_name":"stdout","time":3658.271335158,"data":"embedded 12800/17326\n"}
+,{"stream_name":"stdout","time":3844.441494379,"data":"embedded 16000/17326\n"}
+,{"stream_name":"stdout","time":3927.350994404,"data":"{\n"}
+,{"stream_name":"stdout","time":3927.351046787,"data":" \"dataset\": \"bangladeshi-native\",\n"}
+,{"stream_name":"stdout","time":3927.35105296,"data":" \"root\": \"/kaggle/input/datasets/sahabipin/bangladeshi-native-vehicle-dataset/ODS_New\",\n"}
+,{"stream_name":"stdout","time":3927.351057798,"data":" \"splits\": {\n"}
+,{"stream_name":"stdout","time":3927.351062051,"data":"  \"\": {\n"}
+,{"stream_name":"stdout","time":3927.351068163,"data":"   \"images\": 17326,\n"}
+,{"stream_name":"stdout","time":3927.35107618,"data":"   \"instances\": 81542\n"}
+,{"stream_name":"stdout","time":3927.351079514,"data":"  }\n"}
+,{"stream_name":"stdout","time":3927.351082399,"data":" },\n"}
+,{"stream_name":"stdout","time":3927.351085181,"data":" \"near_duplicate_pairs_cos_gt_0.95\": {\n"}
+,{"stream_name":"stdout","time":3927.351088408,"data":"  \"within_\": 5590\n"}
+,{"stream_name":"stdout","time":3927.351091234,"data":" },\n"}
+,{"stream_name":"stdout","time":3927.351094111,"data":" \"dinov2\": \"facebook/dinov2-base\",\n"}
+,{"stream_name":"stdout","time":3927.351096896,"data":" \"dinov2_revision\": \"f9e44c814b77203eaa57a6bdbbd535f21ede1415\",\n"}
+,{"stream_name":"stdout","time":3927.351099898,"data":" \"commit\": \"f7705e10adf55c307d4176b278a9da3b80eb9437\"\n"}
+,{"stream_name":"stdout","time":3927.351102712,"data":"}\n"}
+,{"stream_name":"stderr","time":3940.046703018,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3940.046746061,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3940.508389057,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3940.508426497,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3941.605242387,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3943.090320471,"data":"[NbConvertApp] Writing 298717 bytes to __results__.html\n"}
+]

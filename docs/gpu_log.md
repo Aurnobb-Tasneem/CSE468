@@ -9,3 +9,4 @@
 | 2026-12-09 | aurnobb | cse468-p2-crops-rsud20k / p2-crops-rsud20k_20261208-2124_0f15e8a | Kaggle CPU | 0 (CPU) | p2-crops-rsud20k | 0f15e8a |
 | 2026-12-09 | aurnobb | cse468-appearance-rsud20k / appearance-rsud20k_20261208-2133_9a3a8c0 | Kaggle GPU | <= 0.79 | appearance-rsud20k | 9a3a8c0 |
 | 2026-12-09 | aurnobb | cse468-audit-poribohon / audit-poribohon_20261208-2159_f7705e1 | Kaggle GPU | <= 0.49 | audit-poribohon | f7705e1 |
+| 2026-12-09 | aurnobb | cse468-audit-bnvd / audit-bnvd_20261208-2158_f7705e1 | Kaggle GPU | <= 1.11 | audit-bnvd | f7705e1 |

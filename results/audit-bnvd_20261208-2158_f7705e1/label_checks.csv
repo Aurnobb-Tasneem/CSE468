@@ -1,0 +1,5 @@
+split,check,count
+,out_of_bounds,1046
+,exact_duplicate_box,0
+,image_without_label_file,0
+,malformed_label_line,0

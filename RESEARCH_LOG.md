@@ -102,3 +102,14 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - Test instances per class: car 259, rickshaw 256, bike 179, cng 150, van 142, truck 129, easybike 123, bus 105, leguna 63, **bicycle 13** (below 50).
 
 **Interpretation:** Poribohon-BD's Roboflow splits cannot be used as-is. Leakage inflates the supervised upper bound and few-shot results, and dev/test overlap would let prompt tuning on dev leak into test. Proposal in `docs/decisions.md`: a group-aware re-split.
+
+## 2026-12-09 (Week 1, iteration 8): BNVD audit
+**What ran:** `src/audit.py` on BNVD ([results/audit-bnvd_20261208-2158_f7705e1/](results/audit-bnvd_20261208-2158_f7705e1/), commit f7705e1, ≤1.11 GPU-h).
+
+**Results**
+- 17,326 images and 81,542 boxes. **This matches BNVD's own AnnotationsDetails.txt exactly**, an independent check that the loader reads this layout correctly.
+- Instances: Rickshaw 11,459; Car 10,617; Pedestrian 10,581; CNG 10,526; Motorbike 7,687; Bus 6,093; Easybike 4,085; Truck 3,516; MPV 3,177; Bicycle 3,094; Van 2,716; Pickup 2,091; PowerTiller 1,409; Leguna 1,192; ShoppingVan 1,150; Bhotbhoti 1,077; Wheelbarrow 1,072.
+- Near-duplicates: 5,590 pairs; 2,979 images in 740 groups, so about 15,087 effectively unique images. Much less redundant than RSUD20K's train split.
+- Label checks: **1,046 boxes (1.3%) extend more than 1 px outside the image**; 0 duplicate boxes, 0 malformed lines. Out-of-bounds boxes will be clipped to the image in the loader (logged in decisions.md).
+
+**Interpretation:** BNVD's 20% test split will hold roughly 240 Leguna and 700 Truck instances, well above 50. That supports the user's decision to make BNVD the main evidence for the classes RSUD20K is short on.
