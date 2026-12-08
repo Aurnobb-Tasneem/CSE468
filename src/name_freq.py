@@ -1,7 +1,7 @@
 """Name-familiarity proxy 1: how often each candidate class name appears in public image captions.
 
 Corpora: COCO captions (train2017) and Conceptual Captions 3M (train, Hugging Face parquet).
-Counts are whole-word, case-insensitive, and reported per million captions. A name that is rare
+Counts are whole-word (plural -s/-es included), case-insensitive, and reported per million captions. A name that is rare
 in captions is one the text encoders have likely seen little of (cf. Parashar et al. 2024).
 
 Run (Kaggle CPU):  python src/name_freq.py --out results/{run_id}
@@ -36,7 +36,7 @@ TERMS = [
 
 def count(captions, terms):
     caps = captions.str.lower()
-    return {t: int(caps.str.contains(rf"(?<![\w-]){re.escape(t)}(?![\w-])", regex=True).sum()) for t in terms}
+    return {t: int(caps.str.contains(rf"(?<![\w-]){re.escape(t)}(?:e?s)?(?![\w-])", regex=True).sum()) for t in terms}
 
 
 def main():
