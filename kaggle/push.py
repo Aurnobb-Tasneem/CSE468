@@ -103,7 +103,8 @@ def main():
     dest = ROOT / "results" / run_id
     print(sh(["kaggle", "kernels", "output", f"{user}/{slug}", "-p", str(ROOT / "results")]).stdout[-500:])
     dest.mkdir(exist_ok=True)
-    for log in (ROOT / "results").glob("*.log"):  # the kernel's stdout/stderr log
+    log = ROOT / "results" / f"{slug}.log"  # the kernel's stdout/stderr log
+    if log.exists():
         log.replace(dest / "kaggle.log")
     hours = (time.time() - t0) / 3600  # wall time incl. queueing: an upper bound on GPU time
     with open(ROOT / "docs" / "gpu_log.md", "a", encoding="utf-8") as f:
