@@ -29,7 +29,7 @@ ALIASES = {
 
 
 DARK = 80      # mean grey level (0-255) below which a crop is skipped as too dark
-DUP_COS = 0.90 # DINOv2 cosine at or above which two crops count as near-copies (consecutive video frames)
+DUP_COS = 0.78 # DINOv2 cosine at or above which crops count as near-copies; calibrated 2026-12-09: same-vehicle pairs scored 0.79-0.96, different vehicles up to 0.81
 
 
 def crops(args):
