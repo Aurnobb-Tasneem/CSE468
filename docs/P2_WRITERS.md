@@ -19,5 +19,5 @@ Example (not a real class answer): `small green three-wheeled vehicle with a met
    ```powershell
    $env:PYTHONPATH="src"; .venv-ml\Scripts\python src\p2_kit.py check path\to\yourname.json
    ```
-   Fix anything marked FAIL and re-run until it says "all descriptions pass".
+   Fix anything marked FAIL and re-run until it says "all descriptions pass". No repo on your machine? Send the file to the group lead, who runs the check and tells you what to fix (without showing you other writers' files).
 4. Send your file to the group lead **only**. It will be stored in `prompts/p2_drafts/` after all three are in.
