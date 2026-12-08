@@ -40,7 +40,7 @@ def crops(args):
     proc = AutoImageProcessor.from_pretrained("facebook/dinov2-base")
     model = AutoModel.from_pretrained("facebook/dinov2-base").eval()
     root = find_root(args.dataset)
-    coco = load_yolo(root, "train")
+    coco = load_yolo(root, args.split)
     names = {c["id"]: c["name"] for c in coco["categories"]}
     by_cls = defaultdict(list)
     for a in coco["annotations"]:
@@ -104,6 +104,7 @@ if __name__ == "__main__":
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("crops")
     c.add_argument("--dataset", required=True)
+    c.add_argument("--split", default="train", help="\"\" for a flat dataset with no splits (BNVD)")
     c.add_argument("--per-class", type=int, default=12)
     c.add_argument("--seed", type=int, default=0)
     c.add_argument("--out", required=True)
