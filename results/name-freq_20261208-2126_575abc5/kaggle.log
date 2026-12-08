@@ -1,0 +1,52 @@
+[{"stream_name":"stderr","time":30.022236439,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":30.022304029,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":30.022313273,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":30.022318383,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":40.235647708,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":88.450293124,"data":"coco_captions_train2017 591753\n"}
+,{"stream_name":"stdout","time":308.526645009,"data":"cc3m_train 3318333\n"}
+,{"stream_name":"stdout","time":308.697128681,"data":"corpus          cc3m_train  coco_captions_train2017\n"}
+,{"stream_name":"stdout","time":308.697168726,"data":"term                                               \n"}
+,{"stream_name":"stdout","time":308.697174677,"data":"auto rickshaw        22.90                     1.69\n"}
+,{"stream_name":"stdout","time":308.697178339,"data":"autorickshaw          0.00                     0.00\n"}
+,{"stream_name":"stdout","time":308.697181851,"data":"baby taxi             0.00                     0.00\n"}
+,{"stream_name":"stdout","time":308.697186402,"data":"bhotbhoti             0.00                     0.00\n"}
+,{"stream_name":"stdout","time":308.697190903,"data":"bicycle            2028.73                  5196.42\n"}
+,{"stream_name":"stdout","time":308.697196046,"data":"blicket               0.00                     0.00\n"}
+,{"stream_name":"stdout","time":308.697200481,"data":"bus                2056.15                 22860.89\n"}
+,{"stream_name":"stdout","time":308.697205686,"data":"car               16196.08                 19403.37\n"}
+,{"stream_name":"stdout","time":308.697210443,"data":"cng                   0.90                     0.00\n"}
+,{"stream_name":"stdout","time":308.69721562,"data":"covered van           0.30                     1.69\n"}
+,{"stream_name":"stdout","time":308.6972203,"data":"cycle rickshaw        0.00                     1.69\n"}
+,{"stream_name":"stdout","time":308.697225041,"data":"dax                   0.00                     0.00\n"}
+,{"stream_name":"stdout","time":308.697229827,"data":"e-rickshaw            0.00                     0.00\n"}
+,{"stream_name":"stdout","time":308.697234827,"data":"easy bike             0.30                     0.00\n"}
+,{"stream_name":"stdout","time":308.697239179,"data":"easybike              0.00                     0.00\n"}
+,{"stream_name":"stdout","time":308.697243749,"data":"human hauler          0.00                     0.00\n"}
+,{"stream_name":"stdout","time":308.697322247,"data":"leguna                0.00                     0.00\n"}
+,{"stream_name":"stdout","time":308.697331498,"data":"lorry                84.98                    15.21\n"}
+,{"stream_name":"stdout","time":308.697336252,"data":"micro bus             0.00                     1.69\n"}
+,{"stream_name":"stdout","time":308.697340985,"data":"microbus              0.00                     0.00\n"}
+,{"stream_name":"stdout","time":308.69734566,"data":"minibus              16.57                     3.38\n"}
+,{"stream_name":"stdout","time":308.697350418,"data":"motorbike           195.88                   496.83\n"}
+,{"stream_name":"stdout","time":308.697374799,"data":"motorcycle         1456.45                 16199.33\n"}
+,{"stream_name":"stdout","time":308.697379422,"data":"nosimon               0.00                     0.00\n"}
+,{"stream_name":"stdout","time":308.697388504,"data":"person            97239.79                 42032.74\n"}
+,{"stream_name":"stdout","time":308.697392586,"data":"pickup              222.40                   632.02\n"}
+,{"stream_name":"stdout","time":308.697396329,"data":"pickup truck        150.38                   544.15\n"}
+,{"stream_name":"stdout","time":308.697400177,"data":"power tiller          0.00                     0.00\n"}
+,{"stream_name":"stdout","time":308.697403918,"data":"rickshaw            116.02                    20.28\n"}
+,{"stream_name":"stdout","time":308.697407755,"data":"rickshaw van          0.00                     0.00\n"}
+,{"stream_name":"stdout","time":308.69741145,"data":"shopping van          0.00                     0.00\n"}
+,{"stream_name":"stdout","time":308.697415278,"data":"tempo                 0.30                     0.00\n"}
+,{"stream_name":"stdout","time":308.697419444,"data":"truck              2416.27                 14051.47\n"}
+,{"stream_name":"stdout","time":308.697423244,"data":"tuk tuk               0.90                     1.69\n"}
+,{"stream_name":"stdout","time":308.697427244,"data":"van                 610.85                  1199.82\n"}
+,{"stream_name":"stdout","time":308.697431058,"data":"wheelbarrow         124.46                    21.97\n"}
+,{"stream_name":"stderr","time":312.114880867,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":312.114919875,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":312.529113212,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":312.529144838,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":313.776838846,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":315.148561166,"data":"[NbConvertApp] Writing 294631 bytes to __results__.html\n"}
+]

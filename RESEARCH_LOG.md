@@ -39,3 +39,19 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - Bangla spellings in the probe list need a native-speaker check before they become P5 prompts.
 
 **Next steps:** read E0 results; if wrappers match references, start the familiarity proxies and the RSUD20K loader.
+
+## 2026-12-09 (Week 1, iteration 3)
+
+**What ran**
+- `src/name_freq.py` on a Kaggle CPU kernel → [results/name-freq_20261208-2126_575abc5/name_freq.csv](results/name-freq_20261208-2126_575abc5/name_freq.csv). Table and observations in `docs/class_taxonomy.md`.
+- First novelty check → `docs/related_work.md`. No high overlap. It also found that CLAUDE.md misstates RSUD20K's ~9 mAP (pseudo-label training, not zero-shot) and DhakaSense (no OVD experiments).
+- `kaggle/push.py` hardened: CPU mode, waits for a free GPU slot (Kaggle allows 2 concurrent GPU sessions), detects failed pushes.
+- P2 writing kit (`src/p2_kit.py`): training-split crops plus a checker (≤14 CLIP tokens, no own-name words); self-tested.
+
+**Results**
+- Caption frequency separates names sharply. Familiar names: car 53,744, bus 6,823, motorcycle 4,833 in CC3M. Local names: cng 3, leguna 0, easybike 0, human hauler 0, the same as the nonce words.
+- "microbus" (0) and "covered van" (1) are unfamiliar names for vehicles that may look globally familiar. They are candidates for the unfamiliar-name / familiar-appearance cell (pending the appearance proxy).
+
+**Interpretation:** the lexical axis of the 2×2 is measurable and wide, a precondition for H1/H2.
+
+**Next steps:** E0 at N=500, RSUD20K audit, P2 crops (all still running); appearance-familiarity proxy (DINOv2 crop similarity to COCO classes) once a GPU slot is free.

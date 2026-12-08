@@ -39,3 +39,34 @@ Open points for review:
 1. Should **covered van** sit under unfamiliar name? Its words are English, but the meaning ("box truck") is local. The text-encoder similarity proxy should decide this.
 2. Should **pickup** and **microbus** be familiar/familiar? They are mostly Japanese imports that look like their global counterparts. The crop-similarity proxy should decide this.
 3. Should **easybike** be kept separate from CNG? RSUD20K may not separate them. If not, easybike can only be evaluated on BNVD.
+
+## Measured name familiarity, proxy 1: caption frequency (2026-12-09)
+Source: [results/name-freq_20261208-2126_575abc5/name_freq.csv](results/name-freq_20261208-2126_575abc5/name_freq.csv). Whole-word counts, plurals included. CC3M train: 3,318,333 captions; COCO captions train2017: 591,753.
+
+| Term | CC3M count | COCO count |
+|---|---|---|
+| person | 322,674 | 24,873 |
+| car | 53,744 | 11,482 |
+| truck | 8,018 | 8,315 |
+| bus | 6,823 | 13,528 |
+| bicycle | 6,732 | 3,075 |
+| motorcycle | 4,833 | 9,586 |
+| pickup truck | 499 | 322 |
+| rickshaw | 385 | 12 |
+| auto rickshaw | 76 | 1 |
+| minibus | 55 | 2 |
+| cng | 3 | 0 |
+| covered van | 1 | 1 |
+| easybike / easy bike | 0 / 1 | 0 / 0 |
+| microbus / micro bus | 0 / 0 | 0 / 1 |
+| leguna | 0 | 0 |
+| human hauler | 0 | 0 |
+| bhotbhoti | 0 | 0 |
+| rickshaw van | 0 | 0 |
+| blicket, dax (nonce) | 0 | 0 |
+
+Observations (for review; nothing frozen):
+1. The name axis is real and large. Familiar names occur thousands of times; the local names occur 0–3 times, the same as the nonce controls.
+2. "rickshaw" (385) is intermediate: a familiar word, but rare. "auto rickshaw" (76) is rare, and "cng" is almost absent.
+3. **New proposal:** "microbus" (0) and "covered van" (1) have unfamiliar names but probably familiar appearance (a Toyota HiAce-style van; a box truck). If the appearance proxy confirms this, they fill the "unfamiliar name / familiar appearance" cell with **real** classes, alongside the nonce controls. That would make the 2×2 much stronger.
+4. Caveat: CC3M captions were hypernymized (proper nouns replaced), but common nouns like these are kept. Counts are corpus proxies, not the detectors' actual training data.
