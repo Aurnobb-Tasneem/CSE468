@@ -1,0 +1,15 @@
+{
+ "dataset": "poribohon",
+ "source_splits": "train,valid,test",
+ "dups": "results/audit-poribohon_20261208-2159_f7705e1/near_duplicates.csv.gz",
+ "drop": "bicycle",
+ "ratios": "0.6,0.2,0.2",
+ "seed": 0,
+ "out": "results/splits-poribohon_20261208-2307_fd2d06b",
+ "n_images": 5205,
+ "n_groups": 3906,
+ "dropped": [
+  "bicycle"
+ ],
+ "commit": "fd2d06b20d86a208f5d55a12a2c3c447bf4550a1"
+}

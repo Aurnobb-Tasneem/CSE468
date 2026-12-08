@@ -1,0 +1,23 @@
+[{"stream_name":"stderr","time":25.443051403,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":25.443172531,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":25.443180433,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":25.443184992,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":445.855611624,"data":"class,fewshot_pool,dev,test\n"}
+,{"stream_name":"stdout","time":445.855646714,"data":"(images),3158,1050,997\n"}
+,{"stream_name":"stdout","time":445.855652773,"data":"bike,930,310,310\n"}
+,{"stream_name":"stdout","time":445.855657595,"data":"bus,669,224,224\n"}
+,{"stream_name":"stdout","time":445.855662311,"data":"car,1287,429,429\n"}
+,{"stream_name":"stdout","time":445.855666864,"data":"cng,863,288,288\n"}
+,{"stream_name":"stdout","time":445.855672296,"data":"easybike,756,250,251\n"}
+,{"stream_name":"stdout","time":445.855677149,"data":"leguna,370,126,126\n"}
+,{"stream_name":"stdout","time":445.855681986,"data":"rickshaw,1396,467,466\n"}
+,{"stream_name":"stdout","time":445.85568728,"data":"truck,796,267,266\n"}
+,{"stream_name":"stdout","time":445.855692143,"data":"van,871,291,293\n"}
+,{"stream_name":"stdout","time":445.855696811,"data":"\n"}
+,{"stream_name":"stderr","time":448.679529949,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":448.679585539,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":448.962544489,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":448.962575511,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":450.013562613,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":451.129091942,"data":"[NbConvertApp] Writing 392212 bytes to __results__.html\n"}
+]
