@@ -113,3 +113,8 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - Label checks: **1,046 boxes (1.3%) extend more than 1 px outside the image**; 0 duplicate boxes, 0 malformed lines. Out-of-bounds boxes will be clipped to the image in the loader (logged in decisions.md).
 
 **Interpretation:** BNVD's 20% test split will hold roughly 240 Leguna and 700 Truck instances, well above 50. That supports the user's decision to make BNVD the main evidence for the classes RSUD20K is short on.
+
+## 2026-12-09 (Week 1, iteration 9): splits, statistics code, P2 kit
+- **Statistics code** `src/evaluate.py`: per-class AP, image-level bootstrap 95% CIs, paired bootstrap tests. Self-test `tests/test_evaluate.py`: our AP equals pycocotools' AP exactly on synthetic data (46.962 vs 46.962), and CIs and paired tests behave as expected.
+- **Splits frozen:** Poribohon-BD group-aware 60/20/20 (`splits/poribohon/`; ≥126 test instances per class; no duplicate group spans splits, asserted in code). RSUD20K uses its official splits. BNVD is still running.
+- **P2 kit shipped to the user** (`p2_kit/p2_kit_rsud20k.zip`, gitignored): 12 RSUD20K training crops per class (dark crops and DINOv2 near-copies filtered), `template.json` and `docs/P2_WRITERS.md`. One glare crop (auto rickshaw) still slipped past the darkness filter; writers can ignore it.
