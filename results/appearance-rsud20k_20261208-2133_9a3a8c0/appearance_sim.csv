@@ -1,0 +1,27 @@
+encoder,class,n_crops,mean_max_cos,std_max_cos,nearest_coco,nearest_share
+dinov2,rickshaw,200,0.2721,0.0751,bicycle,0.435
+dinov2,motorcycle,200,0.5291,0.1118,motorcycle,0.875
+dinov2,private car,200,0.3975,0.0686,car,0.945
+dinov2,bicycle,200,0.5074,0.103,bicycle,0.9
+dinov2,auto rickshaw,200,0.3246,0.0668,truck,0.605
+dinov2,pickup truck,200,0.3694,0.0578,truck,0.76
+dinov2,rickshaw van,200,0.3336,0.0827,bicycle,0.58
+dinov2,person,200,0.3175,0.0735,handbag,0.305
+dinov2,bus,200,0.4101,0.0856,bus,0.82
+dinov2,micro bus,200,0.3736,0.0806,car,0.85
+dinov2,truck,200,0.3646,0.0553,truck,0.95
+dinov2,human hauler,200,0.3532,0.0602,truck,0.7
+dinov2,covered van,200,0.3713,0.0684,truck,0.7
+clip,rickshaw,200,0.7349,0.046,bicycle,0.305
+clip,motorcycle,200,0.7773,0.039,motorcycle,0.81
+clip,private car,200,0.7536,0.0466,car,0.935
+clip,bicycle,200,0.7962,0.0361,bicycle,0.78
+clip,auto rickshaw,200,0.7271,0.0487,truck,0.545
+clip,pickup truck,200,0.7285,0.0517,truck,0.82
+clip,rickshaw van,200,0.7524,0.0418,bicycle,0.355
+clip,person,200,0.7606,0.0467,handbag,0.6
+clip,bus,200,0.7247,0.0435,bus,0.77
+clip,micro bus,200,0.7362,0.0531,car,0.715
+clip,truck,200,0.6851,0.0593,truck,0.715
+clip,human hauler,200,0.7213,0.0427,bus,0.59
+clip,covered van,200,0.7201,0.055,truck,0.78

@@ -77,3 +77,31 @@ A small sample, so these are leads for E5 and the label audit, not findings:
 - "human hauler" crops include green and yellow legunas, but also white van-like vehicles. Possible overlap with "micro bus".
 - "covered van" = small box trucks; "rickshaw van" = flat pedal cargo carts; "auto rickshaw" = green caged CNGs. These all match the intended meaning.
 - Some crops are night shots (headlights only) or near-copies from consecutive frames. The P2 crop step now filters both (commit after 0f15e8a).
+
+## Measured appearance familiarity, proxy v1: crop similarity to COCO prototypes (2026-12-09)
+Source: [results/appearance-rsud20k_20261208-2133_9a3a8c0/appearance_sim.csv](results/appearance-rsud20k_20261208-2133_9a3a8c0/appearance_sim.csv). 200 RSUD20K train crops per class vs mean embeddings of 50 COCO val2017 crops per class. Mean of each crop's max cosine to any COCO prototype.
+
+| Class | DINOv2 | CLIP | Nearest COCO class (DINOv2, share of crops) |
+|---|---|---|---|
+| rickshaw | 0.272 | 0.735 | bicycle (44%) |
+| person | 0.318 | 0.761 | handbag (31%) |
+| auto rickshaw (CNG) | 0.325 | 0.727 | truck (61%) |
+| rickshaw van | 0.334 | 0.752 | bicycle (58%) |
+| human hauler (leguna) | 0.353 | 0.721 | truck (70%) |
+| truck | 0.365 | 0.685 | truck (95%) |
+| pickup truck | 0.369 | 0.729 | truck (76%) |
+| covered van | 0.371 | 0.720 | truck (70%) |
+| micro bus | 0.374 | 0.736 | car (85%) |
+| private car | 0.398 | 0.754 | car (95%) |
+| bus | 0.410 | 0.725 | bus (82%) |
+| bicycle | 0.507 | 0.796 | bicycle (90%) |
+| motorcycle | 0.529 | 0.777 | motorcycle (88%) |
+
+**Verdict: proxy v1 is NOT reliable enough to place classes on the appearance axis.**
+- The two encoders barely agree: Spearman ρ = 0.27 (p = 0.36, n = 13); ρ = 0.43 (p = 0.16) without person.
+- DINOv2 ranks the local vehicles (rickshaw, CNG, rickshaw van, leguna) as least COCO-like, matching intuition. CLIP's range is compressed (0.69–0.80) and puts truck lowest.
+- "person → handbag" shows that mean prototypes are a weak reference for broad classes.
+- Absolute values are low even for car (0.40), so domain shift (camera, blur, small distant crops) is mixed in with appearance novelty.
+- microbus and covered van sit mid-range (0.37), so the proposal to put them in the "familiar appearance" cell is **not supported yet**.
+
+**Planned v2 (to do before the freeze):** kNN similarity instead of mean prototypes; a within-dataset baseline (score each class relative to RSUD20K car/motorcycle, which absorbs domain shift); crop-size matching; and LVIS vehicle classes added as references.

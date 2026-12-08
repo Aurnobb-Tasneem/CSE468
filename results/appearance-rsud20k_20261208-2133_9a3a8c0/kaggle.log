@@ -1,0 +1,43 @@
+[{"stream_name":"stderr","time":25.24731145,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":25.247365979,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":25.247373101,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":25.247377699,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":2645.136439554,"data":"crops: {'rickshaw': 200, 'motorcycle': 200, 'private car': 200, 'bicycle': 200, 'auto rickshaw': 200, 'pickup truck': 200, 'rickshaw van': 200, 'person': 200, 'bus': 200, 'micro bus': 200, 'truck': 200, 'human hauler': 200, 'covered van': 200}\n"}
+,{"stream_name":"stderr","time":2655.467615552,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":2659.51906851,"data":"\rLoading weights:   0%|          | 0/223 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 223/223 [00:00\u003c00:00, 2721.43it/s]\n"}
+,{"stream_name":"stderr","time":2721.078898729,"data":"\rLoading weights:   0%|          | 0/223 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 223/223 [00:00\u003c00:00, 2544.90it/s]\n"}
+,{"stream_name":"stdout","time":2766.974927622,"data":"{'encoder': 'dinov2', 'class': 'rickshaw', 'n_crops': 200, 'mean_max_cos': 0.2721, 'std_max_cos': 0.0751, 'nearest_coco': 'bicycle', 'nearest_share': 0.435}\n"}
+,{"stream_name":"stdout","time":2766.975632646,"data":"{'encoder': 'dinov2', 'class': 'motorcycle', 'n_crops': 200, 'mean_max_cos': 0.5291, 'std_max_cos': 0.1118, 'nearest_coco': 'motorcycle', 'nearest_share': 0.875}\n"}
+,{"stream_name":"stdout","time":2766.976245236,"data":"{'encoder': 'dinov2', 'class': 'private car', 'n_crops': 200, 'mean_max_cos': 0.3975, 'std_max_cos': 0.0686, 'nearest_coco': 'car', 'nearest_share': 0.945}\n"}
+,{"stream_name":"stdout","time":2766.976923091,"data":"{'encoder': 'dinov2', 'class': 'bicycle', 'n_crops': 200, 'mean_max_cos': 0.5074, 'std_max_cos': 0.103, 'nearest_coco': 'bicycle', 'nearest_share': 0.9}\n"}
+,{"stream_name":"stdout","time":2766.977467473,"data":"{'encoder': 'dinov2', 'class': 'auto rickshaw', 'n_crops': 200, 'mean_max_cos': 0.3246, 'std_max_cos': 0.0668, 'nearest_coco': 'truck', 'nearest_share': 0.605}\n"}
+,{"stream_name":"stdout","time":2766.978104323,"data":"{'encoder': 'dinov2', 'class': 'pickup truck', 'n_crops': 200, 'mean_max_cos': 0.3694, 'std_max_cos': 0.0578, 'nearest_coco': 'truck', 'nearest_share': 0.76}\n"}
+,{"stream_name":"stdout","time":2766.97879455,"data":"{'encoder': 'dinov2', 'class': 'rickshaw van', 'n_crops': 200, 'mean_max_cos': 0.3336, 'std_max_cos': 0.0827, 'nearest_coco': 'bicycle', 'nearest_share': 0.58}\n"}
+,{"stream_name":"stdout","time":2766.979371837,"data":"{'encoder': 'dinov2', 'class': 'person', 'n_crops': 200, 'mean_max_cos': 0.3175, 'std_max_cos': 0.0735, 'nearest_coco': 'handbag', 'nearest_share': 0.305}\n"}
+,{"stream_name":"stdout","time":2766.979999481,"data":"{'encoder': 'dinov2', 'class': 'bus', 'n_crops': 200, 'mean_max_cos': 0.4101, 'std_max_cos': 0.0856, 'nearest_coco': 'bus', 'nearest_share': 0.82}\n"}
+,{"stream_name":"stdout","time":2766.980504573,"data":"{'encoder': 'dinov2', 'class': 'micro bus', 'n_crops': 200, 'mean_max_cos': 0.3736, 'std_max_cos': 0.0806, 'nearest_coco': 'car', 'nearest_share': 0.85}\n"}
+,{"stream_name":"stdout","time":2766.981167948,"data":"{'encoder': 'dinov2', 'class': 'truck', 'n_crops': 200, 'mean_max_cos': 0.3646, 'std_max_cos': 0.0553, 'nearest_coco': 'truck', 'nearest_share': 0.95}\n"}
+,{"stream_name":"stdout","time":2766.981788766,"data":"{'encoder': 'dinov2', 'class': 'human hauler', 'n_crops': 200, 'mean_max_cos': 0.3532, 'std_max_cos': 0.0602, 'nearest_coco': 'truck', 'nearest_share': 0.7}\n"}
+,{"stream_name":"stdout","time":2766.982341152,"data":"{'encoder': 'dinov2', 'class': 'covered van', 'n_crops': 200, 'mean_max_cos': 0.3713, 'std_max_cos': 0.0684, 'nearest_coco': 'truck', 'nearest_share': 0.7}\n"}
+,{"stream_name":"stderr","time":2772.027137655,"data":"\rLoading weights:   0%|          | 0/398 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 398/398 [00:00\u003c00:00, 11062.00it/s]\n"}
+,{"stream_name":"stderr","time":2788.878585353,"data":"\rLoading weights:   0%|          | 0/398 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 398/398 [00:00\u003c00:00, 11411.20it/s]\n"}
+,{"stream_name":"stdout","time":2802.279136267,"data":"{'encoder': 'clip', 'class': 'rickshaw', 'n_crops': 200, 'mean_max_cos': 0.7349, 'std_max_cos': 0.046, 'nearest_coco': 'bicycle', 'nearest_share': 0.305}\n"}
+,{"stream_name":"stdout","time":2802.279599695,"data":"{'encoder': 'clip', 'class': 'motorcycle', 'n_crops': 200, 'mean_max_cos': 0.7773, 'std_max_cos': 0.039, 'nearest_coco': 'motorcycle', 'nearest_share': 0.81}\n"}
+,{"stream_name":"stdout","time":2802.280229829,"data":"{'encoder': 'clip', 'class': 'private car', 'n_crops': 200, 'mean_max_cos': 0.7536, 'std_max_cos': 0.0466, 'nearest_coco': 'car', 'nearest_share': 0.935}\n"}
+,{"stream_name":"stdout","time":2802.280624008,"data":"{'encoder': 'clip', 'class': 'bicycle', 'n_crops': 200, 'mean_max_cos': 0.7962, 'std_max_cos': 0.0361, 'nearest_coco': 'bicycle', 'nearest_share': 0.78}\n"}
+,{"stream_name":"stdout","time":2802.281118824,"data":"{'encoder': 'clip', 'class': 'auto rickshaw', 'n_crops': 200, 'mean_max_cos': 0.7271, 'std_max_cos': 0.0487, 'nearest_coco': 'truck', 'nearest_share': 0.545}\n"}
+,{"stream_name":"stdout","time":2802.281526396,"data":"{'encoder': 'clip', 'class': 'pickup truck', 'n_crops': 200, 'mean_max_cos': 0.7285, 'std_max_cos': 0.0517, 'nearest_coco': 'truck', 'nearest_share': 0.82}\n"}
+,{"stream_name":"stdout","time":2802.28201791,"data":"{'encoder': 'clip', 'class': 'rickshaw van', 'n_crops': 200, 'mean_max_cos': 0.7524, 'std_max_cos': 0.0418, 'nearest_coco': 'bicycle', 'nearest_share': 0.355}\n"}
+,{"stream_name":"stdout","time":2802.282456216,"data":"{'encoder': 'clip', 'class': 'person', 'n_crops': 200, 'mean_max_cos': 0.7606, 'std_max_cos': 0.0467, 'nearest_coco': 'handbag', 'nearest_share': 0.6}\n"}
+,{"stream_name":"stdout","time":2802.282902402,"data":"{'encoder': 'clip', 'class': 'bus', 'n_crops': 200, 'mean_max_cos': 0.7247, 'std_max_cos': 0.0435, 'nearest_coco': 'bus', 'nearest_share': 0.77}\n"}
+,{"stream_name":"stdout","time":2802.283355691,"data":"{'encoder': 'clip', 'class': 'micro bus', 'n_crops': 200, 'mean_max_cos': 0.7362, 'std_max_cos': 0.0531, 'nearest_coco': 'car', 'nearest_share': 0.715}\n"}
+,{"stream_name":"stdout","time":2802.283847856,"data":"{'encoder': 'clip', 'class': 'truck', 'n_crops': 200, 'mean_max_cos': 0.6851, 'std_max_cos': 0.0593, 'nearest_coco': 'truck', 'nearest_share': 0.715}\n"}
+,{"stream_name":"stdout","time":2802.284311014,"data":"{'encoder': 'clip', 'class': 'human hauler', 'n_crops': 200, 'mean_max_cos': 0.7213, 'std_max_cos': 0.0427, 'nearest_coco': 'bus', 'nearest_share': 0.59}\n"}
+,{"stream_name":"stdout","time":2802.284781554,"data":"{'encoder': 'clip', 'class': 'covered van', 'n_crops': 200, 'mean_max_cos': 0.7201, 'std_max_cos': 0.055, 'nearest_coco': 'truck', 'nearest_share': 0.78}\n"}
+,{"stream_name":"stderr","time":2811.139649674,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2811.139687035,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2811.430980542,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2811.431009538,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2812.311316348,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2813.416433058,"data":"[NbConvertApp] Writing 298251 bytes to __results__.html\n"}
+]

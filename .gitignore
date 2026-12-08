@@ -18,3 +18,4 @@ runs/
 kaggle/build/
 # P2 crops come from licensed datasets; share the zip, do not commit it
 results/*/crops/
+.venv-ml/

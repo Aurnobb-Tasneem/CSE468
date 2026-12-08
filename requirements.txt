@@ -1,7 +1,9 @@
-# Pinned 2026-12-09 (latest on PyPI that day). On Kaggle, torch/torchvision come from the
-# image; record the image's versions in each run's metadata instead of reinstalling them.
-torch==2.15.0
-torchvision==0.29.2
+# Pinned 2026-12-09. On Kaggle, torch/torchvision come from the image (recorded in each run's meta.json).
+# Local env (.venv-ml): torch/torchvision from the official PyTorch index, because 2.15 has no CUDA wheel yet:
+#   pip install torch==2.14.1+cu130 torchvision==0.29.1+cu130 --index-url https://download.pytorch.org/whl/cu130
+#   pip install -r requirements.txt
+torch==2.14.1
+torchvision==0.29.1
 transformers==5.27.0
 ultralytics==8.4.230
 huggingface_hub==2.6.0

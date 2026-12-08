@@ -76,3 +76,9 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 **Problem (needs the user's decision):** CLAUDE.md §4 says drop or merge classes with fewer than ~50 test instances. Three RSUD20K classes fall below that. Two of them are central to the 2×2: truck (familiar name, unfamiliar appearance) and human hauler/leguna (unfamiliar name, unfamiliar appearance). Options are in `docs/decisions.md`.
 
 **Next steps:** P2 crops and appearance proxy (running); BNVD and Poribohon-BD audits (queued).
+
+## 2026-12-09 (Week 1, iteration 5)
+- **Local env:** created `.venv-ml`, a new venv on python.org Python 3.13.14.
+  - torch 2.14.1+cu130 and torchvision 0.29.1+cu130 come from the official PyTorch index (2.15 has no CUDA wheel yet); everything else comes from PyPI at the pinned versions.
+  - CUDA works on the GTX 1650 Ti. Full freeze in `docs/env_lock_local.txt`; `requirements.txt` updated.
+- **Appearance proxy v1** ([results/appearance-rsud20k_20261208-2133_9a3a8c0/appearance_sim.csv](results/appearance-rsud20k_20261208-2133_9a3a8c0/appearance_sim.csv)): DINOv2 and CLIP disagree (ρ = 0.27, p = 0.36). DINOv2 ranks the local vehicles least COCO-like, but the proxy is not reliable enough to assign appearance cells. A v2 design is in `docs/class_taxonomy.md`. **Negative result, reported as such.**
