@@ -1,0 +1,63 @@
+tokenizer,repo,revision,kind,string,n_tokens,n_unk,chars,pieces,commit
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,en,car,1,0,3,car,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,en,motorcycle,1,0,10,motorcycle,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,en,bicycle,1,0,7,bicycle,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,en,person,1,0,6,person,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,en,bus,1,0,3,bus,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,en,truck,1,0,5,truck,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,en,pickup,1,0,6,pickup,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,en,microbus,2,0,8,micro ##bus,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,en,covered van,2,0,11,covered van,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,en,rickshaw,2,0,8,rick ##shaw,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,en,rickshaw van,3,0,12,rick ##shaw van,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,en,auto rickshaw,3,0,13,auto rick ##shaw,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,en,human hauler,3,0,12,human haul ##er,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,local-latin,CNG,2,0,3,cn ##g,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,local-latin,easybike,3,0,8,easy ##bi ##ke,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,local-latin,leguna,2,0,6,leg ##una,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,local-latin,bhotbhoti,5,0,9,b ##hot ##bh ##ot ##i,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,local-latin,baby taxi,2,0,9,baby taxi,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,nonce,blicket,3,0,7,b ##lick ##et,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,nonce,dax,1,0,3,dax,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,bn,সিএনজি,6,0,6,স ##ি ##এ ##ন ##জ ##ি,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,bn,রিকশা,5,0,5,র ##ি ##ক ##শ ##া,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,bn,লেগুনা,5,0,6,ল ##ে ##গ ##ন ##া,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,bn,ইজিবাইক,7,0,7,ই ##জ ##ি ##ব ##া ##ই ##ক,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,bn,বাস,3,0,3,ব ##া ##স,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,bn,ট্রাক,4,0,5,ট ##র ##া ##ক,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,bn,গাড়ি,4,0,5,গ ##া ##ড ##ি,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,bn,মোটরসাইকেল,11,0,10,ম ##ে ##া ##ট ##র ##স ##া ##ই ##ক ##ে ##ল,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,bn,সাইকেল,6,0,6,স ##া ##ই ##ক ##ে ##ল,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,bn,ভ্যান,4,0,5,ভ ##য ##া ##ন,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+grounding-dino (BERT uncased),IDEA-Research/grounding-dino-tiny,a2bb814dd30d776dcf7e30523b00659f4f141c71,bn,ভটভটি,5,0,5,ভ ##ট ##ভ ##ট ##ি,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,en,car,1,0,3,car</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,en,motorcycle,1,0,10,motorcycle</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,en,bicycle,1,0,7,bicycle</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,en,person,1,0,6,person</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,en,bus,1,0,3,bus</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,en,truck,1,0,5,truck</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,en,pickup,1,0,6,pickup</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,en,microbus,2,0,8,micro bus</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,en,covered van,2,0,11,covered</w> van</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,en,rickshaw,2,0,8,rick shaw</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,en,rickshaw van,3,0,12,rick shaw</w> van</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,en,auto rickshaw,3,0,13,auto</w> rick shaw</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,en,human hauler,3,0,12,human</w> haul er</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,local-latin,CNG,1,0,3,cng</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,local-latin,easybike,2,0,8,easy bike</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,local-latin,leguna,2,0,6,leg una</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,local-latin,bhotbhoti,4,0,9,bho tb ho ti</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,local-latin,baby taxi,2,0,9,baby</w> taxi</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,nonce,blicket,3,0,7,bl ic ket</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,nonce,dax,1,0,3,dax</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,bn,সিএনজি,12,0,6,à¦ ¸</w> à¦ ¿</w> à¦ ı à¦ ¨ à¦ ľ</w> à¦ ¿</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,bn,রিকশা,9,0,5,à¦ °</w> à¦ ¿</w> à¦ ķ à¦ ¶</w> à¦¾</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,bn,লেগুনা,11,0,6,à¦ ²</w> à§ ĩ</w> à¦ Ĺ</w> à§ ģ</w> à¦ ¨</w> à¦¾</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,bn,ইজিবাইক,13,0,7,à¦ ĩ à¦ ľ</w> à¦ ¿</w> à¦ ¬</w> à¦¾</w> à¦ ĩ à¦ ķ</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,bn,বাস,5,0,3,à¦ ¬</w> à¦¾</w> à¦ ¸</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,bn,ট্রাক,9,0,5,à¦ Ł</w> à§ į</w> à¦ °</w> à¦¾</w> à¦ ķ</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,bn,গাড়ি,9,0,5,à¦ Ĺ</w> à¦¾</w> à¦ ¡</w> à¦ ¼ à¦ ¿</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,bn,মোটরসাইকেল,19,0,10,à¦ ®</w> à§ ĭ</w> à¦ Ł à¦ ° à¦ ¸</w> à¦¾</w> à¦ ĩ à¦ ķ</w> à§ ĩ</w> à¦ ²</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,bn,সাইকেল,11,0,6,à¦ ¸</w> à¦¾</w> à¦ ĩ à¦ ķ</w> à§ ĩ</w> à¦ ²</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,bn,ভ্যান,9,0,5,à¦ Ń</w> à§ į</w> à¦ ¯</w> à¦¾</w> à¦ ¨</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
+owlv2 (CLIP BPE),google/owlv2-base-patch16-ensemble,cfd3195ba4ea9592eec887ded089f4c08eff231d,bn,ভটভটি,10,0,5,à¦ Ń à¦ Ł à¦ Ń à¦ Ł</w> à¦ ¿</w>,6e60a26b0c84e7a3c707c1d6b3768efe0a56fdac
