@@ -1,0 +1,10 @@
+split,check,count
+train,exact_duplicate_box,0
+train,image_without_label_file,0
+train,malformed_label_line,0
+valid,exact_duplicate_box,1
+valid,image_without_label_file,0
+valid,malformed_label_line,0
+test,exact_duplicate_box,0
+test,image_without_label_file,0
+test,malformed_label_line,0

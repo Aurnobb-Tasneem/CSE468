@@ -48,3 +48,6 @@ RSUD20K official test has human hauler 39, truck 29 and covered van 24 instances
 
 ## 2026-12-09: P7 exemplar crops are tight GT boxes
 OWLv2's image-guided head picks its query object inside the exemplar crop, and another object in the crop can take over (seen on a COCO image: a remote inside a cat crop became the query). For E1 P7 and E6, exemplar crops are therefore the **ground-truth box with no padding**. E5 will report how often the exemplar's query box differs from the GT object.
+
+## 2026-12-09: Poribohon-BD re-split (PROPOSAL, awaiting the user)
+The official Roboflow splits leak: 46% of test images have a near-duplicate (DINOv2 cos > 0.95) in train or valid. Proposal: pool all 5,205 images, group near-duplicates (single-linkage at 0.95), and make a **group-aware seeded split** (60/20/20 fewshot_pool+train / dev / test), so no duplicate group spans two splits. Report the official-split numbers nowhere. Bicycle (13 test instances) would be dropped from Poribohon-BD, since bicycle is well covered in RSUD20K. The same group-aware procedure would be used for BNVD's split.

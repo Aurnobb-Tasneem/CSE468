@@ -91,3 +91,14 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - **Observation for E5:** the description "small furry animal with pointed ears" made OWLv2 box only an ear. Descriptions can ground to a part noun inside them. (One image only; an anecdote, not a finding.)
 - **Course demo** `demo/app.py` (Gradio): P0 / P2 / P7 side by side; detector choice for P0/P2; P2 text is typed by the user, so no prompts written by Claude are shipped. Tested by calling the detect function directly with all three detectors, and by launching the UI locally (renders, HTTP 200).
 - **README.md** written (project summary, demo setup for laptop GPU/CPU and Colab, repo map, data licenses, AI-assistance note).
+
+## 2026-12-09 (Week 1, iteration 7): Poribohon-BD audit
+**What ran:** `src/audit.py` on Poribohon-BD ([results/audit-poribohon_20261208-2159_f7705e1/](results/audit-poribohon_20261208-2159_f7705e1/), commit f7705e1, ≤0.49 GPU-h).
+
+**Results**
+- Images / instances: train 3,643 / 9,204; valid 1,044 / 2,723; test 518 / 1,419.
+- **The official splits leak.** Near-duplicate pairs (cos > 0.95) across splits: train–test 187, train–valid 375, valid–test 60. **238 of 518 test images (46%)** and 415 of 1,044 valid images have a near-copy in another split.
+- Label checks: 1 exact duplicate box (valid); otherwise clean.
+- Test instances per class: car 259, rickshaw 256, bike 179, cng 150, van 142, truck 129, easybike 123, bus 105, leguna 63, **bicycle 13** (below 50).
+
+**Interpretation:** Poribohon-BD's Roboflow splits cannot be used as-is. Leakage inflates the supervised upper bound and few-shot results, and dev/test overlap would let prompt tuning on dev leak into test. Proposal in `docs/decisions.md`: a group-aware re-split.
