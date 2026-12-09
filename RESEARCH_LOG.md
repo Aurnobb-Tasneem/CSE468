@@ -169,3 +169,6 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - **Real-data cross-check of `evaluate.py`:** our per-class AP vs Ultralytics' own validation on the same 1-epoch model and dev images gives mean |Δ| 1.0 AP, max 3.5 (covered van, 40 boxes), in line with known protocol differences. The evaluator matches pycocotools exactly (synthetic test) and Ultralytics closely (real data). The 1-epoch AP values are not results.
 - Budget table and proposal in `docs/e1_budget.md`: 50 epochs on de-duplicated RSUD20K + BNVD + Poribohon ≈ 8.6 GPU-h. **Needs the user's OK** (runs over 2 GPU-h).
 - **De-duplicated RSUD20K train list** (`splits/rsud20k/train_dedup.txt`, from results/dedup-rsud20k_20261209-0320_2feb958, Kaggle CPU): 18,681 → 7,936 images, matching the audit's effective-unique estimate exactly.
+
+## 2026-12-09 (Week 1, iteration 16): Poribohon-BD supervised upper bound launched
+- Launched the only supervised run under the 2 GPU-h limit (estimated ≈1.3 h from the measured 537 s/epoch on 18.7k images): YOLO11m, 50 epochs, trained on `splits/poribohon/fewshot_pool.txt` (3,158 images) and scored on `splits/poribohon/dev.txt` with the shared evaluator. RSUD20K and BNVD runs still wait for the user's OK.
