@@ -1,0 +1,23 @@
+{
+ "version": "v1-INDIA-DRAFT (E4, BMD-45; not frozen; needs user review and native-speaker checks of P5)",
+ "drafted": "2026-12-09",
+ "drafted_by": "Claude Code (names and categories only; no description text)",
+ "notes": [
+  "Same conditions as prompts/v1_draft.json. Classes are the shared classes BMD-45 maps to in configs/label_map.json (bmd45 block, a draft).",
+  "P5 is the local-language script name: kn = Kannada (Bengaluru's state language), hi = Hindi (Devanagari). Both run as P5.kn / P5.hi. NEEDS NATIVE-SPEAKER CHECK.",
+  "BMD-45 has no person class, so person is absent. P2 for India needs a decision: reuse the Bangladesh writers' text, or a third kit from BMD-45's fewshot_pool.",
+  "Natural experiment: 'CNG' (Bangladesh) and 'auto rickshaw' (India) name the same vehicle type; the India name is likely far more familiar to the text encoders."
+ ],
+ "classes": {
+  "car":             {"P0": "car",             "P1": "car",                     "P5": {"kn": "ಕಾರು", "hi": "कार"},                 "P6": ["hatchback", "sedan"],          "C1": "blicket"},
+  "motorcycle":      {"P0": "two-wheeler",     "P1": "motorcycle",              "P5": {"kn": "ಬೈಕ್", "hi": "बाइक"},                "P6": ["bike", "scooter"],             "C1": "dax"},
+  "bicycle":         {"P0": "bicycle",         "P1": "bicycle",                 "P5": {"kn": "ಸೈಕಲ್", "hi": "साइकिल"},             "P6": ["cycle"],                       "C1": "wug"},
+  "bus":             {"P0": "bus",             "P1": "bus",                     "P5": {"kn": "ಬಸ್", "hi": "बस"},                   "P6": []},
+  "truck":           {"P0": "lorry",           "P1": "truck",                   "P5": {"kn": "ಲಾರಿ", "hi": "ट्रक"},                "P6": ["goods truck"]},
+  "pickup":          {"P0": "mini truck",      "P1": "light commercial vehicle", "P5": {"kn": "ಮಿನಿ ಟ್ರಕ್", "hi": "छोटा हाथी"},     "P6": ["chhota hathi", "goods carrier"]},
+  "microbus":        {"P0": "van",             "P1": "minivan",                 "P5": {"kn": "ವ್ಯಾನ್", "hi": "वैन"},               "P6": ["omni van"]},
+  "tempo traveller": {"P0": "tempo traveller", "P1": "passenger van",           "P5": {"kn": "ಟೆಂಪೋ ಟ್ರಾವೆಲರ್", "hi": "टेम्पो ट्रैवलर"}, "P6": ["tempo", "traveller van"]},
+  "minibus":         {"P0": "mini bus",        "P1": "small bus",               "P5": {"kn": "ಮಿನಿ ಬಸ್", "hi": "मिनी बस"},         "P6": ["minibus"]},
+  "CNG":             {"P0": "auto rickshaw",   "P1": "three-wheeler",           "P5": {"kn": "ಆಟೋ", "hi": "ऑटो रिक्शा"},           "P6": ["auto", "autorickshaw"]}
+ }
+}

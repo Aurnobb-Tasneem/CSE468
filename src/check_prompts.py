@@ -7,14 +7,18 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 MAX_TOKENS = 14
 
 
 def texts(entry):
-    for cond, v in entry.items():
+    """(base condition, sub-condition, text), expanded exactly as the E1 runner does (lists, per-language dicts)."""
+    from e1_prompts import expand
+    for cond in entry:
         if cond.startswith(("P", "C")):
-            for s in (v if isinstance(v, list) else [v]):
-                yield cond, s
+            for sub, s in expand(entry, cond).items():
+                yield cond, sub, s
 
 
 def main(path):
@@ -24,7 +28,7 @@ def main(path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     bad, seen = 0, {}
     for cls, entry in data["classes"].items():
-        for cond, s in texts(entry):
+        for cond, sub, s in texts(entry):
             n = len(tok(s, add_special_tokens=False)["input_ids"])
             prob = "" if s.strip() and n <= MAX_TOKENS else ("empty" if not s.strip() else f"{n} > {MAX_TOKENS} tokens")
             tag = "ok  " if not prob else ("WARN" if cond == "P5" and s.strip() else "FAIL")
@@ -32,7 +36,7 @@ def main(path):
             other = seen.setdefault((cond, s.lower()), cls)
             if other != cls:
                 tag, prob = ("WARN" if tag == "ok  " else tag), prob + f" same {cond} string as {other!r}"
-            print(f"{tag} {cls:13} {cond:3} {n:2}  {s} {prob}")
+            print(f"{tag} {cls:15} {sub:5} {n:2}  {s} {prob}")
     print(f"\n{bad} problem(s)" if bad else "\nall prompts pass")
     return 1 if bad else 0
 
