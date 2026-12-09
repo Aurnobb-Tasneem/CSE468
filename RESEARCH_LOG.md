@@ -204,3 +204,5 @@ Dated entries: what ran, results (with links to result files), interpretation, o
   - Supervised BNVD run (still running): trains and evaluates without fog images; invalid, to be stopped and rerun.
   - Appearance v2 BNVD crops were sampled from the pool without fog images. The crops are still valid fewshot_pool images, but the sample under-represents fog. Rerun before the freeze. RSUD20K appearance is unaffected.
 - The split files themselves (make_splits) were built from the loader directly and are correct (3,569 dev lines, 508 of them fog).
+- BNVD supervised kernel **deleted at the user's choice** (the CLI has no cancel); ~1.2 GPU-h wasted, logged. The poller now treats a deleted kernel as finished instead of polling forever.
+- **Frozen dev subsets** for RSUD20K and Poribohon copied to `splits/<dataset>/dev_subset.txt` (unaffected by the bug). BNVD subset rebuilding (CPU). P3 generation launched in the freed GPU slot. BNVD supervised reruns when a slot frees.

@@ -1,0 +1,11 @@
+class,dev_full,dev_subset
+(images),1050,400
+CNG,288,121
+bus,224,91
+car,429,154
+easybike,250,98
+leguna,126,65
+motorcycle,310,117
+rickshaw,467,161
+rickshaw van,291,112
+truck,267,91

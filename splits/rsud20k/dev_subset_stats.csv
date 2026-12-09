@@ -1,0 +1,15 @@
+class,dev_full,dev_subset
+(images),1004,400
+CNG,590,245
+bicycle,146,62
+bus,182,72
+car,1420,541
+covered van,40,40
+leguna,23,23
+microbus,241,87
+motorcycle,860,335
+person,1917,822
+pickup,74,50
+rickshaw,1587,636
+rickshaw van,240,129
+truck,65,50
