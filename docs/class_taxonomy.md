@@ -148,3 +148,10 @@ Implications for the India 2×2 (proposals, for the user's review):
 1. BMD-45's own labels "Two-wheeler" and "Three-wheeler" are as rare in captions as "leguna". A familiar object (motorcycle) with a rare local name is a natural version of the C1 nonce-word control.
 2. Tempo-traveller is an unfamiliar-name class in India (0 occurrences), in addition to the three-wheeler.
 3. Same object, two names: "auto rickshaw" (76) vs "CNG" (3). Both rare, so the within-object contrast is smaller than "familiar vs unfamiliar"; E1 will show whether 25× matters.
+
+## Appearance proxy v2, BNVD rerun with fog images (2026-12-10)
+Source: [results/appearance-bnvd_20261209-1738_94370af/bnvd/appearance_sim.csv](results/appearance-bnvd_20261209-1738_94370af/bnvd/appearance_sim.csv), same arguments as the first run, but the fewshot_pool now includes the fog images the split-file bug had dropped. RSUD20K is unaffected. DINOv2 own-COCO-class kNN share, old → new: most classes move by ≤0.05. Larger moves:
+- **Truck 0.89 → 0.74: now just below the proposed 75% "familiar appearance" threshold.** Under the proposed rule (≥75% in both datasets) truck would flip from familiar to unfamiliar appearance on the strength of a 1-point margin.
+- CNG 0.57 → 0.68 (nearest COCO class still car), MPV/microbus 0.88 → 0.94, power tiller 0.59 → 0.63.
+
+**For the freeze review:** a hard 75% cut puts truck on a knife edge. Options: (a) keep 75% and accept truck as unfamiliar on BNVD (then it fails "both datasets" and is unfamiliar overall); (b) use the mean share across datasets; (c) mark classes within ±5 points of the cut as "borderline" and report them separately in E2. Recommendation: (c), decided before any E1 numbers exist.

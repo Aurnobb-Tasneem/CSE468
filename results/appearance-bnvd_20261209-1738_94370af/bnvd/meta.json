@@ -1,0 +1,34 @@
+{
+ "script": "src/appearance_sim.py",
+ "args": {
+  "dataset": "bangladeshi-native",
+  "k_coco": 100,
+  "k_regional": 200,
+  "seed": 0,
+  "split": "",
+  "split_file": "splits/bnvd/fewshot_pool.txt",
+  "min_side": 96,
+  "out": "results/appearance-bnvd_20261209-1738_94370af/bnvd"
+ },
+ "min_side": 96,
+ "knn": 10,
+ "anchors": [
+  "bicycle",
+  "bike",
+  "car",
+  "motorbike",
+  "motorcycle",
+  "private car"
+ ],
+ "encoders": {
+  "dinov2": [
+   "facebook/dinov2-base",
+   "f9e44c814b77203eaa57a6bdbbd535f21ede1415"
+  ],
+  "clip": [
+   "openai/clip-vit-base-patch32",
+   "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+  ]
+ },
+ "commit": "94370af1e164c9dce94e7ca6e3da75a1abff4656"
+}
