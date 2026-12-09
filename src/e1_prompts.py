@@ -93,10 +93,12 @@ def main():
     ap.add_argument("--max-images", type=int, default=0)
     ap.add_argument("--n-boot", type=int, default=1000)
     ap.add_argument("--data-base", default="/kaggle/input", help="where datasets are mounted")
+    ap.add_argument("--fp16", action="store_true", help="fp16 autocast for GDINO/OWLv2 (validate on E0 first)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     import evaluate
     import models
+    models.set_fp16(args.fp16)
 
     root, gt, shared, map_status = load_shared(args.dataset, args.split, args.split_file, args.data_base,
                                                args.max_images)

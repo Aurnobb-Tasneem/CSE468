@@ -38,6 +38,7 @@ def main():
     ap.add_argument("--n", type=int, default=50)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--data", default="data/coco")
+    ap.add_argument("--fp16", action="store_true", help="fp16 autocast for GDINO/OWLv2 (validate on E0 first)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -45,6 +46,7 @@ def main():
     from pycocotools.coco import COCO
     from pycocotools.cocoeval import COCOeval
     import models
+    models.set_fp16(args.fp16)
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)

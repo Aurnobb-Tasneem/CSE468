@@ -22,6 +22,18 @@ CHECKPOINTS = {
 }
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+# fp16 autocast for the transformers models (GDINO, OWLv2); off by default. Turned on only if an E0
+# re-run shows COCO AP within +-0.3 of fp32 (docs/e1_budget.md, option 2). Set via set_fp16().
+FP16 = False
+
+
+def set_fp16(on):
+    global FP16
+    FP16 = bool(on)
+
+
+def _amp():
+    return torch.autocast("cuda", dtype=torch.float16, enabled=FP16 and DEVICE == "cuda")
 
 
 def _topk(boxes, scores, labels, k=MAX_DET):
@@ -49,15 +61,16 @@ class GroundingDINO:
             prompt += c + ". "
         prompt = prompt.strip()
         inputs = self.proc(images=image, text=prompt, return_tensors="pt").to(DEVICE)
-        out = self.model(**inputs)
-        probs = out.logits[0].sigmoid().cpu()  # (queries, text_len)
+        with _amp():
+            out = self.model(**inputs)
+        probs = out.logits[0].float().sigmoid().cpu()  # (queries, text_len)
         offsets = self.proc.tokenizer(prompt, return_offsets_mapping=True)["offset_mapping"]
         cls_scores = torch.zeros(probs.shape[0], len(classes))
         for j, (a, b) in enumerate(spans):
             tok = [i for i, (s, e) in enumerate(offsets) if e > s and s >= a and e <= b and i < probs.shape[1]]
             cls_scores[:, j] = probs[:, tok].max(dim=1).values
         w, h = image.size
-        cx, cy, bw, bh = out.pred_boxes[0].cpu().unbind(-1)
+        cx, cy, bw, bh = out.pred_boxes[0].float().cpu().unbind(-1)
         boxes = torch.stack([(cx - bw / 2) * w, (cy - bh / 2) * h, (cx + bw / 2) * w, (cy + bh / 2) * h], -1)
         q = cls_scores.shape[0]
         flat = cls_scores.flatten()
@@ -75,12 +88,13 @@ class GroundingDINO:
         for i in range(0, len(prompts), self.BATCH):
             texts = [p + "." for p in prompts[i:i + self.BATCH]]
             inputs = self.proc(images=[image] * len(texts), text=texts, padding=True, return_tensors="pt").to(DEVICE)
-            out = self.model(**inputs)
+            with _amp():
+                out = self.model(**inputs)
             for k, t in enumerate(texts):
-                probs = out.logits[k].sigmoid().cpu()
+                probs = out.logits[k].float().sigmoid().cpu()
                 offs = self.proc.tokenizer(t, return_offsets_mapping=True)["offset_mapping"]
                 tok = [j for j, (s, e) in enumerate(offs) if e > s and e <= len(t) - 1 and j < probs.shape[1]]
-                cx, cy, bw, bh = out.pred_boxes[k].cpu().unbind(-1)
+                cx, cy, bw, bh = out.pred_boxes[k].float().cpu().unbind(-1)
                 boxes = torch.stack([(cx - bw / 2) * w, (cy - bh / 2) * h, (cx + bw / 2) * w, (cy + bh / 2) * h], -1)
                 parts.append(_topk(boxes.numpy(), probs[:, tok].max(dim=1).values.numpy(),
                                    np.full(len(boxes), i + k)))
@@ -121,11 +135,12 @@ class OWLv2:
         """per_class=False: each box keeps its best class (full-vocabulary mode).
         per_class=True: every class keeps its own top MAX_DET boxes (single-class mode in one pass)."""
         inputs = self.proc(text=[classes], images=image, return_tensors="pt").to(DEVICE)
-        out = self.model(**inputs)
+        with _amp():
+            out = self.model(**inputs)
         # OWLv2 pads the image to a square (bottom/right), so boxes are relative to the padded size.
         side = max(image.size)
-        logits = out.logits[0].sigmoid().cpu()  # (patches, classes)
-        cx, cy, bw, bh = out.pred_boxes[0].cpu().unbind(-1)
+        logits = out.logits[0].float().sigmoid().cpu()  # (patches, classes)
+        cx, cy, bw, bh = out.pred_boxes[0].float().cpu().unbind(-1)
         boxes = (torch.stack([(cx - bw / 2), (cy - bh / 2), (cx + bw / 2), (cy + bh / 2)], -1) * side).numpy()
         if per_class:
             parts = [_topk(boxes, logits[:, j].numpy(), np.full(len(boxes), j)) for j in range(len(classes))]
@@ -141,9 +156,10 @@ class OWLv2:
         logits, boxes = [], None
         for ex in exemplars:
             inputs = self.proc(images=image, query_images=ex, return_tensors="pt").to(DEVICE)
-            out = self.model.image_guided_detection(**inputs)
-            logits.append(out.logits[0, :, 0].cpu())
-            boxes = out.target_pred_boxes[0].cpu()
+            with _amp():
+                out = self.model.image_guided_detection(**inputs)
+            logits.append(out.logits[0, :, 0].float().cpu())
+            boxes = out.target_pred_boxes[0].float().cpu()
         # Image-guided logits are large (up to ~13 seen); float64 keeps sigmoid from tying top scores at 1.0.
         scores = torch.stack(logits).mean(0).double().sigmoid()
         side = max(image.size)  # same square padding as predict()

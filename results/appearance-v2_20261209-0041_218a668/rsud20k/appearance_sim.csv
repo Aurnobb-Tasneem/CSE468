@@ -1,0 +1,27 @@
+encoder,class,n_crops,min_side,mean_max_cos,std_max_cos,nearest_coco,nearest_share,knn_cos,knn_nearest,knn_share,knn_rel
+dinov2,person,200,96,0.3147,0.0778,car,0.475,0.3467,car,0.35,-0.139
+dinov2,rickshaw,200,96,0.2851,0.088,bicycle,0.36,0.4049,bicycle,0.44,-0.0808
+dinov2,rickshaw van,200,96,0.3365,0.0893,bicycle,0.495,0.4025,bicycle,0.38,-0.0832
+dinov2,auto rickshaw,200,96,0.355,0.0645,truck,0.73,0.4174,car,0.63,-0.0683
+dinov2,truck,200,96,0.4076,0.0532,truck,0.935,0.42,truck,0.795,-0.0657
+dinov2,pickup truck,200,96,0.3896,0.0541,truck,0.75,0.4297,car,0.67,-0.056
+dinov2,private car,200,96,0.4082,0.0575,car,0.965,0.4544,car,0.955,-0.0313
+dinov2,motorcycle,200,96,0.5226,0.1006,motorcycle,0.91,0.5251,motorcycle,0.935,0.0394
+dinov2,bicycle,200,96,0.5095,0.0865,bicycle,0.94,0.4777,bicycle,0.875,-0.008
+dinov2,bus,200,96,0.4191,0.0866,bus,0.765,0.434,bus,0.82,-0.0517
+dinov2,micro bus,200,96,0.3816,0.0699,car,0.945,0.4319,car,0.935,-0.0538
+dinov2,covered van,200,96,0.389,0.0737,truck,0.645,0.413,car,0.53,-0.0727
+dinov2,human hauler,200,96,0.3683,0.0511,truck,0.785,0.4134,car,0.475,-0.0723
+clip,person,200,96,0.7414,0.0498,person,0.39,0.746,motorcycle,0.335,-0.0109
+clip,rickshaw,200,96,0.7238,0.0444,truck,0.39,0.7305,motorcycle,0.485,-0.0264
+clip,rickshaw van,200,96,0.7477,0.0435,truck,0.315,0.7429,motorcycle,0.4,-0.014
+clip,auto rickshaw,200,96,0.7235,0.0441,truck,0.695,0.7324,truck,0.395,-0.0245
+clip,truck,200,96,0.6967,0.0547,truck,0.935,0.7071,truck,0.52,-0.0498
+clip,pickup truck,200,96,0.7266,0.0467,truck,0.86,0.7331,truck,0.705,-0.0238
+clip,private car,200,96,0.7564,0.0409,car,0.985,0.7338,car,0.96,-0.0231
+clip,motorcycle,200,96,0.7659,0.0343,motorcycle,0.795,0.7685,motorcycle,0.905,0.0116
+clip,bicycle,200,96,0.786,0.0346,bicycle,0.835,0.7684,motorcycle,0.52,0.0115
+clip,bus,200,96,0.7336,0.0425,bus,0.795,0.7256,bus,0.795,-0.0313
+clip,micro bus,200,96,0.7428,0.0508,car,0.91,0.7299,car,0.81,-0.027
+clip,covered van,200,96,0.7198,0.0528,truck,0.78,0.7189,truck,0.505,-0.038
+clip,human hauler,200,96,0.7208,0.0364,truck,0.465,0.7314,bus,0.525,-0.0255
