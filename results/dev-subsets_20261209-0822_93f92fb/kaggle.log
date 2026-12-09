@@ -1,0 +1,59 @@
+[{"stream_name":"stderr","time":30.011558996,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":30.011609031,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":30.011614368,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":30.011618367,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":204.315151513,"data":"class,dev_full,dev_subset\n"}
+,{"stream_name":"stdout","time":204.31518434,"data":"(images),1004,400\n"}
+,{"stream_name":"stdout","time":204.31518825,"data":"CNG,590,245\n"}
+,{"stream_name":"stdout","time":204.315191308,"data":"bicycle,146,62\n"}
+,{"stream_name":"stdout","time":204.315194392,"data":"bus,182,72\n"}
+,{"stream_name":"stdout","time":204.315197267,"data":"car,1420,541\n"}
+,{"stream_name":"stdout","time":204.315200178,"data":"covered van,40,40\n"}
+,{"stream_name":"stdout","time":204.315203565,"data":"leguna,23,23\n"}
+,{"stream_name":"stdout","time":204.315207731,"data":"microbus,241,87\n"}
+,{"stream_name":"stdout","time":204.315212279,"data":"motorcycle,860,335\n"}
+,{"stream_name":"stdout","time":204.315216842,"data":"person,1917,822\n"}
+,{"stream_name":"stdout","time":204.315221035,"data":"pickup,74,50\n"}
+,{"stream_name":"stdout","time":204.315226081,"data":"rickshaw,1587,636\n"}
+,{"stream_name":"stdout","time":204.315230717,"data":"rickshaw van,240,129\n"}
+,{"stream_name":"stdout","time":204.315235674,"data":"truck,65,50\n"}
+,{"stream_name":"stdout","time":204.315240469,"data":"\n"}
+,{"stream_name":"stdout","time":3033.61369911,"data":"class,dev_full,dev_subset\n"}
+,{"stream_name":"stdout","time":3033.613906592,"data":"(images),3061,400\n"}
+,{"stream_name":"stdout","time":3033.613913786,"data":"CNG,1836,197\n"}
+,{"stream_name":"stdout","time":3033.613918773,"data":"bhotbhoti,211,50\n"}
+,{"stream_name":"stdout","time":3033.613923632,"data":"bicycle,589,68\n"}
+,{"stream_name":"stdout","time":3033.613927752,"data":"bus,1139,157\n"}
+,{"stream_name":"stdout","time":3033.613931962,"data":"car,1865,206\n"}
+,{"stream_name":"stdout","time":3033.61393622,"data":"easybike,791,72\n"}
+,{"stream_name":"stdout","time":3033.613940532,"data":"leguna,228,50\n"}
+,{"stream_name":"stdout","time":3033.613944976,"data":"microbus,560,57\n"}
+,{"stream_name":"stdout","time":3033.613949735,"data":"motorcycle,1343,175\n"}
+,{"stream_name":"stdout","time":3033.61395392,"data":"person,2037,247\n"}
+,{"stream_name":"stdout","time":3033.613958197,"data":"pickup,432,50\n"}
+,{"stream_name":"stdout","time":3033.613962583,"data":"power tiller,281,51\n"}
+,{"stream_name":"stdout","time":3033.613966629,"data":"rickshaw,2162,244\n"}
+,{"stream_name":"stdout","time":3033.613970557,"data":"rickshaw van,511,60\n"}
+,{"stream_name":"stdout","time":3033.613974794,"data":"shopping van,222,51\n"}
+,{"stream_name":"stdout","time":3033.61397903,"data":"truck,460,57\n"}
+,{"stream_name":"stdout","time":3033.613983138,"data":"wheelbarrow,213,50\n"}
+,{"stream_name":"stdout","time":3033.61398722,"data":"\n"}
+,{"stream_name":"stdout","time":3813.124206869,"data":"class,dev_full,dev_subset\n"}
+,{"stream_name":"stdout","time":3813.124303116,"data":"(images),1050,400\n"}
+,{"stream_name":"stdout","time":3813.124310467,"data":"CNG,288,121\n"}
+,{"stream_name":"stdout","time":3813.124332241,"data":"bus,224,91\n"}
+,{"stream_name":"stdout","time":3813.124337347,"data":"car,429,154\n"}
+,{"stream_name":"stdout","time":3813.124341303,"data":"easybike,250,98\n"}
+,{"stream_name":"stdout","time":3813.124345094,"data":"leguna,126,65\n"}
+,{"stream_name":"stdout","time":3813.124348736,"data":"motorcycle,310,117\n"}
+,{"stream_name":"stdout","time":3813.124352369,"data":"rickshaw,467,161\n"}
+,{"stream_name":"stdout","time":3813.124356003,"data":"rickshaw van,291,112\n"}
+,{"stream_name":"stdout","time":3813.124359747,"data":"truck,267,91\n"}
+,{"stream_name":"stdout","time":3813.124363483,"data":"\n"}
+,{"stream_name":"stderr","time":3817.991530438,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3817.991584715,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3818.952860117,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3818.95310013,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3821.811056386,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3824.672725273,"data":"[NbConvertApp] Writing 373083 bytes to __results__.html\n"}
+]

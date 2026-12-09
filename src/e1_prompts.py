@@ -73,7 +73,7 @@ def load_shared(dataset, split, split_file="", data_base="/kaggle/input", max_im
     root = find_root(dataset, data_base)
     lmap_all = json.loads((ROOT / "configs/label_map.json").read_text(encoding="utf-8"))
     lmap = {k: v.rstrip("?") for k, v in lmap_all[dataset].items()}
-    keep = set((ROOT / split_file).read_text().split()) if split_file else None
+    keep = set((ROOT / split_file).read_text().splitlines()) if split_file else None
     shared = sorted(set(lmap.values()))
     cid = {c: i for i, c in enumerate(shared)}
     gt = {"images": [], "annotations": [], "categories": [{"id": i, "name": c} for c, i in cid.items()]}

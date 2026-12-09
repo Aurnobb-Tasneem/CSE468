@@ -22,3 +22,4 @@
 | 2026-12-09 | aurnobb | cse468-dedup-rsud20k / dedup-rsud20k_20261209-0320_2feb958 | Kaggle CPU | 0 (CPU) | dedup-rsud20k | 2feb958 |
 | 2026-12-09 | aurnobb | cse468-sup-poribohon / sup-poribohon_20261209-0450_fb396bb | Kaggle GPU | <= 1.04 | sup-poribohon | fb396bb |
 | 2026-12-09 | aurnobb | cse468-sup-poribohon / sup-poribohon_20261209-0450_fb396bb | Kaggle GPU | <= 1.75 (train 1.57 h + setup/eval) | sup-poribohon | fb396bb |
+| 2026-12-09 | aurnobb | cse468-dev-subsets / dev-subsets_20261209-0822_93f92fb | Kaggle CPU | 0 (CPU) | dev-subsets | 93f92fb |

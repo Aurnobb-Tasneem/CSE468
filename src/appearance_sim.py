@@ -79,7 +79,7 @@ def coco_crops(k, rng):
 def regional_crops(dataset, k, rng, split="train", split_file=""):
     root = find_root(dataset)
     coco = load_yolo(root, split)
-    keep = set(Path(split_file).read_text().split()) if split_file else None
+    keep = set(Path(split_file).read_text().splitlines()) if split_file else None
     names = {c["id"]: c["name"] for c in coco["categories"]}
     by = defaultdict(list)
     for a in coco["annotations"]:

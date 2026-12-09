@@ -25,7 +25,7 @@ def image_list(root, split, split_file):
     from yolo_data import load_yolo
     files = [im["file_name"] for sp in (split.split(",") if split else [""]) for im in load_yolo(root, sp)["images"]]
     if split_file:
-        keep = set((ROOT / split_file).read_text().split())
+        keep = set((ROOT / split_file).read_text().splitlines())
         files = [f for f in files if f in keep]
     return [str(root / f) for f in files]
 

@@ -1,0 +1,11 @@
+{
+ "dataset": "rsud20k",
+ "split": "val",
+ "split_file": "",
+ "n": 400,
+ "seed": 0,
+ "out": "results/dev-subsets_20261209-0822_93f92fb/rsud20k",
+ "min_inst": 50,
+ "label_map_status": "DRAFT: pairs marked ? await the user's label-pair decision (2026-12-09); freeze with the taxonomy",
+ "commit": "93f92fb72ab3874fe0a2c933d74ba3b882d9d7f7"
+}

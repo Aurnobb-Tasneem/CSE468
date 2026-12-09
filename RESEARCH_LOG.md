@@ -195,3 +195,12 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - **E1 runner:** identical (class, prompt) pairs across conditions are run once in single mode and copied with `same_as` (e.g. P1 "car" = P0 "car"; C2 = the writers' P2 text for familiar classes).
 - **Launched:** supervised RSUD20K (de-duplicated train) and BNVD (fewshot_pool), and the 400-image dev subsets (Kaggle CPU). Revised supervised estimate ≈11 GPU-h total, not 8.6: Poribohon ran at 113 s/epoch, not the 91 s scaled estimate.
 - **P3 download approved by the user.** `src/p3_generate.py` now places Qwen2.5-VL-7B (~16.6 GB fp16) with accelerate (13 GiB per GPU, the rest in CPU RAM) and records the placement. Locally checked: the processor builds the text-only chat prompt correctly (134 tokens for CNG). Waiting for a free Kaggle GPU slot: both are busy with supervised training.
+
+## 2026-12-09 (Week 1, iteration 18): dev subsets; BUG: BNVD fog images silently dropped
+- **Dev subsets** ([results/dev-subsets_20261209-0822_93f92fb/](results/dev-subsets_20261209-0822_93f92fb/), Kaggle CPU): 400 images each; every class ≥50 instances, or all of them if dev has fewer (RSUD20K covered van 40, leguna 23).
+- **BUG FOUND:** three scripts read split files with `.split()` (any whitespace) instead of by line. BNVD's fog images have spaces in their names ("Foggy Taton (101).jpg"), so **every foggy BNVD image was silently dropped**: 1,807 of 10,328 fewshot_pool images, 508 of 3,569 dev images. Found because the subset job reported 3,061 dev images instead of 3,569. RSUD20K and Poribohon have no spaces in file names and are unaffected. Fixed (`splitlines()`) in e1_prompts.py, train_supervised.py and appearance_sim.py.
+- **Affected outputs, to be redone:**
+  - BNVD dev subset: invalid (no fog images); rebuild.
+  - Supervised BNVD run (still running): trains and evaluates without fog images; invalid, to be stopped and rerun.
+  - Appearance v2 BNVD crops were sampled from the pool without fog images. The crops are still valid fewshot_pool images, but the sample under-represents fog. Rerun before the freeze. RSUD20K appearance is unaffected.
+- The split files themselves (make_splits) were built from the loader directly and are correct (3,569 dev lines, 508 of them fog).
