@@ -25,3 +25,4 @@
 | 2026-12-09 | aurnobb | cse468-dev-subsets / dev-subsets_20261209-0822_93f92fb | Kaggle CPU | 0 (CPU) | dev-subsets | 93f92fb |
 | 2026-12-09 | aurnobb | cse468-sup-bnvd (deleted: invalid, fog images dropped by split-file bug) | Kaggle GPU | ~1.2 (wasted) | sup-bnvd | 93f92fb |
 | 2026-12-09 | aurnobb | cse468-p3-generate / p3-generate_20261209-0931_b80748d | Kaggle GPU | <= 0.09 | p3-generate | b80748d |
+| 2026-12-09 | aurnobb | cse468-dev-subset-bnvd / dev-subset-bnvd_20261209-0931_b80748d | Kaggle CPU | 0 (CPU) | dev-subset-bnvd | b80748d |

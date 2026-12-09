@@ -1,0 +1,11 @@
+{
+ "dataset": "bangladeshi-native",
+ "split": "",
+ "split_file": "splits/bnvd/dev.txt",
+ "n": 400,
+ "seed": 0,
+ "out": "results/dev-subset-bnvd_20261209-0931_b80748d/bnvd",
+ "min_inst": 50,
+ "label_map_status": "Pairs decided by the user 2026-12-09 (human hauler=leguna, auto rickshaw=CNG, rickshaw van=Van, micro bus=MPV; ShoppingVan=vendor cart, own class). Freezes with the taxonomy.",
+ "commit": "b80748dd607deb275d256ccf5684f09b67711169"
+}

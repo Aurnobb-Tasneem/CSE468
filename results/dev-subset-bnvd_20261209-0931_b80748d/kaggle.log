@@ -1,0 +1,31 @@
+[{"stream_name":"stderr","time":32.674808158,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":32.674858455,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":32.674866265,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":32.67487173,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":2371.283785757,"data":"class,dev_full,dev_subset\n"}
+,{"stream_name":"stdout","time":2371.283912909,"data":"(images),3569,400\n"}
+,{"stream_name":"stdout","time":2371.283921989,"data":"CNG,2105,196\n"}
+,{"stream_name":"stdout","time":2371.283927297,"data":"bhotbhoti,215,50\n"}
+,{"stream_name":"stdout","time":2371.283932913,"data":"bicycle,620,55\n"}
+,{"stream_name":"stdout","time":2371.283938222,"data":"bus,1217,108\n"}
+,{"stream_name":"stdout","time":2371.283943873,"data":"car,2124,168\n"}
+,{"stream_name":"stdout","time":2371.283949055,"data":"easybike,819,71\n"}
+,{"stream_name":"stdout","time":2371.283954675,"data":"leguna,239,52\n"}
+,{"stream_name":"stdout","time":2371.283960137,"data":"microbus,637,50\n"}
+,{"stream_name":"stdout","time":2371.283965782,"data":"motorcycle,1537,145\n"}
+,{"stream_name":"stdout","time":2371.283971415,"data":"person,2117,250\n"}
+,{"stream_name":"stdout","time":2371.283976971,"data":"pickup,443,51\n"}
+,{"stream_name":"stdout","time":2371.283982567,"data":"power tiller,282,50\n"}
+,{"stream_name":"stdout","time":2371.283988075,"data":"rickshaw,2292,221\n"}
+,{"stream_name":"stdout","time":2371.283993553,"data":"rickshaw van,534,67\n"}
+,{"stream_name":"stdout","time":2371.28399955,"data":"shopping van,241,50\n"}
+,{"stream_name":"stdout","time":2371.284005195,"data":"truck,703,70\n"}
+,{"stream_name":"stdout","time":2371.284010585,"data":"wheelbarrow,215,51\n"}
+,{"stream_name":"stdout","time":2371.28401444,"data":"\n"}
+,{"stream_name":"stderr","time":2374.438229732,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2374.438271221,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2374.852696968,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2374.852728664,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2376.10552537,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2377.536282865,"data":"[NbConvertApp] Writing 338627 bytes to __results__.html\n"}
+]

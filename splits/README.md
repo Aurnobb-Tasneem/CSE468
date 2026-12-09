@@ -11,3 +11,4 @@ One folder per dataset: `fewshot_pool.txt`, `dev.txt`, `test.txt` (image paths r
 `rsud20k/train_dedup.txt`: one image per near-duplicate group of RSUD20K train (7,936 of 18,681; representative = most boxes, ties by name). From results/dedup-rsud20k_20261209-0320_2feb958 (commit 2feb958). Used for few-shot sampling and, if approved, supervised training.
 
 `<dataset>/dev_subset.txt`: frozen 400-image dev subsets for E1/E2 development (user-approved 2026-12-09; rarest class first to ≥50 instances, then random fill, seed 0). rsud20k and poribohon from results/dev-subsets_20261209-0822_93f92fb (commit 93f92fb). The bnvd subset from that run is INVALID (fog images dropped by the split-file reading bug) and is rebuilt separately.
+bnvd/dev_subset.txt: rebuilt with the split-file fix from results/dev-subset-bnvd_20261209-0931_b80748d (commit b80748d); all 3,569 dev images considered, 40 of the 400 chosen are fog images.
