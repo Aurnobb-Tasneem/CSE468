@@ -1,0 +1,19 @@
+{
+ "car": "Medium-sized four-wheeled sedan carrying passengers and goods",
+ "motorcycle": null,
+ "bicycle": null,
+ "bus": "Large rectangular yellow vehicle with multiple wheels, carrying passengers",
+ "truck": null,
+ "pickup": "Medium-sized four-wheeled open-back cargo van",
+ "microbus": "Small boxy, four-wheel vehicle carrying passengers",
+ "covered van": "Large boxy, four-wheel vehicle carries goods",
+ "rickshaw": "Small open three-wheeled vehicle carrying passengers",
+ "rickshaw van": "Three-wheeled open truck carrying goods, typically small",
+ "CNG": null,
+ "easybike": null,
+ "leguna": "Small boxy, four-wheel bus carrying passengers",
+ "bhotbhoti": "Small boxy, two-wheeled cart carrying goods, typically red",
+ "power tiller": null,
+ "shopping van": null,
+ "wheelbarrow": "Small cart with two wheels, open body, typically red, carrying goods"
+}
