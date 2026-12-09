@@ -1,0 +1,22 @@
+{
+ "dataset": "poribohon",
+ "train_split": "train,valid,test",
+ "train_file": "splits/poribohon/fewshot_pool.txt",
+ "dev_split": "train,valid,test",
+ "dev_file": "splits/poribohon/dev.txt",
+ "weights": "yolo11m.pt",
+ "epochs": 50,
+ "imgsz": 640,
+ "batch": 16,
+ "seed": 0,
+ "max_images": 0,
+ "n_boot": 1000,
+ "data_base": "/kaggle/input",
+ "out": "results/sup-poribohon_20261209-0450_fb396bb",
+ "n_train_images": 3158,
+ "n_dev_images": 1050,
+ "train_seconds": 5658,
+ "label_map_status": "DRAFT: pairs marked ? await the user's label-pair decision (2026-12-09); freeze with the taxonomy",
+ "ultralytics": "8.4.230",
+ "commit": "fb396bbe793e996e0677ff228e197c5ae3898758"
+}

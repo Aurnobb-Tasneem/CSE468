@@ -172,3 +172,22 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 
 ## 2026-12-09 (Week 1, iteration 16): Poribohon-BD supervised upper bound launched
 - Launched the only supervised run under the 2 GPU-h limit (estimated ≈1.3 h from the measured 537 s/epoch on 18.7k images): YOLO11m, 50 epochs, trained on `splits/poribohon/fewshot_pool.txt` (3,158 images) and scored on `splits/poribohon/dev.txt` with the shared evaluator. RSUD20K and BNVD runs still wait for the user's OK.
+
+## 2026-12-09 (Week 1, iteration 17): user approvals; first supervised upper bound (Poribohon-BD dev)
+- **User approved** the E1 cost cut (400-image dev subsets, fp16, GDINO single-class only for P0/P2/P5/C1) and the supervised runs (logged in decisions.md).
+- **Poribohon-BD supervised upper bound** ([results/sup-poribohon_20261209-0450_fb396bb/](results/sup-poribohon_20261209-0450_fb396bb/), YOLO11m, 50 epochs, 3,158 train images, ≤1.75 GPU-h, training 1.57 h). Dev AP@[.5:.95] with 95% bootstrap CI:
+
+  | class | n_gt | AP | 95% CI |
+  |---|---|---|---|
+  | easybike | 250 | 71.8 | 67.7–75.6 |
+  | leguna | 126 | 69.3 | 61.1–76.1 |
+  | CNG | 288 | 69.2 | 64.5–74.6 |
+  | bus | 224 | 64.8 | 59.8–69.9 |
+  | motorcycle | 310 | 63.4 | 58.8–68.8 |
+  | rickshaw van | 291 | 62.8 | 59.0–66.7 |
+  | car | 429 | 60.5 | 56.3–64.1 |
+  | truck | 267 | 58.7 | 54.7–63.2 |
+  | rickshaw | 467 | 46.9 | 42.4–52.1 |
+
+  The local vehicles are not intrinsically hard to detect with supervision (easybike, leguna and CNG are the top three), so any large zero-shot gap on them will not be explained by the objects being hard to localise. Rickshaw is lowest (crowded, heavily occluded scenes are likely; not checked). Cross-check vs Ultralytics: ours is 0.5–3.2 lower (mean 1.9), consistently, as expected from 100 vs 300 detections/image. "rickshaw van" uses the still-undecided Poribohon "van" mapping.
+- **push.py robustness fix:** a local DNS drop during polling contained the word "error" and was taken for a failed kernel, although the kernel completed fine. Polling now reads only Kaggle's status field and retries through network errors; downloads retry until the kernel log arrives (the first download broke off after 2 files).

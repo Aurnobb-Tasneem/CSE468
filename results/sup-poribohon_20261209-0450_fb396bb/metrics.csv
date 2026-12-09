@@ -1,0 +1,10 @@
+dataset,split,model,condition,class,n_gt,AP,ci_lo,ci_hi
+poribohon,splits/poribohon/dev.txt,supervised-yolo11m,supervised,CNG,288,69.183,64.504,74.555
+poribohon,splits/poribohon/dev.txt,supervised-yolo11m,supervised,bus,224,64.84,59.763,69.851
+poribohon,splits/poribohon/dev.txt,supervised-yolo11m,supervised,car,429,60.45,56.287,64.076
+poribohon,splits/poribohon/dev.txt,supervised-yolo11m,supervised,easybike,250,71.78,67.713,75.583
+poribohon,splits/poribohon/dev.txt,supervised-yolo11m,supervised,leguna,126,69.256,61.121,76.113
+poribohon,splits/poribohon/dev.txt,supervised-yolo11m,supervised,motorcycle,310,63.432,58.783,68.812
+poribohon,splits/poribohon/dev.txt,supervised-yolo11m,supervised,rickshaw,467,46.87,42.388,52.131
+poribohon,splits/poribohon/dev.txt,supervised-yolo11m,supervised,rickshaw van,291,62.765,59.032,66.672
+poribohon,splits/poribohon/dev.txt,supervised-yolo11m,supervised,truck,267,58.748,54.69,63.248

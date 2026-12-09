@@ -12,6 +12,7 @@ import argparse
 import base64
 import io
 import json
+import re
 import subprocess
 import sys
 import time
@@ -97,14 +98,21 @@ def main():
     while True:
         time.sleep(60)
         st = sh(["kaggle", "kernels", "status", f"{user}/{slug}"])
-        status = (st.stdout + st.stderr).lower()
-        print(f"{(time.time() - t0) / 60:.0f} min: {status.strip()[-200:]}", flush=True)
-        if any(s in status for s in ("complete", "error", "cancel", "not found")):
+        out = (st.stdout + st.stderr).lower()
+        m = re.search(r"kernelworkerstatus\.(\w+)", out)
+        # Only Kaggle's status field decides; a network error ("...nameresolutionerror...") just means poll again.
+        status = m.group(1) if m else ("not found" if "404" in out or "not found" in out else "")
+        print(f"{(time.time() - t0) / 60:.0f} min: {status or 'no status (network?): ' + out.strip()[-120:]}", flush=True)
+        if status in ("complete", "error", "cancel_acknowledged", "cancel_requested", "not found"):
             break
     dest = ROOT / "results" / run_id
-    print(sh(["kaggle", "kernels", "output", f"{user}/{slug}", "-p", str(ROOT / "results")]).stdout[-500:])
+    log = ROOT / "results" / f"{slug}.log"  # the kernel's stdout/stderr log, downloaded last
+    for _ in range(5):  # downloads can break off on a flaky connection; the log arriving means it finished
+        print(sh(["kaggle", "kernels", "output", f"{user}/{slug}", "-p", str(ROOT / "results"), "-o"]).stdout[-500:])
+        if log.exists():
+            break
+        time.sleep(60)
     dest.mkdir(exist_ok=True)
-    log = ROOT / "results" / f"{slug}.log"  # the kernel's stdout/stderr log
     if log.exists():
         log.replace(dest / "kaggle.log")
     hours = (time.time() - t0) / 3600  # wall time incl. queueing: an upper bound on GPU time
