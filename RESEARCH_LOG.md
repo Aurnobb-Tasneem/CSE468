@@ -142,3 +142,9 @@ Dated entries: what ran, results (with links to result files), interpretation, o
   - A first check with only 4 images (1 training step per epoch) gave 0 because the model hadn't learned yet; logged so a 0 is never mistaken for a pipeline bug, or the reverse.
   - **Not run on real data yet:** the full run is likely over 2 GPU-hours and needs the user's OK once the E1 timing gives a per-model speed reference.
 - `src/e1_prompts.py`: GT building factored into `load_shared()` (reused by the supervised script); local E1 checks re-run and pass.
+
+## 2026-12-09 (Week 1, iteration 12): E1 timing, so E1 needs a scope decision
+- **Timing run** ([results/e1-timing_20261209-0008_7d47e0f/](results/e1-timing_20261209-0008_7d47e0f/), ≤1.49 GPU-h): 50 RSUD20K **train** images, so no dev numbers were seen. Its AP values are meaningless (50 images, train split) and are not results.
+- Per image per condition (13 classes, single mode): GDINO-T 7.7 s, GDINO-B 10.1 s, OWLv2 0.95 s, YOLO-World 2.15 s, YOLOE 1.1 s.
+- **Full E1 on RSUD20K dev ≈ 80 GPU-h** (68 single + 12 full mode), 80% of it Grounding DINO single-class mode. Does not fit the ~30 GPU-h/week quota. Options in `docs/e1_budget.md`; **asked the user to choose.**
+- Tried batching GDINO's per-class passes: scores identical (tested), but no speed-up locally (compute-bound). Batch size stays 1.
