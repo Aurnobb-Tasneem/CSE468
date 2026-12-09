@@ -163,3 +163,8 @@ Dated entries: what ran, results (with links to result files), interpretation, o
   - Model time per 500 images: GDINO-T 316 → 206 s (1.5×), GDINO-B 392 → 233 s (1.7×), OWLv2 231 → 71 s (3.2×).
 - fp16 can therefore be used if the user approves option 2. It stays off by default until then.
 - **Side observation:** this run's fp32 GDINO AP is higher than the original E0 (GDINO-T 50.92 → 51.38, GDINO-B 57.98 → 58.28); OWLv2 is unchanged (48.22). Likely cause: today's token-budget chunking puts more of COCO's 80 classes in each prompt (fewer chunks than the old fixed 20 per chunk). Vocabulary grouping therefore moves GDINO by ~0.3–0.5 AP, which matters for full-vocabulary comparisons. The GPU type may also differ from the first E0 run. Both stay close to the published numbers, so E0 still passes.
+
+## 2026-12-09 (Week 1, iteration 15): supervised timing and evaluator cross-check on real data
+- [results/sup-timing_20261209-0221_71f00a4/](results/sup-timing_20261209-0221_71f00a4/) (≤0.95 GPU-h): YOLO11m, **537 s per epoch** on RSUD20K train (18,681 images, T4).
+- **Real-data cross-check of `evaluate.py`:** our per-class AP vs Ultralytics' own validation on the same 1-epoch model and dev images gives mean |Δ| 1.0 AP, max 3.5 (covered van, 40 boxes), in line with known protocol differences. The evaluator matches pycocotools exactly (synthetic test) and Ultralytics closely (real data). The 1-epoch AP values are not results.
+- Budget table and proposal in `docs/e1_budget.md`: 50 epochs on de-duplicated RSUD20K + BNVD + Poribohon ≈ 8.6 GPU-h. **Needs the user's OK** (runs over 2 GPU-h).

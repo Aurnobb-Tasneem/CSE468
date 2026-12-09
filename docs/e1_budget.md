@@ -25,3 +25,17 @@ Source: [results/e1-timing_20261209-0008_7d47e0f/](../results/e1-timing_20261209
 3. **Restrict Grounding DINO's single-class mode** to the core conditions (P0, P2, P5, C1). All other conditions get GDINO full-vocabulary only, and every condition still runs single-class on OWLv2, YOLO-World and YOLOE.
 
 Options 1+2+3 together: roughly 12–15 GPU-h for RSUD20K dev and a similar amount for BNVD dev, about one week of quota for Bangladesh E1.
+
+# Supervised upper bound budget (measured 2026-12-09)
+Source: [results/sup-timing_20261209-0221_71f00a4/](../results/sup-timing_20261209-0221_71f00a4/) (≤0.95 GPU-h incl. setup): YOLO11m, imgsz 640, batch 16, Tesla T4. **One epoch on all 18,681 RSUD20K train images = 537 s.** The 1-epoch dev numbers are NOT results.
+
+Cross-check of our evaluator vs Ultralytics on this model (13 classes): mean |ΔAP| = 1.0, max 3.5 (covered van, n_gt = 40). Expected protocol differences (100 vs 300 detections/image, interpolation, letterboxing); no pipeline bug.
+
+| Dataset (training images) | s/epoch (scaled from RSUD20K) | 50 epochs | 30 epochs |
+|---|---|---|---|
+| RSUD20K train (18,681) | 537 measured | ≈7.5 h | ≈4.5 h |
+| RSUD20K train, one image per duplicate group (≈7,936) | ≈228 | ≈3.2 h | ≈1.9 h |
+| BNVD fewshot_pool (10,328) | ≈297 | ≈4.1 h | ≈2.5 h |
+| Poribohon fewshot_pool (3,158) | ≈91 | ≈1.3 h | ≈0.8 h |
+
+**Proposal (user decision):** train RSUD20K on one image per duplicate group. It is ~58% redundant, so this costs little accuracy and makes the upper bound match the de-duplicated few-shot pool. Use 50 epochs everywhere: about 8.6 GPU-h for all three datasets. Each run is over 2 GPU-h except Poribohon's, so each needs an OK.

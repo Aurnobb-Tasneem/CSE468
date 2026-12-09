@@ -1,0 +1,22 @@
+{
+ "dataset": "rsud20k",
+ "train_split": "train",
+ "train_file": "",
+ "dev_split": "val",
+ "dev_file": "",
+ "weights": "yolo11m.pt",
+ "epochs": 1,
+ "imgsz": 640,
+ "batch": 16,
+ "seed": 0,
+ "max_images": 0,
+ "n_boot": 10,
+ "data_base": "/kaggle/input",
+ "out": "results/sup-timing_20261209-0221_71f00a4",
+ "n_train_images": 18681,
+ "n_dev_images": 1004,
+ "train_seconds": 786,
+ "label_map_status": "DRAFT: pairs marked ? await the user's label-pair decision (2026-12-09); freeze with the taxonomy",
+ "ultralytics": "8.4.230",
+ "commit": "71f00a4dcfcdca08332cf832a543c9257e318c14"
+}
