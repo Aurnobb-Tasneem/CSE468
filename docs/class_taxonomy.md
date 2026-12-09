@@ -105,3 +105,34 @@ Source: [results/appearance-rsud20k_20261208-2133_9a3a8c0/appearance_sim.csv](re
 - microbus and covered van sit mid-range (0.37), so the proposal to put them in the "familiar appearance" cell is **not supported yet**.
 
 **Planned v2 (to do before the freeze):** kNN similarity instead of mean prototypes; a within-dataset baseline (score each class relative to RSUD20K car/motorcycle, which absorbs domain shift); crop-size matching; and LVIS vehicle classes added as references.
+
+## Measured appearance familiarity, proxy v2 (2026-12-09)
+Source: [results/appearance-v2_20261209-0041_218a668/](../results/appearance-v2_20261209-0041_218a668/) (≤1.66 GPU-h). 200 training crops per class (RSUD20K train; BNVD fewshot_pool) vs 100 COCO val crops per class, all ≥96 px on the short side. kNN with K = 10 over individual COCO crops.
+
+**Reliability, much better than v1:**
+- Each encoder's kNN score **replicates across datasets** on the 12 shared classes: DINOv2 ρ = 0.69 (p = 0.013), CLIP ρ = 0.62 (p = 0.031).
+- The two encoders agree on BNVD (ρ = 0.73, p = 0.001, n = 17) but still not on RSUD20K (ρ = 0.21, p = 0.49, n = 13).
+
+**Most interpretable signal: does the class's own COCO counterpart win the kNN vote?** Share of crops, DINOv2, RSUD20K / BNVD:
+
+| Class | COCO counterpart | Own-class kNN share (RSUD / BNVD) | Reading |
+|---|---|---|---|
+| car | car | 0.955 / 0.945 | familiar |
+| motorcycle | motorcycle | 0.935 / 0.970 | familiar |
+| bicycle | bicycle | 0.875 / 0.930 | familiar |
+| **bus** | bus | **0.820 / 0.940** | **familiar to COCO-space encoders** |
+| **truck** | truck | **0.795 / 0.890** | **familiar to COCO-space encoders** |
+| microbus | (none; nearest car) | car 0.935 / 0.880 | looks like a car |
+| pickup | truck (COCO counts pickups as trucks) | car 0.67 / truck 0.57 | mixed |
+| covered van | (none) | car 0.53 / not in BNVD | unfamiliar |
+| CNG | (none) | nearest car 0.63 / 0.57 | unfamiliar |
+| leguna | (none) | nearest car 0.475 / truck 0.625 | unfamiliar |
+| easybike | (none) | not in RSUD / car 0.435 | unfamiliar |
+| rickshaw | (none) | nearest bicycle 0.44 / 0.445 | unfamiliar |
+| rickshaw van | (none) | nearest bicycle 0.38 / 0.645 | unfamiliar |
+| bhotbhoti, power tiller, wheelbarrow, shopping van | (none) | BNVD only, max 0.75 | unfamiliar |
+| person | person | **nearest is car** (0.35 / 0.345) | proxy fails for person (traffic crops contain vehicles) |
+
+**Contradiction with the provisional 2×2 (reported prominently):** CLAUDE.md's example puts Dhaka **bus** and **truck** in "familiar name / unfamiliar appearance". By this proxy, both are recognised as their COCO class in 80–94% of crops, so their appearance looks *familiar* to these encoders. If the proxy decides the cells, the "familiar name / unfamiliar appearance" cell is left with **rickshaw** (and possibly covered van), which makes it thin.
+
+**Proposed objective rule (user decides at the freeze):** familiar appearance = the class's own COCO counterpart wins the DINOv2 kNN vote in ≥ 75% of crops **in both datasets**. Classes with no COCO counterpart are unfamiliar. Person is excluded from the appearance axis as a reference class. LVIS references (more vehicle types) would sharpen this, but are not done.
