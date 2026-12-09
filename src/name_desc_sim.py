@@ -30,7 +30,8 @@ def owlv2_encoder():
     def embed(texts):
         x = proc(text=texts, return_tensors="pt", padding=True, truncation=True)
         with torch.no_grad():
-            return model.owlv2.get_text_features(input_ids=x["input_ids"], attention_mask=x["attention_mask"])
+            # transformers 5 returns an output object; pooler_output is the projected text embedding (checked)
+            return model.owlv2.get_text_features(input_ids=x["input_ids"], attention_mask=x["attention_mask"]).pooler_output
     return embed
 
 
