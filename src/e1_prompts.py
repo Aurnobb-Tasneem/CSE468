@@ -50,6 +50,37 @@ def prompt_table(prompts, classes, conditions):
     return table
 
 
+def load_shared(dataset, split, split_file="", data_base="/kaggle/input", max_images=0):
+    """GT for the requested official split(s) (and optional frozen split file) as one COCO dict whose
+    categories are the shared class names from configs/label_map.json. Returns (root, gt, shared, map_status)."""
+    from yolo_data import find_root, load_yolo
+    root = find_root(dataset, data_base)
+    lmap_all = json.loads((ROOT / "configs/label_map.json").read_text(encoding="utf-8"))
+    lmap = {k: v.rstrip("?") for k, v in lmap_all[dataset].items()}
+    keep = set((ROOT / split_file).read_text().split()) if split_file else None
+    shared = sorted(set(lmap.values()))
+    cid = {c: i for i, c in enumerate(shared)}
+    gt = {"images": [], "annotations": [], "categories": [{"id": i, "name": c} for c, i in cid.items()]}
+    for sp in split.split(",") if split else [""]:
+        coco = load_yolo(root, sp)
+        names = {c["id"]: c["name"] for c in coco["categories"]}
+        new_id = {}
+        for im in coco["images"]:
+            if keep is None or im["file_name"] in keep:
+                new_id[im["id"]] = len(gt["images"])
+                gt["images"].append({**im, "id": new_id[im["id"]]})
+        for a in coco["annotations"]:
+            if a["image_id"] in new_id and names[a["category_id"]] in lmap:
+                gt["annotations"].append({**a, "id": len(gt["annotations"]), "image_id": new_id[a["image_id"]],
+                                          "category_id": cid[lmap[names[a["category_id"]]]]})
+    if max_images:
+        gt["images"] = gt["images"][:max_images]
+        ids = {im["id"] for im in gt["images"]}
+        gt["annotations"] = [a for a in gt["annotations"] if a["image_id"] in ids]
+    assert gt["images"], "no images selected"
+    return root, gt, shared, lmap_all["status"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", required=True)
@@ -66,34 +97,10 @@ def main():
     args = ap.parse_args()
     import evaluate
     import models
-    from yolo_data import find_root, load_yolo
 
-    root = find_root(args.dataset, args.data_base)
-    lmap_all = json.loads((ROOT / "configs/label_map.json").read_text(encoding="utf-8"))
-    lmap = {k: v.rstrip("?") for k, v in lmap_all[args.dataset].items()}
-    keep = set((ROOT / args.split_file).read_text().split()) if args.split_file else None
-
-    # Merge the requested official splits into one COCO dict, with shared class names as categories.
-    shared = sorted(set(lmap.values()))
+    root, gt, shared, map_status = load_shared(args.dataset, args.split, args.split_file, args.data_base,
+                                               args.max_images)
     cid = {c: i for i, c in enumerate(shared)}
-    gt = {"images": [], "annotations": [], "categories": [{"id": i, "name": c} for c, i in cid.items()]}
-    for split in args.split.split(",") if args.split else [""]:
-        coco = load_yolo(root, split)
-        names = {c["id"]: c["name"] for c in coco["categories"]}
-        new_id = {}
-        for im in coco["images"]:
-            if keep is None or im["file_name"] in keep:
-                new_id[im["id"]] = len(gt["images"])
-                gt["images"].append({**im, "id": new_id[im["id"]]})
-        for a in coco["annotations"]:
-            if a["image_id"] in new_id and names[a["category_id"]] in lmap:
-                gt["annotations"].append({**a, "id": len(gt["annotations"]), "image_id": new_id[a["image_id"]],
-                                          "category_id": cid[lmap[names[a["category_id"]]]]})
-    if args.max_images:
-        gt["images"] = gt["images"][:args.max_images]
-        ids = {im["id"] for im in gt["images"]}
-        gt["annotations"] = [a for a in gt["annotations"] if a["image_id"] in ids]
-    assert gt["images"], "no images selected"
 
     prompts = json.loads((ROOT / args.prompts).read_text(encoding="utf-8"))
     table = prompt_table(prompts, shared, args.conditions.split(","))
@@ -148,7 +155,7 @@ def main():
     commit = ROOT / "COMMIT"
     (out / "meta.json").write_text(json.dumps({
         **vars(args), "n_images": len(gt["images"]), "checkpoint": models.CHECKPOINTS[args.model],
-        "label_map_status": lmap_all["status"], "prompts_version": prompts.get("version"),
+        "label_map_status": map_status, "prompts_version": prompts.get("version"),
         "transformers": transformers.__version__, "ultralytics": ultralytics.__version__,
         "seconds": round(time.time() - t0), "commit": commit.read_text().strip() if commit.exists() else ""}, indent=1))
 
