@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def image_list(root, split, split_file):
     """Absolute image paths for an official split, optionally filtered by a frozen split file."""
     from yolo_data import load_yolo
-    files = [im["file_name"] for im in load_yolo(root, split)["images"]]
+    files = [im["file_name"] for sp in (split.split(",") if split else [""]) for im in load_yolo(root, sp)["images"]]
     if split_file:
         keep = set((ROOT / split_file).read_text().split())
         files = [f for f in files if f in keep]
