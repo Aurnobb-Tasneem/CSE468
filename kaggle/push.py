@@ -101,7 +101,7 @@ def main():
         out = (st.stdout + st.stderr).lower()
         m = re.search(r"kernelworkerstatus\.(\w+)", out)
         # Only Kaggle's status field decides; a network error ("...nameresolutionerror...") just means poll again.
-        status = m.group(1) if m else ("not found" if "404" in out or "not found" in out else "")
+        status = m.group(1) if m else ("not found" if any(k in out for k in ("404", "not found", "cannot access kernel")) else "")
         print(f"{(time.time() - t0) / 60:.0f} min: {status or 'no status (network?): ' + out.strip()[-120:]}", flush=True)
         if status in ("complete", "error", "cancel_acknowledged", "cancel_requested", "not found"):
             break
