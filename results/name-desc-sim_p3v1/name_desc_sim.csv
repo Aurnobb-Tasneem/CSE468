@@ -1,0 +1,31 @@
+class,encoder,name,description,cos_name,cos_category
+CNG,owlv2-clip,CNG,"Small three-wheeled motorized taxi, typically yellow, carrying passengers",0.6707,0.689
+bhotbhoti,owlv2-clip,bhotbhoti,Small three-wheeled auto rickshaw red carrying goods,0.3364,0.7781
+bus,owlv2-clip,bus,Large rectangular yellow coach carrying passengers,0.6233,0.6233
+car,owlv2-clip,car,Medium-sized four-wheeled sedan carrying passengers,0.6842,0.6842
+covered van,owlv2-clip,covered van,Large boxy cargo delivery truck,0.7582,0.9126
+easybike,owlv2-clip,easybike,Small motorized three-wheeled cart carrying passengers,0.5256,0.7592
+leguna,owlv2-clip,leguna,"Small boxy, four-wheel bus carries passengers",0.3495,0.8041
+microbus,owlv2-clip,microbus,"Compact van, four wheels, cabin, mostly red, carries passengers",0.5522,0.4672
+motorcycle,owlv2-clip,motorcycle,"Two-wheeled, metal body scooter, red, passenger",0.5425,0.5425
+pickup,owlv2-clip,pickup truck,Large boxy four-wheeled cargo carrier,0.3714,0.3714
+power tiller,owlv2-clip,power tiller,Small red car-like vehicle with wheelbarrow attached,0.6459,0.6987
+rickshaw,owlv2-clip,rickshaw,Small open three-wheeled vehicle carries passengers,0.5678,0.7334
+rickshaw van,owlv2-clip,rickshaw van,Small three-wheeled open cargo vehicle,0.7997,0.8914
+truck,owlv2-clip,truck,Large boxy four-wheeled cargo carrier,0.6198,0.6198
+wheelbarrow,owlv2-clip,wheelbarrow,"Small cart with two wheels, open body, typically red, carries goods",0.5626,0.6795
+CNG,gdino-bert,CNG,"Small three-wheeled motorized taxi, typically yellow, carrying passengers",0.3136,0.4374
+bhotbhoti,gdino-bert,bhotbhoti,Small three-wheeled auto rickshaw red carrying goods,0.2627,0.5498
+bus,gdino-bert,bus,Large rectangular yellow coach carrying passengers,0.3615,0.3615
+car,gdino-bert,car,Medium-sized four-wheeled sedan carrying passengers,0.2989,0.2989
+covered van,gdino-bert,covered van,Large boxy cargo delivery truck,0.5429,0.5268
+easybike,gdino-bert,easybike,Small motorized three-wheeled cart carrying passengers,0.4163,0.4064
+leguna,gdino-bert,leguna,"Small boxy, four-wheel bus carries passengers",0.3386,0.56
+microbus,gdino-bert,microbus,"Compact van, four wheels, cabin, mostly red, carries passengers",0.3865,0.4093
+motorcycle,gdino-bert,motorcycle,"Two-wheeled, metal body scooter, red, passenger",0.3293,0.3293
+pickup,gdino-bert,pickup truck,Large boxy four-wheeled cargo carrier,0.2992,0.2992
+power tiller,gdino-bert,power tiller,Small red car-like vehicle with wheelbarrow attached,0.3183,0.707
+rickshaw,gdino-bert,rickshaw,Small open three-wheeled vehicle carries passengers,0.3301,0.415
+rickshaw van,gdino-bert,rickshaw van,Small three-wheeled open cargo vehicle,0.4253,0.5338
+truck,gdino-bert,truck,Large boxy four-wheeled cargo carrier,0.229,0.229
+wheelbarrow,gdino-bert,wheelbarrow,"Small cart with two wheels, open body, typically red, carries goods",0.4289,0.3883

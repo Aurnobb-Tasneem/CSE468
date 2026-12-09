@@ -1,0 +1,17 @@
+{
+ "prompts": "prompts/v1_draft.json",
+ "desc": "results/p3-generate_20261209-1522_fd746d3/p3.json",
+ "out": "results/name-desc-sim_p3v1",
+ "encoders": {
+  "owlv2-clip": [
+   "google/owlv2-base-patch16-ensemble",
+   "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+  ],
+  "gdino-bert": [
+   "IDEA-Research/grounding-dino-tiny",
+   "a2bb814dd30d776dcf7e30523b00659f4f141c71"
+  ]
+ },
+ "n_classes": 15,
+ "commit": "c19c3d9eb68277c982b698fce0970dc04ca7de83"
+}
