@@ -1,0 +1,33 @@
+{
+ "hf_dataset": "iisc-aim/BMD-45",
+ "revision": "3e3f6a0b4834d282890c34986216c487914c5dff",
+ "block": 10000,
+ "guard": 300,
+ "seed": 0,
+ "shares": {
+  "test": 0.3,
+  "dev": 0.1,
+  "fewshot_pool": 0.6
+ },
+ "sizes": {
+  "test": [
+   1500,
+   50
+  ],
+  "dev": [
+   400,
+   50
+  ],
+  "fewshot_pool": [
+   1500,
+   100
+  ]
+ },
+ "n_blocks": 100,
+ "dropped_near_boundary": 1403,
+ "eligible": {
+  "fewshot_pool": 20919,
+  "dev": 3382,
+  "test": 3002
+ }
+}

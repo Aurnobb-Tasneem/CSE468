@@ -1,0 +1,15 @@
+class,test,dev,fewshot_pool
+(images),1500,400,1500
+Bicycle,181,50,192
+Bus,603,144,563
+Hatchback,1467,378,1498
+LCV,771,190,765
+MUV,383,95,386
+Mini-bus,60,50,100
+SUV,652,179,646
+Sedan,830,231,827
+Tempo-traveller,166,53,172
+Three-wheeler,2778,671,2811
+Truck,437,104,435
+Two-wheeler,6969,1902,7244
+Van,167,50,178

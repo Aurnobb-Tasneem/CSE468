@@ -1,18 +1,63 @@
 {
- "status": "Pairs decided by the user 2026-12-09 (human hauler=leguna, auto rickshaw=CNG, rickshaw van=Van, micro bus=MPV; ShoppingVan=vendor cart, own class). Freezes with the taxonomy.",
+ "status": "Pairs decided by the user 2026-12-09 (human hauler=leguna, auto rickshaw=CNG, rickshaw van=Van, micro bus=MPV; ShoppingVan=vendor cart, own class). Freezes with the taxonomy. bmd45 block is a DRAFT (entries marked ? await the user's taxonomy review).",
  "rsud20k": {
-  "person": "person", "rickshaw": "rickshaw", "rickshaw van": "rickshaw van", "auto rickshaw": "CNG",
-  "truck": "truck", "pickup truck": "pickup", "private car": "car", "motorcycle": "motorcycle",
-  "bicycle": "bicycle", "bus": "bus", "micro bus": "microbus", "covered van": "covered van", "human hauler": "leguna"
+  "person": "person",
+  "rickshaw": "rickshaw",
+  "rickshaw van": "rickshaw van",
+  "auto rickshaw": "CNG",
+  "truck": "truck",
+  "pickup truck": "pickup",
+  "private car": "car",
+  "motorcycle": "motorcycle",
+  "bicycle": "bicycle",
+  "bus": "bus",
+  "micro bus": "microbus",
+  "covered van": "covered van",
+  "human hauler": "leguna"
  },
  "bangladeshi-native": {
-  "Bhotbhoti": "bhotbhoti", "Bicycle": "bicycle", "Bus": "bus", "CNG": "CNG", "Car": "car", "Easybike": "easybike",
-  "Leguna": "leguna", "MPV": "microbus", "Motorbike": "motorcycle", "Pedestrian": "person", "Pickup": "pickup",
-  "PowerTiller": "power tiller", "Rickshaw": "rickshaw", "ShoppingVan": "shopping van", "Truck": "truck",
-  "Van": "rickshaw van", "Wheelbarrow": "wheelbarrow"
+  "Bhotbhoti": "bhotbhoti",
+  "Bicycle": "bicycle",
+  "Bus": "bus",
+  "CNG": "CNG",
+  "Car": "car",
+  "Easybike": "easybike",
+  "Leguna": "leguna",
+  "MPV": "microbus",
+  "Motorbike": "motorcycle",
+  "Pedestrian": "person",
+  "Pickup": "pickup",
+  "PowerTiller": "power tiller",
+  "Rickshaw": "rickshaw",
+  "ShoppingVan": "shopping van",
+  "Truck": "truck",
+  "Van": "rickshaw van",
+  "Wheelbarrow": "wheelbarrow"
  },
  "poribohon": {
-  "bike": "motorcycle", "bus": "bus", "car": "car", "cng": "CNG", "easybike": "easybike", "leguna": "leguna",
-  "rickshaw": "rickshaw", "truck": "truck", "van": "rickshaw van"
+  "bike": "motorcycle",
+  "bus": "bus",
+  "car": "car",
+  "cng": "CNG",
+  "easybike": "easybike",
+  "leguna": "leguna",
+  "rickshaw": "rickshaw",
+  "truck": "truck",
+  "van": "rickshaw van"
+ },
+ "bmd45": {
+  "Two-wheeler": "motorcycle",
+  "Three-wheeler": "CNG?",
+  "Hatchback": "car",
+  "Sedan": "car",
+  "SUV": "car",
+  "MUV": "car",
+  "Bus": "bus",
+  "Truck": "truck",
+  "LCV": "pickup?",
+  "Bicycle": "bicycle",
+  "Van": "microbus?",
+  "Tempo-traveller": "tempo traveller?",
+  "Mini-bus": "minibus?"
  }
 }

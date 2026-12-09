@@ -70,10 +70,15 @@ def load_shared(dataset, split, split_file="", data_base="/kaggle/input", max_im
     """GT for the requested official split(s) (and optional frozen split file) as one COCO dict whose
     categories are the shared class names from configs/label_map.json. Returns (root, gt, shared, map_status)."""
     from yolo_data import find_root, load_yolo
-    root = find_root(dataset, data_base)
     lmap_all = json.loads((ROOT / "configs/label_map.json").read_text(encoding="utf-8"))
     lmap = {k: v.rstrip("?") for k, v in lmap_all[dataset].items()}
     keep = set((ROOT / split_file).read_text().splitlines()) if split_file else None
+    if dataset == "bmd45":  # fetched from Hugging Face, not a Kaggle dataset (bmd45_fetch.py)
+        from bmd45_fetch import ensure, load_bmd45 as load_yolo
+        assert keep, "bmd45 needs a split file (only the frozen subset is fetched)"
+        root = ensure(sorted(keep))
+    else:
+        root = find_root(dataset, data_base)
     shared = sorted(set(lmap.values()))
     cid = {c: i for i, c in enumerate(shared)}
     gt = {"images": [], "annotations": [], "categories": [{"id": i, "name": c} for c, i in cid.items()]}

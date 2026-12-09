@@ -78,3 +78,4 @@ The official Roboflow splits leak: 46% of test images have a near-duplicate (DIN
   - **IDD**: official download behind a site form (account need unverified), license unknown, only "autorickshaw" as a regional class. **DriveIndia**: only auto-rickshaw regional; terms unclear.
   - Recommendation: BMD-45. Awaiting the user's choice and OK on the image-subset download size.
   - Note: BMD-45's Grounding DINO zero-shot figure is reported as "0.13 mAP@50:95" on a 3,000-image reference set (not val) next to other baselines of 0.46/0.39, so it is a fraction (≈13 mAP). Cite it as such.
+- **2026-12-09: User APPROVED BMD-45 for E4** and a ~3,400-image subset (~11 GB estimated), fetched inside Kaggle jobs only, never to the laptop.
