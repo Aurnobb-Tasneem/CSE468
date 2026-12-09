@@ -33,3 +33,4 @@
 | 2026-12-09 | aurnobb | cse468-bmd45-fetch / bmd45-fetch_20261209-1616_0db0c30 | Kaggle CPU | 0 (CPU) | bmd45-fetch | 0db0c30 |
 | 2026-12-10 | aurnobb | cse468-name-freq / name-freq_20261209-1812_e50a708 | Kaggle CPU | 0 (CPU) | name-freq | e50a708 |
 | 2026-12-10 | aurnobb | cse468-appearance-bnvd / appearance-bnvd_20261209-1738_94370af | Kaggle GPU | 0.37 (kernel runtime; ~1.9 h of the 2.27 h wall time was queueing) | appearance-bnvd | 94370af |
+| 2026-12-10 | aurnobb | cse468-appearance-bmd45 / appearance-bmd45_20261209-2055_068d70f | Kaggle GPU | <= 0.14 | appearance-bmd45 | 068d70f |

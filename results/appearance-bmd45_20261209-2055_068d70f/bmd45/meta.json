@@ -1,0 +1,39 @@
+{
+ "script": "src/appearance_sim.py",
+ "args": {
+  "dataset": "bmd45",
+  "k_coco": 100,
+  "k_regional": 200,
+  "seed": 0,
+  "split": "train",
+  "split_file": "splits/bmd45/fewshot_pool.txt",
+  "min_side": 96,
+  "out": "results/appearance-bmd45_20261209-2055_068d70f/bmd45"
+ },
+ "min_side": 96,
+ "knn": 10,
+ "anchors": [
+  "bicycle",
+  "bike",
+  "car",
+  "hatchback",
+  "motorbike",
+  "motorcycle",
+  "muv",
+  "private car",
+  "sedan",
+  "suv",
+  "two-wheeler"
+ ],
+ "encoders": {
+  "dinov2": [
+   "facebook/dinov2-base",
+   "f9e44c814b77203eaa57a6bdbbd535f21ede1415"
+  ],
+  "clip": [
+   "openai/clip-vit-base-patch32",
+   "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+  ]
+ },
+ "commit": "068d70f625b2b029a19dd3a9d83a7795665fec0d"
+}

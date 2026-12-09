@@ -155,3 +155,9 @@ Source: [results/appearance-bnvd_20261209-1738_94370af/bnvd/appearance_sim.csv](
 - CNG 0.57 → 0.68 (nearest COCO class still car), MPV/microbus 0.88 → 0.94, power tiller 0.59 → 0.63.
 
 **For the freeze review:** a hard 75% cut puts truck on a knife edge. Options: (a) keep 75% and accept truck as unfamiliar on BNVD (then it fails "both datasets" and is unfamiliar overall); (b) use the mean share across datasets; (c) mark classes within ±5 points of the cut as "borderline" and report them separately in E2. Recommendation: (c), decided before any E1 numbers exist.
+
+## Appearance proxy v2, BMD-45 (India, 2026-12-10)
+Source: [results/appearance-bmd45_20261209-2055_068d70f/bmd45/appearance_sim.csv](results/appearance-bmd45_20261209-2055_068d70f/bmd45/appearance_sim.csv) (fewshot_pool, crops ≥96 px, up to 200 per class; Bicycle 98, Mini-bus 72, Van 124, Tempo-traveller 136 crops). DINOv2 kNN majority COCO class and its share:
+- Familiar (own COCO class ≥75%): MUV/Sedan/Hatchback/SUV → car 0.89–0.98; Two-wheeler → motorcycle 0.94; Bus → bus 0.90; Bicycle → bicycle 0.83; Van → car 0.87.
+- **Truck → truck 0.735: borderline again**, as on BNVD (0.74). Truck sits just under the 75% cut in both countries, which strengthens the case for a "borderline" group rather than a hard cut.
+- Unfamiliar (no COCO counterpart wins clearly): Three-wheeler → car 0.42 (cf. Bangladesh CNG → car 0.68 on BNVD), LCV → car 0.51, Tempo-traveller → car 0.63, Mini-bus → bus 0.71.
