@@ -1,0 +1,9 @@
+{
+ "dataset": "rsud20k",
+ "split": "train",
+ "dups": "results/audit-rsud20k_20261208-2052_78d7480/near_duplicates.csv.gz",
+ "out": "results/dedup-rsud20k_20261209-0320_2feb958",
+ "n_images": 18681,
+ "n_kept": 7936,
+ "commit": "2feb9581a4b62dd02c004e222ad055eedbd3c5b5"
+}
