@@ -25,6 +25,10 @@ ALIASES = {
     "pickup truck": ["pickup", "pick-up"], "private car": ["car"], "motorcycle": ["motorcycle", "motorbike", "bike"],
     "bicycle": ["bicycle", "cycle", "bike"], "bus": ["bus"], "micro bus": ["microbus", "micro bus", "minibus"],
     "covered van": ["covered van"], "human hauler": ["human hauler", "hauler", "leguna", "tempo"],
+    # BNVD-only classes (second kit, 2026-12-09)
+    "Easybike": ["easybike", "easy bike", "rickshaw", "tomtom", "toto"], "Bhotbhoti": ["bhotbhoti", "nosimon", "korimon"],
+    "PowerTiller": ["power tiller", "tiller", "tractor"], "ShoppingVan": ["shopping van", "van", "vendor cart", "hawker"],
+    "Wheelbarrow": ["wheelbarrow", "handcart", "thela"],
 }
 
 
@@ -42,8 +46,16 @@ def crops(args):
     root = find_root(args.dataset)
     coco = load_yolo(root, args.split)
     names = {c["id"]: c["name"] for c in coco["categories"]}
+    # Writers must not see dev/test images: a flat dataset (BNVD) is restricted to its fewshot_pool file.
+    keep = set((Path(__file__).resolve().parent.parent / args.split_file).read_text().splitlines()) if args.split_file else None
+    classes = set(args.classes.split(",")) if args.classes else None
+    if classes:
+        names = {cid: n for cid, n in names.items() if n in classes}
+        assert len(names) == len(classes), f"unknown class in --classes: {classes - set(names.values())}"
     by_cls = defaultdict(list)
     for a in coco["annotations"]:
+        if a["category_id"] not in names or (keep is not None and coco["images"][a["image_id"]]["file_name"] not in keep):
+            continue
         if min(a["bbox"][2:]) >= 48:
             by_cls[a["category_id"]].append(a)
     rng = random.Random(args.seed)
@@ -105,6 +117,8 @@ if __name__ == "__main__":
     c = sub.add_parser("crops")
     c.add_argument("--dataset", required=True)
     c.add_argument("--split", default="train", help="\"\" for a flat dataset with no splits (BNVD)")
+    c.add_argument("--split-file", default="", help="only images listed here (e.g. splits/bnvd/fewshot_pool.txt)")
+    c.add_argument("--classes", default="", help="comma-separated source labels to include (default: all)")
     c.add_argument("--per-class", type=int, default=12)
     c.add_argument("--seed", type=int, default=0)
     c.add_argument("--out", required=True)
