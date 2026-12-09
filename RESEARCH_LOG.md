@@ -308,3 +308,4 @@ Dated entries: what ran, results (with links to result files), interpretation, o
   - Grounding DINO BERT (mean-pooled): compressed range 0.23–0.54 with car and truck among the lowest; mean-pooled BERT similarity is known to be poorly calibrated. **Uninformative as computed**; consider dropping it or using GDINO's projected text features.
   - To be recomputed with P2 (human) descriptions; not a finding yet.
 - **BNVD appearance rerun queued 77 min again** with no other GPU job running. Second time in a row, so the weekly GPU quota may be exhausted (hard stop 6); asked the user to check kaggle.com instead of re-pushing again.
+- Loop tick 19:49 UTC: the BNVD appearance rerun left Kaggle's queue and is RUNNING after ~2 h queued, so the delay was Kaggle capacity, not an exhausted quota. Nothing else unblocked: E1 waits on P2 and the freeze.
