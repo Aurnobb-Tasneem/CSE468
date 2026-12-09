@@ -36,7 +36,8 @@ IMG_URL = "http://images.cocodataset.org/val2017/{:012d}.jpg"
 ENCODERS = {"dinov2": "facebook/dinov2-base", "clip": "openai/clip-vit-base-patch32"}
 MIN_SIDE = 48  # v1 default; v2 runs pass --min-side 96
 KNN = 10
-ANCHORS = {"car", "private car", "motorcycle", "motorbike", "bike", "bicycle"}  # familiar-appearance anchors
+ANCHORS = {"car", "private car", "motorcycle", "motorbike", "bike", "bicycle",  # familiar-appearance anchors
+           "hatchback", "sedan", "suv", "muv", "two-wheeler"}  # BMD-45 names for the same anchors
 
 
 def crop(img, bbox, W, H):
@@ -77,9 +78,14 @@ def coco_crops(k, rng):
 
 
 def regional_crops(dataset, k, rng, split="train", split_file=""):
-    root = find_root(dataset)
-    coco = load_yolo(root, split)
     keep = set(Path(split_file).read_text().splitlines()) if split_file else None
+    if dataset == "bmd45":  # fetched from Hugging Face (Kaggle only), not a Kaggle dataset
+        from bmd45_fetch import ensure, load_bmd45
+        root = ensure(sorted(keep))
+        coco = load_bmd45(root, split)
+    else:
+        root = find_root(dataset)
+        coco = load_yolo(root, split)
     names = {c["id"]: c["name"] for c in coco["categories"]}
     by = defaultdict(list)
     for a in coco["annotations"]:
