@@ -21,3 +21,6 @@ Example (not a real class answer): `small green three-wheeled vehicle with a met
    ```
    Fix anything marked FAIL and re-run until it says "all descriptions pass". No repo on your machine? Send the file to the group lead, who runs the check and tells you what to fix (without showing you other writers' files).
 4. Send your file to the group lead **only**. It will be stored in `prompts/p2_drafts/` after all three are in.
+
+## Second kit: five BNVD-only classes (added 2026-12-09)
+`p2_kit_bnvd.zip` has crops for Bhotbhoti, Easybike, PowerTiller, ShoppingVan (a street vendor's cart) and Wheelbarrow, taken from BNVD's few-shot pool only. Same rules and steps: copy `template_bnvd.json` to `<your-first-name>_bnvd.json`, fill it, run the same check command on it, and send it to the group lead with your first file. Two crops with wrong labels (a subtitle overlay, a police vehicle) were left out, so PowerTiller and ShoppingVan show 11 crops.
