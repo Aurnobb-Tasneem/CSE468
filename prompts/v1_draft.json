@@ -31,7 +31,7 @@
   "leguna":       {"P0": "leguna",       "P1": "shared minibus",    "P5": "লেগুনা",       "P6": ["human hauler", "tempo"]},
   "bhotbhoti":    {"P0": "bhotbhoti",    "P1": "motorized cart",    "P5": "ভটভটি",        "P6": ["nosimon", "korimon"]},
   "power tiller": {"P0": "power tiller", "P1": "two-wheel tractor", "P5": "পাওয়ার টিলার", "P6": []},
-  "shopping van": {"P0": "shopping van", "P1": "vendor cart",       "P5": "ভ্যান",         "P6": [], "note": "meaning of BNVD 'ShoppingVan' unconfirmed; check crops"},
+  "shopping van": {"P0": "shopping van", "P1": "vendor cart",       "P5": "ফেরিওয়ালার ভ্যান", "P6": ["hawker van"], "note": "user 2026-12-09: a street vendor's cart (van-gari); P5 needs the native-speaker check"},
   "wheelbarrow":  {"P0": "wheelbarrow",  "P1": "handcart",          "P5": "ঠেলাগাড়ি",     "P6": ["thela gari"]}
  }
 }
