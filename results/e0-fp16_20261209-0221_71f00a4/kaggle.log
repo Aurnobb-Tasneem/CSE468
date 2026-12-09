@@ -1,0 +1,158 @@
+[{"stream_name":"stderr","time":22.852750338,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":22.852783322,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.852789166,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.852793412,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":147.312017551,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":157.887747049,"data":"loading annotations into memory...\n"}
+,{"stream_name":"stdout","time":157.887784216,"data":"Done (t=0.48s)\n"}
+,{"stream_name":"stdout","time":157.887789766,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":157.887796049,"data":"index created!\n"}
+,{"stream_name":"stderr","time":158.276825395,"data":"\rLoading weights:   0%|          | 0/978 [00:00\u003c?, ?it/s]\rLoading weights:  27%|██▋       | 261/978 [00:00\u003c00:00, 2605.66it/s]\rLoading weights:  53%|█████▎    | 522/978 [00:00\u003c00:00, 2509.19it/s]\rLoading weights:  79%|███████▉  | 774/978 [00:00\u003c00:00, 2496.12it/s]\rLoading weights: 100%|██████████| 978/978 [00:00\u003c00:00, 2521.76it/s]\n"}
+,{"stream_name":"stdout","time":454.07343571,"data":"Loading and preparing results...\n"}
+,{"stream_name":"stdout","time":454.07349508,"data":"DONE (t=0.49s)\n"}
+,{"stream_name":"stdout","time":454.073499258,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":454.073502315,"data":"index created!\n"}
+,{"stream_name":"stdout","time":454.073505096,"data":"Running per image evaluation...\n"}
+,{"stream_name":"stdout","time":454.073507865,"data":"Evaluate annotation type *bbox*\n"}
+,{"stream_name":"stdout","time":454.073510713,"data":"DONE (t=6.87s).\n"}
+,{"stream_name":"stdout","time":454.073513481,"data":"Accumulating evaluation results...\n"}
+,{"stream_name":"stdout","time":454.07351629,"data":"DONE (t=2.26s).\n"}
+,{"stream_name":"stdout","time":454.073519101,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.514\n"}
+,{"stream_name":"stdout","time":454.073522006,"data":" Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.672\n"}
+,{"stream_name":"stdout","time":454.073524787,"data":" Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.562\n"}
+,{"stream_name":"stdout","time":454.073527552,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.403\n"}
+,{"stream_name":"stdout","time":454.073530322,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.546\n"}
+,{"stream_name":"stdout","time":454.073533165,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.654\n"}
+,{"stream_name":"stdout","time":454.073535949,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.401\n"}
+,{"stream_name":"stdout","time":454.07353872,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.671\n"}
+,{"stream_name":"stdout","time":454.073541573,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.749\n"}
+,{"stream_name":"stdout","time":454.073544343,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.591\n"}
+,{"stream_name":"stdout","time":454.073558399,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.770\n"}
+,{"stream_name":"stdout","time":454.073560928,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.887\n"}
+,{"stream_name":"stdout","time":454.073563245,"data":"{'model': 'gdino-tiny', 'AP': np.float64(51.38), 'AP50': np.float64(67.24), 'n_images': 500, 'n_preds': 150000, 'status': 'ok'}\n"}
+,{"stream_name":"stderr","time":461.66439054,"data":"\rLoading weights:   0%|          | 0/1182 [00:00\u003c?, ?it/s]\rLoading weights:  22%|██▏       | 255/1182 [00:00\u003c00:00, 2534.79it/s]\rLoading weights:  43%|████▎     | 509/1182 [00:00\u003c00:00, 2467.06it/s]\rLoading weights:  65%|██████▍   | 765/1182 [00:00\u003c00:00, 2499.42it/s]\rLoading weights:  87%|████████▋ | 1029/1182 [00:00\u003c00:00, 2544.37it/s]\rLoading weights: 100%|██████████| 1182/1182 [00:00\u003c00:00, 2541.07it/s]\n"}
+,{"stream_name":"stdout","time":846.067881119,"data":"Loading and preparing results...\n"}
+,{"stream_name":"stdout","time":846.067929519,"data":"DONE (t=0.17s)\n"}
+,{"stream_name":"stdout","time":846.067933778,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":846.067936787,"data":"index created!\n"}
+,{"stream_name":"stdout","time":846.067939716,"data":"Running per image evaluation...\n"}
+,{"stream_name":"stdout","time":846.067942589,"data":"Evaluate annotation type *bbox*\n"}
+,{"stream_name":"stdout","time":846.067945388,"data":"DONE (t=6.76s).\n"}
+,{"stream_name":"stdout","time":846.067948272,"data":"Accumulating evaluation results...\n"}
+,{"stream_name":"stdout","time":846.06795112,"data":"DONE (t=1.93s).\n"}
+,{"stream_name":"stdout","time":846.067953882,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.583\n"}
+,{"stream_name":"stdout","time":846.067956748,"data":" Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.757\n"}
+,{"stream_name":"stdout","time":846.067959618,"data":" Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.642\n"}
+,{"stream_name":"stdout","time":846.067962417,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.450\n"}
+,{"stream_name":"stdout","time":846.067965204,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.621\n"}
+,{"stream_name":"stdout","time":846.067968028,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.762\n"}
+,{"stream_name":"stdout","time":846.067970877,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.419\n"}
+,{"stream_name":"stdout","time":846.067973659,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.710\n"}
+,{"stream_name":"stdout","time":846.067976439,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.780\n"}
+,{"stream_name":"stdout","time":846.067979237,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.636\n"}
+,{"stream_name":"stdout","time":846.06798202,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.805\n"}
+,{"stream_name":"stdout","time":846.067984824,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.918\n"}
+,{"stream_name":"stdout","time":846.067987654,"data":"{'model': 'gdino-base', 'AP': np.float64(58.28), 'AP50': np.float64(75.69), 'n_images': 500, 'n_preds': 150000, 'status': 'ok'}\n"}
+,{"stream_name":"stderr","time":851.560902617,"data":"\rLoading weights:   0%|          | 0/418 [00:00\u003c?, ?it/s]\rLoading weights:  63%|██████▎   | 265/418 [00:00\u003c00:00, 2647.52it/s]\rLoading weights: 100%|██████████| 418/418 [00:00\u003c00:00, 2651.70it/s]\n"}
+,{"stream_name":"stdout","time":1077.026795943,"data":"Loading and preparing results...\n"}
+,{"stream_name":"stdout","time":1077.026837781,"data":"DONE (t=0.84s)\n"}
+,{"stream_name":"stdout","time":1077.026852186,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":1077.026856896,"data":"index created!\n"}
+,{"stream_name":"stdout","time":1077.026860226,"data":"Running per image evaluation...\n"}
+,{"stream_name":"stdout","time":1077.026863544,"data":"Evaluate annotation type *bbox*\n"}
+,{"stream_name":"stdout","time":1077.026866688,"data":"DONE (t=5.83s).\n"}
+,{"stream_name":"stdout","time":1077.026869831,"data":"Accumulating evaluation results...\n"}
+,{"stream_name":"stdout","time":1077.026873391,"data":"DONE (t=1.93s).\n"}
+,{"stream_name":"stdout","time":1077.026876541,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.482\n"}
+,{"stream_name":"stdout","time":1077.026879903,"data":" Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.682\n"}
+,{"stream_name":"stdout","time":1077.026883076,"data":" Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.526\n"}
+,{"stream_name":"stdout","time":1077.026886333,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.356\n"}
+,{"stream_name":"stdout","time":1077.026889479,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.520\n"}
+,{"stream_name":"stdout","time":1077.026892711,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.664\n"}
+,{"stream_name":"stdout","time":1077.026895869,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.369\n"}
+,{"stream_name":"stdout","time":1077.026899099,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.618\n"}
+,{"stream_name":"stdout","time":1077.026902252,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.687\n"}
+,{"stream_name":"stdout","time":1077.026905831,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.535\n"}
+,{"stream_name":"stdout","time":1077.026908999,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.721\n"}
+,{"stream_name":"stdout","time":1077.026912138,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.844\n"}
+,{"stream_name":"stdout","time":1077.026915335,"data":"{'model': 'owlv2', 'AP': np.float64(48.22), 'AP50': np.float64(68.22), 'n_images': 500, 'n_preds': 150000, 'status': 'ok'}\n"}
+,{"stream_name":"stdout","time":1191.508568407,"data":"loading annotations into memory...\n"}
+,{"stream_name":"stdout","time":1191.508609378,"data":"Done (t=0.49s)\n"}
+,{"stream_name":"stdout","time":1191.5086152,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":1191.508619673,"data":"index created!\n"}
+,{"stream_name":"stderr","time":1191.877014302,"data":"\rLoading weights:   0%|          | 0/978 [00:00\u003c?, ?it/s]\rLoading weights:  28%|██▊       | 277/978 [00:00\u003c00:00, 2764.70it/s]\rLoading weights:  57%|█████▋    | 554/978 [00:00\u003c00:00, 2693.92it/s]\rLoading weights:  84%|████████▍ | 824/978 [00:00\u003c00:00, 2625.55it/s]\rLoading weights: 100%|██████████| 978/978 [00:00\u003c00:00, 2666.13it/s]\n"}
+,{"stream_name":"stdout","time":1393.975858101,"data":"Loading and preparing results...\n"}
+,{"stream_name":"stdout","time":1393.975924031,"data":"DONE (t=0.50s)\n"}
+,{"stream_name":"stdout","time":1393.97594765,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":1393.975950976,"data":"index created!\n"}
+,{"stream_name":"stdout","time":1393.975953504,"data":"Running per image evaluation...\n"}
+,{"stream_name":"stdout","time":1393.975955902,"data":"Evaluate annotation type *bbox*\n"}
+,{"stream_name":"stdout","time":1393.975958234,"data":"DONE (t=7.05s).\n"}
+,{"stream_name":"stdout","time":1393.975960592,"data":"Accumulating evaluation results...\n"}
+,{"stream_name":"stdout","time":1393.975963062,"data":"DONE (t=2.27s).\n"}
+,{"stream_name":"stdout","time":1393.975965408,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.514\n"}
+,{"stream_name":"stdout","time":1393.975967857,"data":" Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.673\n"}
+,{"stream_name":"stdout","time":1393.975970245,"data":" Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.562\n"}
+,{"stream_name":"stdout","time":1393.975973386,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.405\n"}
+,{"stream_name":"stdout","time":1393.975989267,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.547\n"}
+,{"stream_name":"stdout","time":1393.975993426,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.657\n"}
+,{"stream_name":"stdout","time":1393.975997776,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.402\n"}
+,{"stream_name":"stdout","time":1393.976001716,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.672\n"}
+,{"stream_name":"stdout","time":1393.976006096,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.749\n"}
+,{"stream_name":"stdout","time":1393.97601012,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.588\n"}
+,{"stream_name":"stdout","time":1393.976013702,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.772\n"}
+,{"stream_name":"stdout","time":1393.976017411,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.885\n"}
+,{"stream_name":"stdout","time":1393.976021017,"data":"{'model': 'gdino-tiny', 'AP': np.float64(51.4), 'AP50': np.float64(67.26), 'n_images': 500, 'n_preds': 150000, 'status': 'ok'}\n"}
+,{"stream_name":"stderr","time":1395.063301728,"data":"\rLoading weights:   0%|          | 0/1182 [00:00\u003c?, ?it/s]\rLoading weights:  22%|██▏       | 265/1182 [00:00\u003c00:00, 2648.29it/s]\rLoading weights:  45%|████▍     | 531/1182 [00:00\u003c00:00, 2651.68it/s]\rLoading weights:  67%|██████▋   | 797/1182 [00:00\u003c00:00, 2629.59it/s]\rLoading weights:  90%|█████████ | 1065/1182 [00:00\u003c00:00, 2646.40it/s]\rLoading weights: 100%|██████████| 1182/1182 [00:00\u003c00:00, 2653.28it/s]\n"}
+,{"stream_name":"stdout","time":1627.372333575,"data":"Loading and preparing results...\n"}
+,{"stream_name":"stdout","time":1627.372379155,"data":"DONE (t=0.17s)\n"}
+,{"stream_name":"stdout","time":1627.372386289,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":1627.372392143,"data":"index created!\n"}
+,{"stream_name":"stdout","time":1627.37239751,"data":"Running per image evaluation...\n"}
+,{"stream_name":"stdout","time":1627.372402127,"data":"Evaluate annotation type *bbox*\n"}
+,{"stream_name":"stdout","time":1627.37240633,"data":"DONE (t=6.71s).\n"}
+,{"stream_name":"stdout","time":1627.372410886,"data":"Accumulating evaluation results...\n"}
+,{"stream_name":"stdout","time":1627.372415369,"data":"DONE (t=1.91s).\n"}
+,{"stream_name":"stdout","time":1627.372435254,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.582\n"}
+,{"stream_name":"stdout","time":1627.372439251,"data":" Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.757\n"}
+,{"stream_name":"stdout","time":1627.372442795,"data":" Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.640\n"}
+,{"stream_name":"stdout","time":1627.372446286,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.450\n"}
+,{"stream_name":"stdout","time":1627.372450021,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.621\n"}
+,{"stream_name":"stdout","time":1627.372453868,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.762\n"}
+,{"stream_name":"stdout","time":1627.372457396,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.419\n"}
+,{"stream_name":"stdout","time":1627.372461297,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.707\n"}
+,{"stream_name":"stdout","time":1627.372465358,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.777\n"}
+,{"stream_name":"stdout","time":1627.372469591,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.634\n"}
+,{"stream_name":"stdout","time":1627.372473723,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.809\n"}
+,{"stream_name":"stdout","time":1627.372477408,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.918\n"}
+,{"stream_name":"stdout","time":1627.372481229,"data":"{'model': 'gdino-base', 'AP': np.float64(58.24), 'AP50': np.float64(75.67), 'n_images': 500, 'n_preds': 150000, 'status': 'ok'}\n"}
+,{"stream_name":"stderr","time":1627.968224329,"data":"\rLoading weights:   0%|          | 0/418 [00:00\u003c?, ?it/s]\rLoading weights:  62%|██████▏   | 261/418 [00:00\u003c00:00, 2609.69it/s]\rLoading weights: 100%|██████████| 418/418 [00:00\u003c00:00, 2657.10it/s]\n"}
+,{"stream_name":"stdout","time":1698.498347905,"data":"Loading and preparing results...\n"}
+,{"stream_name":"stdout","time":1698.498404416,"data":"DONE (t=0.78s)\n"}
+,{"stream_name":"stdout","time":1698.498412063,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":1698.498416606,"data":"index created!\n"}
+,{"stream_name":"stdout","time":1698.498420948,"data":"Running per image evaluation...\n"}
+,{"stream_name":"stdout","time":1698.498425248,"data":"Evaluate annotation type *bbox*\n"}
+,{"stream_name":"stdout","time":1698.498429735,"data":"DONE (t=6.22s).\n"}
+,{"stream_name":"stdout","time":1698.498434137,"data":"Accumulating evaluation results...\n"}
+,{"stream_name":"stdout","time":1698.498444198,"data":"DONE (t=1.86s).\n"}
+,{"stream_name":"stdout","time":1698.498447555,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.483\n"}
+,{"stream_name":"stdout","time":1698.498450811,"data":" Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.683\n"}
+,{"stream_name":"stdout","time":1698.498454105,"data":" Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.523\n"}
+,{"stream_name":"stdout","time":1698.498457219,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.357\n"}
+,{"stream_name":"stdout","time":1698.498460645,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.522\n"}
+,{"stream_name":"stdout","time":1698.498463791,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.666\n"}
+,{"stream_name":"stdout","time":1698.49846678,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.369\n"}
+,{"stream_name":"stdout","time":1698.498482902,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.619\n"}
+,{"stream_name":"stdout","time":1698.498485599,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.689\n"}
+,{"stream_name":"stdout","time":1698.498488141,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.536\n"}
+,{"stream_name":"stdout","time":1698.498490568,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.721\n"}
+,{"stream_name":"stdout","time":1698.498493076,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.845\n"}
+,{"stream_name":"stdout","time":1698.498495555,"data":"{'model': 'owlv2', 'AP': np.float64(48.34), 'AP50': np.float64(68.34), 'n_images': 500, 'n_preds': 150000, 'status': 'ok'}\n"}
+,{"stream_name":"stderr","time":1702.337617943,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1702.337653722,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1702.619519189,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1702.619551367,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1703.470850656,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1704.51848532,"data":"[NbConvertApp] Writing 321267 bytes to __results__.html\n"}
+]

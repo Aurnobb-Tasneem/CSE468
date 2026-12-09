@@ -27,3 +27,11 @@ Caveats:
 Sources: [results/e0-coco_20261208-2043_c2590ad/metrics.csv](../results/e0-coco_20261208-2043_c2590ad/metrics.csv) (N=50) and [results/e0-coco_20261208-2051_faaf4d8/metrics.csv](../results/e0-coco_20261208-2051_faaf4d8/metrics.csv) (N=500, seed 0). Kaggle Tesla T4.
 
 **Verdict: wrappers pass E0.** All three models with a published zero-shot COCO number land within +0.5 to +2.5 AP of it at N=500. The N=50 sample was easier than average (every model was 5–11 AP high). Grounding DINO's slight excess may come from our 20-class prompt chunks: a smaller vocabulary per prompt is known to raise AP (aerial OVD paper, 2601.22164). OWLv2 and YOLOE are in a plausible range but have no published COCO number to check against.
+
+## Re-run 2026-12-09 (after token-budget chunking), fp32 vs fp16, Tesla T4
+| Model | fp32 AP | fp16 AP |
+|---|---|---|
+| gdino-tiny | 51.38 | 51.40 |
+| gdino-base | 58.28 | 58.24 |
+| owlv2 | 48.22 | 48.34 |
+Source: results/e0-fp16_20261209-0221_71f00a4. GDINO fp32 is 0.3–0.5 above the first E0 run (chunking change; see RESEARCH_LOG iteration 14).

@@ -155,3 +155,11 @@ Dated entries: what ran, results (with links to result files), interpretation, o
   - **Surprise, against the provisional 2×2:** Dhaka **bus** and **truck** are matched to COCO bus/truck in 80–94% of crops, so their appearance looks familiar to these encoders. The "familiar name / unfamiliar appearance" cell may shrink to rickshaw (and possibly covered van). Microbus crops look like cars (88–94%). The proxy fails for person (nearest is car).
   - Table and a proposed objective cell rule in `docs/class_taxonomy.md`. **Not frozen; user decision.**
 - fp16 autocast added behind `--fp16` (off by default). Locally, top scores move by ≤0.005. **E0 fp32 vs fp16 on 500 COCO images queued** on Kaggle (GDINO-T, GDINO-B, OWLv2), with a 1-epoch YOLO11m timing run on RSUD20K for the supervised estimate.
+
+## 2026-12-09 (Week 1, iteration 14): fp16 validated on E0
+- [results/e0-fp16_20261209-0221_71f00a4/](results/e0-fp16_20261209-0221_71f00a4/) (≤0.49 GPU-h, Tesla T4). Same 500 COCO val images as E0, fp32 and fp16 in one run.
+  - GDINO-T 51.38 → 51.40, GDINO-B 58.28 → 58.24, OWLv2 48.22 → 48.34 AP.
+  - **All within the ±0.3 bar set in advance** (docs/e1_budget.md).
+  - Model time per 500 images: GDINO-T 316 → 206 s (1.5×), GDINO-B 392 → 233 s (1.7×), OWLv2 231 → 71 s (3.2×).
+- fp16 can therefore be used if the user approves option 2. It stays off by default until then.
+- **Side observation:** this run's fp32 GDINO AP is higher than the original E0 (GDINO-T 50.92 → 51.38, GDINO-B 57.98 → 58.28); OWLv2 is unchanged (48.22). Likely cause: today's token-budget chunking puts more of COCO's 80 classes in each prompt (fewer chunks than the old fixed 20 per chunk). Vocabulary grouping therefore moves GDINO by ~0.3–0.5 AP, which matters for full-vocabulary comparisons. The GPU type may also differ from the first E0 run. Both stay close to the published numbers, so E0 still passes.

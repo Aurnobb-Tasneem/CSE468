@@ -17,3 +17,4 @@
 | 2026-12-09 | aurnobb | cse468-crops-bnvd / crops-bnvd_20261208-2304_fa0a0d0 | Kaggle CPU | 0 (CPU) | crops-bnvd | fa0a0d0 |
 | 2026-12-09 | aurnobb | cse468-e1-timing / e1-timing_20261209-0008_7d47e0f | Kaggle GPU | <= 1.49 | e1-timing | 7d47e0f |
 | 2026-12-09 | aurnobb | cse468-appearance-v2 / appearance-v2_20261209-0041_218a668 | Kaggle GPU | <= 1.66 | appearance-v2 | 218a668 |
+| 2026-12-09 | aurnobb | cse468-e0-fp16 / e0-fp16_20261209-0221_71f00a4 | Kaggle GPU | <= 0.49 | e0-fp16 | 71f00a4 |
