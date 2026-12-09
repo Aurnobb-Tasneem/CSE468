@@ -129,3 +129,16 @@ Dated entries: what ran, results (with links to result files), interpretation, o
   - OWLv2 single-class mode runs in one pass (queries are independent; verified equal to prompting each class alone).
 - **BUG FOUND AND FIXED in `src/evaluate.py`:** pycocotools marks matches by GT id and treats id 0 as unmatched, so the first box in our 0-based loaders could never count as a true positive. Fixed by renumbering GT ids from 1 inside evaluate; regression test added. The earlier synthetic test passed only because pycocotools has the same blind spot. **No reported number was affected:** E0 uses official COCO ids (≥1), and evaluate.py had not been used for any result yet.
 - Local end-to-end check `tests/test_e1_local.py`: on a real car crop labelled with OWLv2's own top box, car P0 AP = 100 for OWLv2 (single and full) and YOLO-World. That confirms box formats and the label mapping end to end (fake data, not a result).
+
+## 2026-12-09 (Week 1, iteration 11): appearance proxy v2, supervised upper-bound script
+- **Appearance proxy v2** (`src/appearance_sim.py`):
+  - kNN score: mean cosine to the 10 nearest individual COCO crops, plus the majority class among them;
+  - size matching at ≥96 px for COCO and regional crops alike;
+  - an anchor-relative score: class minus the same dataset's car/motorcycle/bicycle mean, which absorbs camera and blur domain shift.
+
+  Running on Kaggle for RSUD20K (train) and BNVD (fewshot_pool). LVIS references are still not added.
+- **Supervised upper bound** `src/train_supervised.py`: trains an Ultralytics detector (default YOLO11m) on the training images and scores dev with the same `load_shared` GT and `evaluate.py` as E1. It also saves Ultralytics' own per-class mAP as a cross-check.
+  - Local check on fake data (32 copies of one car image): our car AP = 100 and Ultralytics' = 100.
+  - A first check with only 4 images (1 training step per epoch) gave 0 because the model hadn't learned yet; logged so a 0 is never mistaken for a pipeline bug, or the reverse.
+  - **Not run on real data yet:** the full run is likely over 2 GPU-hours and needs the user's OK once the E1 timing gives a per-model speed reference.
+- `src/e1_prompts.py`: GT building factored into `load_shared()` (reused by the supervised script); local E1 checks re-run and pass.
