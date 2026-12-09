@@ -1,0 +1,14 @@
+dataset,split,model,condition,class,n_gt,AP,ci_lo,ci_hi
+rsud20k,val,supervised-yolo11m,supervised,CNG,590,79.316,77.165,81.362
+rsud20k,val,supervised-yolo11m,supervised,bicycle,146,50.262,44.67,56.583
+rsud20k,val,supervised-yolo11m,supervised,bus,182,63.442,58.04,68.897
+rsud20k,val,supervised-yolo11m,supervised,car,1420,73.669,72.071,75.224
+rsud20k,val,supervised-yolo11m,supervised,covered van,40,42.499,28.105,56.662
+rsud20k,val,supervised-yolo11m,supervised,leguna,23,36.223,19.684,53.907
+rsud20k,val,supervised-yolo11m,supervised,microbus,241,63.294,57.596,68.795
+rsud20k,val,supervised-yolo11m,supervised,motorcycle,860,66.74,64.905,68.96
+rsud20k,val,supervised-yolo11m,supervised,person,1917,62.793,61.162,64.389
+rsud20k,val,supervised-yolo11m,supervised,pickup,74,51.007,41.597,60.531
+rsud20k,val,supervised-yolo11m,supervised,rickshaw,1587,75.378,73.788,76.781
+rsud20k,val,supervised-yolo11m,supervised,rickshaw van,240,45.105,40.371,50.301
+rsud20k,val,supervised-yolo11m,supervised,truck,65,50.18,39.403,61.239

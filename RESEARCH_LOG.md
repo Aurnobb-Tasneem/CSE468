@@ -221,3 +221,26 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - **Kaggle queueing:** sup-rsud20k has been QUEUED since 08:21 UTC (>85 min) and the relaunched sup-bnvd is QUEUED too; together they hold both GPU session slots, so P3 cannot start. Every kernel uses identical settings and P3 v0 ran fine meanwhile, so the cause is on Kaggle's side; the CLI gives no reason. Not yet verified: whether the weekly GPU quota is the cause (the CLI does not show quota).
 - **Stuck RSUD20K kernel:** the API reported QUEUED since 08:21 UTC, but the user's Kaggle page did not list it, so it was a ghost likely holding a GPU slot. It never ran and had no outputs, so it was deleted and re-pushed (no GPU time used, none logged). P3 v1 and RSUD20K now compete for the freed slot; push.py retries every 5 min.
 - **BNVD dev subset rebuilt and frozen** (`splits/bnvd/dev_subset.txt`, from [results/dev-subset-bnvd_20261209-0931_b80748d/](results/dev-subset-bnvd_20261209-0931_b80748d/)): all 3,569 dev images considered this time; 400 chosen, every class ≥50 instances, 40 fog images (10%, vs 14% of full dev). All three dev subsets are now frozen.
+
+## 2026-12-09 (Week 1, iteration 21): RSUD20K supervised upper bound
+- **Session restarted again**; pollers died, jobs continued on Kaggle. The queued P3 rerun had never been accepted (it was still retrying the push); re-pushed now that a slot is free. BNVD training running (re-attached).
+- **RSUD20K supervised upper bound** ([results/sup-rsud20k_20261209-0949_96da998/](results/sup-rsud20k_20261209-0949_96da998/), YOLO11m, 50 epochs, de-duplicated train 7,936 images, evaluated on the official val = dev, training 3.52 GPU-h). Dev AP@[.5:.95], 95% bootstrap CI:
+
+  | class | n_gt | AP | 95% CI |
+  |---|---|---|---|
+  | CNG | 590 | 79.3 | 77.2–81.4 |
+  | rickshaw | 1587 | 75.4 | 73.8–76.8 |
+  | car | 1420 | 73.7 | 72.1–75.2 |
+  | motorcycle | 860 | 66.7 | 64.9–69.0 |
+  | bus | 182 | 63.4 | 58.0–68.9 |
+  | microbus | 241 | 63.3 | 57.6–68.8 |
+  | person | 1917 | 62.8 | 61.2–64.4 |
+  | pickup | 74 | 51.0 | 41.6–60.5 |
+  | bicycle | 146 | 50.3 | 44.7–56.6 |
+  | truck | 65 | 50.2 | 39.4–61.2 |
+  | rickshaw van | 240 | 45.1 | 40.4–50.3 |
+  | covered van | 40 | 42.5 | 28.1–56.7 |
+  | leguna | 23 | 36.2 | 19.7–53.9 |
+
+  As on Poribohon, CNG is the easiest class with supervision. Leguna is the opposite here (36.2, but only 23 dev instances, CI 20–54), and rickshaw is easy here (75.4) but the hardest on Poribohon (46.9): class difficulty depends on the dataset. The rare classes (leguna, covered van, truck, pickup) have very wide CIs; dev-level comparisons on them will be weak, as expected from the audit (RSUD20K leans on BNVD for low-n classes). Cross-check vs Ultralytics: mean |Δ| 2.0; largest leguna −8.2 (n=23).
+- **GPU this week:** roughly 18–19 h logged so far (upper bounds) plus the running BNVD job (~4–5 h), so about 23 h of the ~30 h weekly quota by the time it finishes. The rest of this week's GPU should go to E1. Logged gpu_log rows for re-attached jobs now say "see meta.json" instead of a wrong wall time; the RSUD20K row was corrected by hand.

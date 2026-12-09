@@ -1,0 +1,22 @@
+{
+ "dataset": "rsud20k",
+ "train_split": "train",
+ "train_file": "splits/rsud20k/train_dedup.txt",
+ "dev_split": "val",
+ "dev_file": "",
+ "weights": "yolo11m.pt",
+ "epochs": 50,
+ "imgsz": 640,
+ "batch": 16,
+ "seed": 0,
+ "max_images": 0,
+ "n_boot": 1000,
+ "data_base": "/kaggle/input",
+ "out": "results/sup-rsud20k_20261209-0949_96da998",
+ "n_train_images": 7936,
+ "n_dev_images": 1004,
+ "train_seconds": 12661,
+ "label_map_status": "Pairs decided by the user 2026-12-09 (human hauler=leguna, auto rickshaw=CNG, rickshaw van=Van, micro bus=MPV; ShoppingVan=vendor cart, own class). Freezes with the taxonomy.",
+ "ultralytics": "8.4.230",
+ "commit": "96da9983158c7c0460edfc85d02e52fc3d8b415c"
+}
