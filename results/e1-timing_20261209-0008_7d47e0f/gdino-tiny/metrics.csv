@@ -1,0 +1,27 @@
+dataset,split,model,mode,condition,class,prompt,n_gt,AP,ci_lo,ci_hi
+rsud20k,train,gdino-tiny,single,P0,CNG,CNG,39,9.459,6.028,14.23
+rsud20k,train,gdino-tiny,single,P0,bicycle,bicycle,6,5.784,2.088,10.503
+rsud20k,train,gdino-tiny,single,P0,bus,bus,48,65.491,50.335,71.485
+rsud20k,train,gdino-tiny,single,P0,car,car,108,75.679,74.318,79.49
+rsud20k,train,gdino-tiny,single,P0,covered van,covered van,0,nan,nan,nan
+rsud20k,train,gdino-tiny,single,P0,leguna,leguna,0,nan,nan,nan
+rsud20k,train,gdino-tiny,single,P0,microbus,microbus,9,10.91,3.666,30.775
+rsud20k,train,gdino-tiny,single,P0,motorcycle,motorcycle,62,47.102,41.19,52.032
+rsud20k,train,gdino-tiny,single,P0,person,person,41,12.958,10.65,17.066
+rsud20k,train,gdino-tiny,single,P0,pickup,pickup truck,2,90.099,80.0,98.886
+rsud20k,train,gdino-tiny,single,P0,rickshaw,rickshaw,31,44.071,36.335,54.066
+rsud20k,train,gdino-tiny,single,P0,rickshaw van,rickshaw van,2,11.994,1.232,47.7
+rsud20k,train,gdino-tiny,single,P0,truck,truck,0,nan,nan,nan
+rsud20k,train,gdino-tiny,single,P1,CNG,auto rickshaw,39,18.608,10.895,22.187
+rsud20k,train,gdino-tiny,single,P1,bicycle,bicycle,6,5.784,2.088,10.503
+rsud20k,train,gdino-tiny,single,P1,bus,bus,48,65.491,50.335,71.485
+rsud20k,train,gdino-tiny,single,P1,car,car,108,75.679,74.318,79.49
+rsud20k,train,gdino-tiny,single,P1,covered van,box truck,0,nan,nan,nan
+rsud20k,train,gdino-tiny,single,P1,leguna,shared minibus,0,nan,nan,nan
+rsud20k,train,gdino-tiny,single,P1,microbus,minivan,9,20.774,9.009,32.711
+rsud20k,train,gdino-tiny,single,P1,motorcycle,motorcycle,62,47.102,41.19,52.032
+rsud20k,train,gdino-tiny,single,P1,person,pedestrian,41,15.389,12.659,21.234
+rsud20k,train,gdino-tiny,single,P1,pickup,pickup truck,2,90.099,80.0,98.886
+rsud20k,train,gdino-tiny,single,P1,rickshaw,cycle rickshaw,31,27.721,19.788,43.674
+rsud20k,train,gdino-tiny,single,P1,rickshaw van,cargo tricycle,2,1.736,0.488,8.07
+rsud20k,train,gdino-tiny,single,P1,truck,truck,0,nan,nan,nan

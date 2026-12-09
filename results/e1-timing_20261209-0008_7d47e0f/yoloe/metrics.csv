@@ -1,0 +1,27 @@
+dataset,split,model,mode,condition,class,prompt,n_gt,AP,ci_lo,ci_hi
+rsud20k,train,yoloe,single,P0,CNG,CNG,39,37.93,19.143,46.282
+rsud20k,train,yoloe,single,P0,bicycle,bicycle,6,2.167,0.289,5.846
+rsud20k,train,yoloe,single,P0,bus,bus,48,64.77,56.706,70.704
+rsud20k,train,yoloe,single,P0,car,car,108,74.504,73.571,76.898
+rsud20k,train,yoloe,single,P0,covered van,covered van,0,nan,nan,nan
+rsud20k,train,yoloe,single,P0,leguna,leguna,0,nan,nan,nan
+rsud20k,train,yoloe,single,P0,microbus,microbus,9,10.887,3.947,44.836
+rsud20k,train,yoloe,single,P0,motorcycle,motorcycle,62,19.964,15.322,24.076
+rsud20k,train,yoloe,single,P0,person,person,41,14.015,6.937,19.687
+rsud20k,train,yoloe,single,P0,pickup,pickup truck,2,23.069,9.46,43.979
+rsud20k,train,yoloe,single,P0,rickshaw,rickshaw,31,29.703,26.985,38.095
+rsud20k,train,yoloe,single,P0,rickshaw van,rickshaw van,2,0.442,0.402,1.233
+rsud20k,train,yoloe,single,P0,truck,truck,0,nan,nan,nan
+rsud20k,train,yoloe,single,P1,CNG,auto rickshaw,39,29.498,20.092,34.719
+rsud20k,train,yoloe,single,P1,bicycle,bicycle,6,2.167,0.289,5.846
+rsud20k,train,yoloe,single,P1,bus,bus,48,64.77,56.706,70.704
+rsud20k,train,yoloe,single,P1,car,car,108,74.504,73.571,76.898
+rsud20k,train,yoloe,single,P1,covered van,box truck,0,nan,nan,nan
+rsud20k,train,yoloe,single,P1,leguna,shared minibus,0,nan,nan,nan
+rsud20k,train,yoloe,single,P1,microbus,minivan,9,8.722,6.394,18.269
+rsud20k,train,yoloe,single,P1,motorcycle,motorcycle,62,19.964,15.322,24.076
+rsud20k,train,yoloe,single,P1,person,pedestrian,41,20.776,14.186,28.617
+rsud20k,train,yoloe,single,P1,pickup,pickup truck,2,23.069,9.46,43.979
+rsud20k,train,yoloe,single,P1,rickshaw,cycle rickshaw,31,30.163,26.767,36.628
+rsud20k,train,yoloe,single,P1,rickshaw van,cargo tricycle,2,0.649,0.345,2.835
+rsud20k,train,yoloe,single,P1,truck,truck,0,nan,nan,nan

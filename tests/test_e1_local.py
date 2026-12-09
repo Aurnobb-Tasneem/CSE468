@@ -28,6 +28,15 @@ for i, j in zip(st, st[1:] + [len(long)]):
     assert n <= 250, n
 assert len(st) > 1
 print(f"2. GDINO chunks {st}: ok")
+import time
+pr = ["car", "small green three-wheeled vehicle with a metal cage", "person", "bus"]
+t = time.time(); bb, ss, ll = gd.predict_single(img, pr); tb = time.time() - t
+t = time.time()
+for j, p in enumerate(pr):
+    b1, s1, _ = gd.predict(img, [p])
+    top = np.sort(ss[ll == j])[::-1][:50]
+    assert np.allclose(top, np.sort(s1)[::-1][:50], atol=2e-3), (p, top[:3], np.sort(s1)[::-1][:3])
+print(f"2b. GDINO batched single == one pass per class: ok (batched {tb:.1f}s vs loop {time.time() - t:.1f}s)")
 
 # Label = OWLv2's own top "car" box, so a correct runner must score car P0 AP high (catches box-format bugs).
 bc, sc, _ = owl.predict(img, ["car"])

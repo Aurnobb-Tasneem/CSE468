@@ -119,11 +119,11 @@ def main():
                 preds += [{"image_id": im["id"], "category_id": cid[vocab[k]], "score": float(sc),
                            "bbox": [float(x1), float(y1), float(x2 - x1), float(y2 - y1)]}
                           for (x1, y1, x2, y2), sc, k in zip(b, s, l)]
-        elif getattr(det, "independent_classes", False):
+        elif hasattr(det, "predict_single"):  # one call per image scores every class alone (OWLv2, GDINO batch)
             vocab = list(cls_prompt)
             for im in gt["images"]:
-                b, s, l = det.predict(Image.open(root / im["file_name"]).convert("RGB"),
-                                      [cls_prompt[c] for c in vocab], per_class=True)
+                b, s, l = det.predict_single(Image.open(root / im["file_name"]).convert("RGB"),
+                                             [cls_prompt[c] for c in vocab])
                 preds += [{"image_id": im["id"], "category_id": cid[vocab[k]], "score": float(sc),
                            "bbox": [float(x1), float(y1), float(x2 - x1), float(y2 - y1)]}
                           for (x1, y1, x2, y2), sc, k in zip(b, s, l)]

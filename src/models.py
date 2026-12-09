@@ -64,6 +64,28 @@ class GroundingDINO:
         return (boxes.repeat_interleave(len(classes), 0).numpy(), flat.numpy(),
                 np.tile(np.arange(len(classes)), q))
 
+    BATCH = 1  # shortcut: batching 8 prompts gave identical scores but was slower locally (52 s vs 20 s on a 4 GB GPU); GDINO is compute-bound at batch 1. Retest on a 16 GB Kaggle GPU before raising.
+
+    @torch.no_grad()
+    def predict_single(self, image, prompts):
+        """Single-class mode: each prompt scored as if it were the only class (prompt "<p>."), but run as a
+        batch instead of one pass per class. Same math as predict(image, [p]) per prompt (checked in tests/)."""
+        w, h = image.size
+        parts = []
+        for i in range(0, len(prompts), self.BATCH):
+            texts = [p + "." for p in prompts[i:i + self.BATCH]]
+            inputs = self.proc(images=[image] * len(texts), text=texts, padding=True, return_tensors="pt").to(DEVICE)
+            out = self.model(**inputs)
+            for k, t in enumerate(texts):
+                probs = out.logits[k].sigmoid().cpu()
+                offs = self.proc.tokenizer(t, return_offsets_mapping=True)["offset_mapping"]
+                tok = [j for j, (s, e) in enumerate(offs) if e > s and e <= len(t) - 1 and j < probs.shape[1]]
+                cx, cy, bw, bh = out.pred_boxes[k].cpu().unbind(-1)
+                boxes = torch.stack([(cx - bw / 2) * w, (cy - bh / 2) * h, (cx + bw / 2) * w, (cy + bh / 2) * h], -1)
+                parts.append(_topk(boxes.numpy(), probs[:, tok].max(dim=1).values.numpy(),
+                                   np.full(len(boxes), i + k)))
+        return tuple(np.concatenate(x) for x in zip(*parts))
+
     def chunks(self, classes):
         """Start indices of token-budgeted chunks: each chunk's prompt fits in MAX_TOKENS."""
         starts, used = [0], 2  # [CLS] and [SEP]
@@ -91,7 +113,8 @@ class OWLv2:
 
     # Each query's score is a dot product with the patch embeddings; queries never interact, so one
     # pass with all prompts gives every class exactly its single-class score (checked in tests/).
-    independent_classes = True
+    def predict_single(self, image, prompts):
+        return self.predict(image, prompts, per_class=True)
 
     @torch.no_grad()
     def predict(self, image, classes, per_class=False):

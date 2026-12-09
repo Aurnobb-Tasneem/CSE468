@@ -1,0 +1,27 @@
+dataset,split,model,mode,condition,class,prompt,n_gt,AP,ci_lo,ci_hi
+rsud20k,train,yolo-world,single,P0,CNG,CNG,39,3.383,1.432,5.726
+rsud20k,train,yolo-world,single,P0,bicycle,bicycle,6,9.156,1.227,14.447
+rsud20k,train,yolo-world,single,P0,bus,bus,48,70.192,61.16,77.712
+rsud20k,train,yolo-world,single,P0,car,car,108,78.165,76.318,80.107
+rsud20k,train,yolo-world,single,P0,covered van,covered van,0,nan,nan,nan
+rsud20k,train,yolo-world,single,P0,leguna,leguna,0,nan,nan,nan
+rsud20k,train,yolo-world,single,P0,microbus,microbus,9,6.002,2.21,25.23
+rsud20k,train,yolo-world,single,P0,motorcycle,motorcycle,62,44.399,36.152,48.569
+rsud20k,train,yolo-world,single,P0,person,person,41,12.425,9.974,15.817
+rsud20k,train,yolo-world,single,P0,pickup,pickup truck,2,12.376,4.386,26.748
+rsud20k,train,yolo-world,single,P0,rickshaw,rickshaw,31,27.269,18.188,37.745
+rsud20k,train,yolo-world,single,P0,rickshaw van,rickshaw van,2,0.177,0.155,0.498
+rsud20k,train,yolo-world,single,P0,truck,truck,0,nan,nan,nan
+rsud20k,train,yolo-world,single,P1,CNG,auto rickshaw,39,44.842,26.408,54.977
+rsud20k,train,yolo-world,single,P1,bicycle,bicycle,6,9.156,1.227,14.447
+rsud20k,train,yolo-world,single,P1,bus,bus,48,70.192,61.16,77.712
+rsud20k,train,yolo-world,single,P1,car,car,108,78.165,76.318,80.107
+rsud20k,train,yolo-world,single,P1,covered van,box truck,0,nan,nan,nan
+rsud20k,train,yolo-world,single,P1,leguna,shared minibus,0,nan,nan,nan
+rsud20k,train,yolo-world,single,P1,microbus,minivan,9,13.918,5.828,37.045
+rsud20k,train,yolo-world,single,P1,motorcycle,motorcycle,62,44.399,36.152,48.569
+rsud20k,train,yolo-world,single,P1,person,pedestrian,41,10.605,9.151,13.922
+rsud20k,train,yolo-world,single,P1,pickup,pickup truck,2,12.376,4.386,26.748
+rsud20k,train,yolo-world,single,P1,rickshaw,cycle rickshaw,31,18.07,11.639,26.08
+rsud20k,train,yolo-world,single,P1,rickshaw van,cargo tricycle,2,0.982,0.115,5.636
+rsud20k,train,yolo-world,single,P1,truck,truck,0,nan,nan,nan

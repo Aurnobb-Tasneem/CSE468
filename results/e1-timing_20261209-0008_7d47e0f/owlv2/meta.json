@@ -1,0 +1,24 @@
+{
+ "dataset": "rsud20k",
+ "split": "train",
+ "split_file": "",
+ "model": "owlv2",
+ "prompts": "prompts/v1_draft.json",
+ "conditions": "P0,P1",
+ "mode": "single",
+ "max_images": 50,
+ "n_boot": 10,
+ "data_base": "/kaggle/input",
+ "out": "results/e1-timing_20261209-0008_7d47e0f/owlv2",
+ "n_images": 50,
+ "checkpoint": [
+  "google/owlv2-base-patch16-ensemble",
+  "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+ ],
+ "label_map_status": "DRAFT: pairs marked ? await the user's label-pair decision (2026-12-09); freeze with the taxonomy",
+ "prompts_version": "v1-DRAFT (not frozen; needs user review, native-speaker check of P5, and the label-pair decision)",
+ "transformers": "5.27.0",
+ "ultralytics": "8.4.230",
+ "seconds": 95,
+ "commit": "7d47e0fbdadbf4da43ce01bd64555f1de96be66b"
+}
