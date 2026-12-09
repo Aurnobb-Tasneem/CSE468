@@ -1,0 +1,13 @@
+{
+ "script": "src/name_freq.py",
+ "coco_zip": "http://images.cocodataset.org/annotations/annotations_trainval2017.zip",
+ "cc3m": "google-research-datasets/conceptual_captions",
+ "cc3m_revision": "0bb028f274446e0b102c1253d087a98eeb4519a3",
+ "cc3m_files": [
+  "unlabeled/train-00000-of-00002.parquet",
+  "unlabeled/train-00001-of-00002.parquet"
+ ],
+ "prompts": "prompts/v1_draft.json,prompts/v1_india_draft.json",
+ "n_terms": 80,
+ "commit": "e50a7087f443fa4f42d70a18f092568193930069"
+}

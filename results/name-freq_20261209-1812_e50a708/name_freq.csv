@@ -1,0 +1,161 @@
+term,corpus,count,n_captions,per_million
+auto,coco_captions_train2017,33,591753,55.77
+auto rickshaw,coco_captions_train2017,1,591753,1.69
+autorickshaw,coco_captions_train2017,0,591753,0.0
+baby taxi,coco_captions_train2017,0,591753,0.0
+battery rickshaw,coco_captions_train2017,0,591753,0.0
+bhotbhoti,coco_captions_train2017,0,591753,0.0
+bicycle,coco_captions_train2017,3075,591753,5196.42
+bike,coco_captions_train2017,5023,591753,8488.34
+blicket,coco_captions_train2017,0,591753,0.0
+box truck,coco_captions_train2017,31,591753,52.39
+bus,coco_captions_train2017,13528,591753,22860.89
+car,coco_captions_train2017,11482,591753,19403.37
+cargo tricycle,coco_captions_train2017,0,591753,0.0
+chhota hathi,coco_captions_train2017,0,591753,0.0
+cng,coco_captions_train2017,0,591753,0.0
+cng auto,coco_captions_train2017,0,591753,0.0
+covered van,coco_captions_train2017,1,591753,1.69
+covered van truck,coco_captions_train2017,0,591753,0.0
+cycle,coco_captions_train2017,315,591753,532.32
+cycle rickshaw,coco_captions_train2017,1,591753,1.69
+dax,coco_captions_train2017,0,591753,0.0
+e-rickshaw,coco_captions_train2017,0,591753,0.0
+easy bike,coco_captions_train2017,0,591753,0.0
+easybike,coco_captions_train2017,0,591753,0.0
+electric rickshaw,coco_captions_train2017,0,591753,0.0
+fep,coco_captions_train2017,0,591753,0.0
+goods carrier,coco_captions_train2017,0,591753,0.0
+goods truck,coco_captions_train2017,0,591753,0.0
+handcart,coco_captions_train2017,1,591753,1.69
+hatchback,coco_captions_train2017,8,591753,13.52
+hawker van,coco_captions_train2017,0,591753,0.0
+hiace,coco_captions_train2017,0,591753,0.0
+human hauler,coco_captions_train2017,0,591753,0.0
+korimon,coco_captions_train2017,0,591753,0.0
+leguna,coco_captions_train2017,0,591753,0.0
+light commercial vehicle,coco_captions_train2017,0,591753,0.0
+lorry,coco_captions_train2017,9,591753,15.21
+micro bus,coco_captions_train2017,1,591753,1.69
+microbus,coco_captions_train2017,0,591753,0.0
+mini bus,coco_captions_train2017,1,591753,1.69
+mini truck,coco_captions_train2017,1,591753,1.69
+minibus,coco_captions_train2017,2,591753,3.38
+minivan,coco_captions_train2017,25,591753,42.25
+motorbike,coco_captions_train2017,294,591753,496.83
+motorcycle,coco_captions_train2017,9586,591753,16199.33
+motorized cart,coco_captions_train2017,3,591753,5.07
+nosimon,coco_captions_train2017,0,591753,0.0
+omni van,coco_captions_train2017,0,591753,0.0
+passenger van,coco_captions_train2017,3,591753,5.07
+pedal van,coco_captions_train2017,0,591753,0.0
+pedestrian,coco_captions_train2017,776,591753,1311.36
+person,coco_captions_train2017,24873,591753,42032.74
+pickup,coco_captions_train2017,374,591753,632.02
+pickup truck,coco_captions_train2017,322,591753,544.15
+pickup van,coco_captions_train2017,0,591753,0.0
+power tiller,coco_captions_train2017,0,591753,0.0
+private car,coco_captions_train2017,0,591753,0.0
+rickshaw,coco_captions_train2017,12,591753,20.28
+rickshaw van,coco_captions_train2017,0,591753,0.0
+riksha,coco_captions_train2017,1,591753,1.69
+scooter,coco_captions_train2017,659,591753,1113.64
+sedan,coco_captions_train2017,16,591753,27.04
+shared minibus,coco_captions_train2017,0,591753,0.0
+shopping van,coco_captions_train2017,0,591753,0.0
+small bus,coco_captions_train2017,51,591753,86.18
+tempo,coco_captions_train2017,0,591753,0.0
+tempo traveller,coco_captions_train2017,0,591753,0.0
+thela gari,coco_captions_train2017,0,591753,0.0
+three-wheeler,coco_captions_train2017,1,591753,1.69
+tomtom,coco_captions_train2017,0,591753,0.0
+traveller van,coco_captions_train2017,0,591753,0.0
+truck,coco_captions_train2017,8315,591753,14051.47
+tuk tuk,coco_captions_train2017,1,591753,1.69
+two-wheel tractor,coco_captions_train2017,0,591753,0.0
+two-wheeler,coco_captions_train2017,0,591753,0.0
+van,coco_captions_train2017,710,591753,1199.82
+van gari,coco_captions_train2017,0,591753,0.0
+vendor cart,coco_captions_train2017,4,591753,6.76
+wheelbarrow,coco_captions_train2017,13,591753,21.97
+wug,coco_captions_train2017,0,591753,0.0
+auto,cc3m_train,488,3318333,147.06
+auto rickshaw,cc3m_train,76,3318333,22.9
+autorickshaw,cc3m_train,0,3318333,0.0
+baby taxi,cc3m_train,0,3318333,0.0
+battery rickshaw,cc3m_train,0,3318333,0.0
+bhotbhoti,cc3m_train,0,3318333,0.0
+bicycle,cc3m_train,6732,3318333,2028.73
+bike,cc3m_train,4381,3318333,1320.24
+blicket,cc3m_train,0,3318333,0.0
+box truck,cc3m_train,0,3318333,0.0
+bus,cc3m_train,6823,3318333,2056.15
+car,cc3m_train,53744,3318333,16196.08
+cargo tricycle,cc3m_train,0,3318333,0.0
+chhota hathi,cc3m_train,0,3318333,0.0
+cng,cc3m_train,3,3318333,0.9
+cng auto,cc3m_train,0,3318333,0.0
+covered van,cc3m_train,1,3318333,0.3
+covered van truck,cc3m_train,0,3318333,0.0
+cycle,cc3m_train,791,3318333,238.37
+cycle rickshaw,cc3m_train,0,3318333,0.0
+dax,cc3m_train,0,3318333,0.0
+e-rickshaw,cc3m_train,0,3318333,0.0
+easy bike,cc3m_train,1,3318333,0.3
+easybike,cc3m_train,0,3318333,0.0
+electric rickshaw,cc3m_train,1,3318333,0.3
+fep,cc3m_train,0,3318333,0.0
+goods carrier,cc3m_train,0,3318333,0.0
+goods truck,cc3m_train,0,3318333,0.0
+handcart,cc3m_train,0,3318333,0.0
+hatchback,cc3m_train,95,3318333,28.63
+hawker van,cc3m_train,0,3318333,0.0
+hiace,cc3m_train,0,3318333,0.0
+human hauler,cc3m_train,0,3318333,0.0
+korimon,cc3m_train,0,3318333,0.0
+leguna,cc3m_train,0,3318333,0.0
+light commercial vehicle,cc3m_train,4,3318333,1.21
+lorry,cc3m_train,282,3318333,84.98
+micro bus,cc3m_train,0,3318333,0.0
+microbus,cc3m_train,0,3318333,0.0
+mini bus,cc3m_train,32,3318333,9.64
+mini truck,cc3m_train,4,3318333,1.21
+minibus,cc3m_train,55,3318333,16.57
+minivan,cc3m_train,100,3318333,30.14
+motorbike,cc3m_train,650,3318333,195.88
+motorcycle,cc3m_train,4833,3318333,1456.45
+motorized cart,cc3m_train,4,3318333,1.21
+nosimon,cc3m_train,0,3318333,0.0
+omni van,cc3m_train,0,3318333,0.0
+passenger van,cc3m_train,0,3318333,0.0
+pedal van,cc3m_train,0,3318333,0.0
+pedestrian,cc3m_train,3636,3318333,1095.73
+person,cc3m_train,322674,3318333,97239.79
+pickup,cc3m_train,738,3318333,222.4
+pickup truck,cc3m_train,499,3318333,150.38
+pickup van,cc3m_train,0,3318333,0.0
+power tiller,cc3m_train,0,3318333,0.0
+private car,cc3m_train,35,3318333,10.55
+rickshaw,cc3m_train,385,3318333,116.02
+rickshaw van,cc3m_train,0,3318333,0.0
+riksha,cc3m_train,0,3318333,0.0
+scooter,cc3m_train,1823,3318333,549.37
+sedan,cc3m_train,449,3318333,135.31
+shared minibus,cc3m_train,0,3318333,0.0
+shopping van,cc3m_train,0,3318333,0.0
+small bus,cc3m_train,8,3318333,2.41
+tempo,cc3m_train,1,3318333,0.3
+tempo traveller,cc3m_train,0,3318333,0.0
+thela gari,cc3m_train,0,3318333,0.0
+three-wheeler,cc3m_train,0,3318333,0.0
+tomtom,cc3m_train,0,3318333,0.0
+traveller van,cc3m_train,0,3318333,0.0
+truck,cc3m_train,8018,3318333,2416.27
+tuk tuk,cc3m_train,3,3318333,0.9
+two-wheel tractor,cc3m_train,0,3318333,0.0
+two-wheeler,cc3m_train,0,3318333,0.0
+van,cc3m_train,2027,3318333,610.85
+van gari,cc3m_train,0,3318333,0.0
+vendor cart,cc3m_train,0,3318333,0.0
+wheelbarrow,cc3m_train,413,3318333,124.46
+wug,cc3m_train,0,3318333,0.0

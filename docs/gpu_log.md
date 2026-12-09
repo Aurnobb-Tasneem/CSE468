@@ -31,3 +31,4 @@
 | 2026-12-09 | aurnobb | cse468-p2-kit-bnvd / p2-kit-bnvd_20261209-1551_dba4bba | Kaggle CPU | 0 (CPU) | p2-kit-bnvd | dba4bba |
 | 2026-12-09 | aurnobb | cse468-sup-bnvd / sup-bnvd_20261209-0937_6ddbb0f | Kaggle GPU | <= 4.7 (train 4.49 h + setup/eval; poller re-attached) | sup-bnvd | 6ddbb0f |
 | 2026-12-09 | aurnobb | cse468-bmd45-fetch / bmd45-fetch_20261209-1616_0db0c30 | Kaggle CPU | 0 (CPU) | bmd45-fetch | 0db0c30 |
+| 2026-12-10 | aurnobb | cse468-name-freq / name-freq_20261209-1812_e50a708 | Kaggle CPU | 0 (CPU) | name-freq | e50a708 |

@@ -1,0 +1,96 @@
+[{"stream_name":"stderr","time":32.782261142,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":32.782407309999996,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":32.782415728,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":32.782420446,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":65.746599753,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":167.523561449,"data":"coco_captions_train2017 591753\n"}
+,{"stream_name":"stdout","time":678.105761485,"data":"cc3m_train 3318333\n"}
+,{"stream_name":"stdout","time":678.286654065,"data":"corpus                    cc3m_train  coco_captions_train2017\n"}
+,{"stream_name":"stdout","time":678.286697022,"data":"term                                                         \n"}
+,{"stream_name":"stdout","time":678.286703754,"data":"auto                          147.06                    55.77\n"}
+,{"stream_name":"stdout","time":678.286716403,"data":"auto rickshaw                  22.90                     1.69\n"}
+,{"stream_name":"stdout","time":678.286720331,"data":"autorickshaw                    0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286724163,"data":"baby taxi                       0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286728254,"data":"battery rickshaw                0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286733234,"data":"bhotbhoti                       0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286737743,"data":"bicycle                      2028.73                  5196.42\n"}
+,{"stream_name":"stdout","time":678.286742202,"data":"bike                         1320.24                  8488.34\n"}
+,{"stream_name":"stdout","time":678.28674694,"data":"blicket                         0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286751577,"data":"box truck                       0.00                    52.39\n"}
+,{"stream_name":"stdout","time":678.286756066,"data":"bus                          2056.15                 22860.89\n"}
+,{"stream_name":"stdout","time":678.286760674,"data":"car                         16196.08                 19403.37\n"}
+,{"stream_name":"stdout","time":678.286765195,"data":"cargo tricycle                  0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286769651,"data":"chhota hathi                    0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286774296,"data":"cng                             0.90                     0.00\n"}
+,{"stream_name":"stdout","time":678.286779477,"data":"cng auto                        0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286782941,"data":"covered van                     0.30                     1.69\n"}
+,{"stream_name":"stdout","time":678.286786274,"data":"covered van truck               0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286789623,"data":"cycle                         238.37                   532.32\n"}
+,{"stream_name":"stdout","time":678.286792875,"data":"cycle rickshaw                  0.00                     1.69\n"}
+,{"stream_name":"stdout","time":678.286821096,"data":"dax                             0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286824574,"data":"e-rickshaw                      0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286827183,"data":"easy bike                       0.30                     0.00\n"}
+,{"stream_name":"stdout","time":678.28682977,"data":"easybike                        0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286832388,"data":"electric rickshaw               0.30                     0.00\n"}
+,{"stream_name":"stdout","time":678.286835072,"data":"fep                             0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286837664,"data":"goods carrier                   0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286840268,"data":"goods truck                     0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286842871,"data":"handcart                        0.00                     1.69\n"}
+,{"stream_name":"stdout","time":678.286845538,"data":"hatchback                      28.63                    13.52\n"}
+,{"stream_name":"stdout","time":678.286848131,"data":"hawker van                      0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286852842,"data":"hiace                           0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286855534,"data":"human hauler                    0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286858215,"data":"korimon                         0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286860812,"data":"leguna                          0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286863401,"data":"light commercial vehicle        1.21                     0.00\n"}
+,{"stream_name":"stdout","time":678.286865997,"data":"lorry                          84.98                    15.21\n"}
+,{"stream_name":"stdout","time":678.286868607,"data":"micro bus                       0.00                     1.69\n"}
+,{"stream_name":"stdout","time":678.286871217,"data":"microbus                        0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286873894,"data":"mini bus                        9.64                     1.69\n"}
+,{"stream_name":"stdout","time":678.286876495,"data":"mini truck                      1.21                     1.69\n"}
+,{"stream_name":"stdout","time":678.286879092,"data":"minibus                        16.57                     3.38\n"}
+,{"stream_name":"stdout","time":678.286881692,"data":"minivan                        30.14                    42.25\n"}
+,{"stream_name":"stdout","time":678.2868843,"data":"motorbike                     195.88                   496.83\n"}
+,{"stream_name":"stdout","time":678.286887138,"data":"motorcycle                   1456.45                 16199.33\n"}
+,{"stream_name":"stdout","time":678.286889796,"data":"motorized cart                  1.21                     5.07\n"}
+,{"stream_name":"stdout","time":678.286892392,"data":"nosimon                         0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286894985,"data":"omni van                        0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.28689759,"data":"passenger van                   0.00                     5.07\n"}
+,{"stream_name":"stdout","time":678.286900254,"data":"pedal van                       0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286903324,"data":"pedestrian                   1095.73                  1311.36\n"}
+,{"stream_name":"stdout","time":678.286906352,"data":"person                      97239.79                 42032.74\n"}
+,{"stream_name":"stdout","time":678.286912086,"data":"pickup                        222.40                   632.02\n"}
+,{"stream_name":"stdout","time":678.286914874,"data":"pickup truck                  150.38                   544.15\n"}
+,{"stream_name":"stdout","time":678.286917452,"data":"pickup van                      0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286920129,"data":"power tiller                    0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286922732,"data":"private car                    10.55                     0.00\n"}
+,{"stream_name":"stdout","time":678.286925349,"data":"rickshaw                      116.02                    20.28\n"}
+,{"stream_name":"stdout","time":678.286927963,"data":"rickshaw van                    0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.28693065,"data":"riksha                          0.00                     1.69\n"}
+,{"stream_name":"stdout","time":678.286933248,"data":"scooter                       549.37                  1113.64\n"}
+,{"stream_name":"stdout","time":678.286935859,"data":"sedan                         135.31                    27.04\n"}
+,{"stream_name":"stdout","time":678.286938471,"data":"shared minibus                  0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286941168,"data":"shopping van                    0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286944134,"data":"small bus                       2.41                    86.18\n"}
+,{"stream_name":"stdout","time":678.286946757,"data":"tempo                           0.30                     0.00\n"}
+,{"stream_name":"stdout","time":678.286949364,"data":"tempo traveller                 0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286952024,"data":"thela gari                      0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286954614,"data":"three-wheeler                   0.00                     1.69\n"}
+,{"stream_name":"stdout","time":678.286957284,"data":"tomtom                          0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286959951,"data":"traveller van                   0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286962544,"data":"truck                        2416.27                 14051.47\n"}
+,{"stream_name":"stdout","time":678.286965134,"data":"tuk tuk                         0.90                     1.69\n"}
+,{"stream_name":"stdout","time":678.286967725,"data":"two-wheel tractor               0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286970318,"data":"two-wheeler                     0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286972905,"data":"van                           610.85                  1199.82\n"}
+,{"stream_name":"stdout","time":678.286975492,"data":"van gari                        0.00                     0.00\n"}
+,{"stream_name":"stdout","time":678.286978092,"data":"vendor cart                     0.00                     6.76\n"}
+,{"stream_name":"stdout","time":678.286980689,"data":"wheelbarrow                   124.46                    21.97\n"}
+,{"stream_name":"stdout","time":678.286983299,"data":"wug                             0.00                     0.00\n"}
+,{"stream_name":"stderr","time":681.955737471,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":681.9557863,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":682.358780375,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":682.358814372,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":683.732340224,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":685.190914515,"data":"[NbConvertApp] Writing 337218 bytes to __results__.html\n"}
+]

@@ -136,3 +136,15 @@ Source: [results/appearance-v2_20261209-0041_218a668/](../results/appearance-v2_
 **Contradiction with the provisional 2×2 (reported prominently):** CLAUDE.md's example puts Dhaka **bus** and **truck** in "familiar name / unfamiliar appearance". By this proxy, both are recognised as their COCO class in 80–94% of crops, so their appearance looks *familiar* to these encoders. If the proxy decides the cells, the "familiar name / unfamiliar appearance" cell is left with **rickshaw** (and possibly covered van), which makes it thin.
 
 **Proposed objective rule (user decides at the freeze):** familiar appearance = the class's own COCO counterpart wins the DINOv2 kNN vote in ≥ 75% of crops **in both datasets**. Classes with no COCO counterpart are unfamiliar. Person is excluded from the appearance axis as a reference class. LVIS references (more vehicle types) would sharpen this, but are not done.
+
+## Name familiarity, proxy 1, India names (2026-12-10)
+Source: [results/name-freq_20261209-1812_e50a708/name_freq.csv](results/name-freq_20261209-1812_e50a708/name_freq.csv) (80 terms incl. every Latin-script prompt-draft string; the 36 terms of the first run reproduce exactly). CC3M train counts (3.3M captions), COCO in brackets:
+- Familiar: bike 4,381 (5,023), van 2,027 (710), scooter 1,823 (659), sedan 449 (16), lorry 282 (9), minivan 100 (25), hatchback 95 (8).
+- Rare: auto rickshaw 76 (1), minibus 55 (2), mini truck 4 (1), light commercial vehicle 4 (0).
+- Absent: **two-wheeler 0, three-wheeler 0 (1), tempo traveller 0**, chhota hathi 0, goods carrier 0, omni van 0.
+- "auto" 488 is polysemous (automatic, automobile), so it cannot stand for the vehicle.
+
+Implications for the India 2×2 (proposals, for the user's review):
+1. BMD-45's own labels "Two-wheeler" and "Three-wheeler" are as rare in captions as "leguna". A familiar object (motorcycle) with a rare local name is a natural version of the C1 nonce-word control.
+2. Tempo-traveller is an unfamiliar-name class in India (0 occurrences), in addition to the three-wheeler.
+3. Same object, two names: "auto rickshaw" (76) vs "CNG" (3). Both rare, so the within-object contrast is smaller than "familiar vs unfamiliar"; E1 will show whether 25× matters.
