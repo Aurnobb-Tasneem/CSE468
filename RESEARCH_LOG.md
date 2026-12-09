@@ -313,3 +313,24 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - Loop tick: `appearance_sim.py` gained BMD-45 support (HF loader; BMD-45's car/two-wheeler/bicycle names added as anchors, no effect on the Bangladesh datasets). Launched on BMD-45's fewshot_pool (Kaggle GPU, est. ≤0.5 h runtime) so the India 2×2 has a measured appearance proxy before the freeze.
 - **BMD-45 appearance proxy** ([results/appearance-bmd45_20261209-2055_068d70f/](results/appearance-bmd45_20261209-2055_068d70f/), 0.12 GPU-h): car types, two-wheeler, bus and bicycle look familiar (own COCO class 0.83–0.98); three-wheeler (0.42, nearest car), LCV (0.51), tempo-traveller (0.63) and mini-bus (0.71) do not. **Truck is 0.735, just under the 75% cut, as on BNVD (0.74)**: the borderline-class decision now affects both countries. India now has all three familiarity proxies except the description-based one (no India descriptions yet).
 - Loop tick: **BMD-45 supervised upper bound** launched (YOLO11m, 50 epochs, trained on the 1,500-image fewshot_pool, scored on the 398-image dev; est. ~0.8 GPU-h by scaling Poribohon's 1.57 h for 3,158 images). `train_supervised.py` now handles BMD-45: images fetched from HF, YOLO labels written beside them (Ultralytics looks there because the folders are images_000/…). Local smoke test on 3 images: labels round-trip exactly, Ultralytics found all 31 boxes, pipeline ran end to end (numbers meaningless). GPU this week ≈20.7 h logged before this run.
+
+## 2026-12-10 (Week 1, iteration 27): BMD-45 supervised upper bound; all four upper bounds done
+- **BMD-45 supervised** ([results/sup-bmd45_20261209-2206_8a88dbd/](results/sup-bmd45_20261209-2206_8a88dbd/), YOLO11m, 50 epochs, 1,500 pool images, 398 dev images; training 0.72 GPU-h). Dev AP@[.5:.95] in shared classes, 95% bootstrap CI:
+
+  | class (BMD-45 label) | n_gt | AP | 95% CI |
+  |---|---|---|---|
+  | CNG (Three-wheeler) | 670 | 78.0 | 74.9–80.5 |
+  | car (4 car types merged) | 880 | 73.8 | 71.1–76.6 |
+  | motorcycle (Two-wheeler) | 1889 | 64.9 | 62.7–67.0 |
+  | bus | 144 | 57.6 | 50.1–64.7 |
+  | bicycle | 50 | 56.7 | 46.0–65.7 |
+  | pickup (LCV) | 189 | 55.7 | 49.1–62.5 |
+  | tempo traveller | 53 | 53.2 | 40.1–65.8 |
+  | truck | 104 | 45.8 | 37.5–55.0 |
+  | minibus (Mini-bus) | 50 | 38.1 | 24.6–52.3 |
+  | microbus (Van) | 50 | 31.4 | 19.0–46.5 |
+
+- **Consistent across all four datasets:** the auto-rickshaw-type vehicle (CNG / Three-wheeler) is the easiest or near-easiest class with supervision (79.3 RSUD20K, 69.2 Poribohon, 71.6 BNVD, 78.0 BMD-45). Any large zero-shot gap on it cannot be put down to intrinsic detection difficulty.
+- Cross-check vs Ultralytics (raw 13 classes): matching classes are 1–6 points lower in our scorer as before (Three-wheeler 78.0 vs 78.8), tempo-traveller −9.8 (n=53). "car" is not comparable: we merge four car types that Ultralytics scores separately (32–55), and merging removes their mutual confusions.
+- Small dev classes (bicycle, minibus, microbus, tempo traveller: 50–53 instances) have wide CIs; final comparisons rest on the 1,485-image test split.
+- GPU this week ≈21.5 h logged (upper bounds).
