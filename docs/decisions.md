@@ -63,3 +63,8 @@ The official Roboflow splits leak: 46% of test images have a near-duplicate (DIN
 - 2026-12-09: P5 for "rickshaw van" and "shopping van" is the same string (ভ্যান). In full-vocabulary mode they collide. Resolve once the meaning of BNVD "ShoppingVan" is confirmed (label-pair sheet).
 - **2026-12-09: P3 model choice (PROPOSAL).** Generate P3 with Qwen2.5-VL-7B-Instruct in text-only mode. It is already listed for E6, so P3 adds no new model. Fixed protocol in `prompts/p3_protocol.md` (to be written).
 - 2026-12-09: in full-vocabulary mode, a class without the condition falls back to its P0 and is not scored (so C1 renames only the familiar classes, as in CLAUDE.md's C1 definition).
+- **2026-12-09: User APPROVED the E1 cost cut** (docs/e1_budget.md, options 1+2+3):
+  1. **Frozen dev subset**: 400 images per dataset, fixed seed, stratified so every class keeps ≥50 instances, or all of its dev instances if it has fewer. E1/E2 development runs on these subsets; final test numbers (week 6) use the full test splits.
+  2. **fp16 autocast** for GDINO and OWLv2. Validated on E0: all within ±0.3 AP (results/e0-fp16_20261209-0221_71f00a4).
+  3. **Grounding DINO single-class mode only for P0, P2, P5, C1**; all other conditions run GDINO full-vocabulary only. OWLv2, YOLO-World and YOLOE run every condition in both modes.
+- **2026-12-09: User APPROVED the supervised upper-bound runs** (~8.6 GPU-h): YOLO11m, 50 epochs, imgsz 640. RSUD20K trains on `splits/rsud20k/train_dedup.txt` (7,936 images); BNVD and Poribohon train on their fewshot_pools. All are scored on dev with the shared evaluator.
