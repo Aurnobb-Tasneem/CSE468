@@ -129,7 +129,7 @@ def main():
         log.replace(dest / "kaggle.log")
     hours = (time.time() - t0) / 3600  # wall time incl. queueing: an upper bound on GPU time
     with open(ROOT / "docs" / "gpu_log.md", "a", encoding="utf-8") as f:
-        f.write(f"| {datetime.now():%Y-%m-%d} | {user} | {slug} / {run_id} | Kaggle {'CPU' if args.cpu else 'GPU'} | {'0 (CPU)' if args.cpu else f'<= {hours:.2f}'} "
+        f.write(f"| {datetime.now():%Y-%m-%d} | {user} | {slug} / {run_id} | Kaggle {'CPU' if args.cpu else 'GPU'} | {'0 (CPU)' if args.cpu else ('? (re-attached; see meta.json train_seconds)' if args.attach else f'<= {hours:.2f}')} "
                 f"| {args.name} | {commit[:7]} |\n")
     final = "complete" if "complete" in status else "FAILED"
     print(f"{final}: results in {dest}")
