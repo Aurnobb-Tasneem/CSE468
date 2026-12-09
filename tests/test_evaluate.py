@@ -13,7 +13,7 @@ for i in range(60):
     gt["images"].append({"id": i, "width": 640, "height": 480})
     for _ in range(rng.randint(0, 3)):
         c = rng.randint(0, 1); x, y = rng.uniform(0, 500), rng.uniform(0, 350); w, h = rng.uniform(30, 120), rng.uniform(30, 120)
-        gt["annotations"].append({"id": len(gt["annotations"]), "image_id": i, "category_id": c,
+        gt["annotations"].append({"id": len(gt["annotations"]) + 1, "image_id": i, "category_id": c,
                                   "bbox": [x, y, w, h], "area": w * h, "iscrowd": 0})
         j = lambda: rng.uniform(-8, 8)
         good.append({"image_id": i, "category_id": c, "bbox": [x + j(), y + j(), w + j(), h + j()], "score": rng.uniform(.3, 1)})
@@ -31,4 +31,8 @@ assert all(t[1] <= t[0] <= t[2] for t in ci.values())
 pd = E.paired_bootstrap(gt, good, bad, n=200)
 assert all(t[0] > 0 and t[3] < 0.05 for t in pd.values())
 assert all(abs(t[0]) < 1e-9 for t in E.paired_bootstrap(gt, good, good, n=50).values())
+# Regression (2026-12-09): one perfect detection of a GT whose id is 0 must give AP 100, not 0.
+one = {"images": [{"id": 0, "width": 100, "height": 100}], "categories": [{"id": 0, "name": "car"}],
+       "annotations": [{"id": 0, "image_id": 0, "category_id": 0, "iscrowd": 0, "bbox": [10, 10, 50, 50], "area": 2500}]}
+assert E.per_class_ap(one, [{"image_id": 0, "category_id": 0, "score": 0.9, "bbox": [10, 10, 50, 50]}])["car"] == 100.0
 print("evaluate self-tests pass")

@@ -1,0 +1,14 @@
+[{"stream_name":"stderr","time":30.809671527,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":30.809753298,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":30.809762473,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":30.80976783,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":49.408908648,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":54.572674654,"data":"\rLoading weights:   0%|          | 0/223 [00:00\u003c?, ?it/s]\rLoading weights:  87%|████████▋ | 195/223 [00:00\u003c00:00, 1923.17it/s]\rLoading weights: 100%|██████████| 223/223 [00:00\u003c00:00, 1980.63it/s]\n"}
+,{"stream_name":"stdout","time":2387.638743086,"data":"{'Bicycle': 12, 'Bus': 12, 'Bhotbhoti': 12, 'Car': 12, 'CNG': 12, 'Easybike': 12, 'Leguna': 12, 'Motorbike': 12, 'MPV': 12, 'Pedestrian': 12, 'Pickup': 12, 'PowerTiller': 12, 'Rickshaw': 12, 'ShoppingVan': 12, 'Truck': 12, 'Van': 12, 'Wheelbarrow': 12}\n"}
+,{"stream_name":"stderr","time":2394.098185909,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2394.098241345,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2394.63961911,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2394.639668779,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2396.251671588,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2398.346362157,"data":"[NbConvertApp] Writing 299987 bytes to __results__.html\n"}
+]

@@ -32,8 +32,9 @@ def _topk(boxes, scores, labels, k=MAX_DET):
 class GroundingDINO:
     """Per-class score = max sigmoid logit over that class's tokens (the standard grounding eval)."""
 
-    # Grounding DINO accepts at most 256 text tokens, so big vocabularies are split into chunks.
-    CHUNK = 20
+    # Grounding DINO accepts at most 256 text tokens, so big vocabularies are split into chunks
+    # of at most MAX_TOKENS (descriptions are long: 20 classes x 14 tokens would overflow and be cut).
+    MAX_TOKENS = 250
 
     def __init__(self, repo, rev):
         from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
@@ -63,11 +64,21 @@ class GroundingDINO:
         return (boxes.repeat_interleave(len(classes), 0).numpy(), flat.numpy(),
                 np.tile(np.arange(len(classes)), q))
 
+    def chunks(self, classes):
+        """Start indices of token-budgeted chunks: each chunk's prompt fits in MAX_TOKENS."""
+        starts, used = [0], 2  # [CLS] and [SEP]
+        for i, c in enumerate(classes):
+            n = len(self.proc.tokenizer(c + ".", add_special_tokens=False)["input_ids"])
+            if used + n > self.MAX_TOKENS and i > starts[-1]:
+                starts.append(i)
+                used = 2
+            used += n
+        return starts
+
     def predict(self, image, classes):
-        parts = []
-        for i in range(0, len(classes), self.CHUNK):
-            b, s, l = self._predict_chunk(image, classes[i:i + self.CHUNK])
-            b, s, l = _topk(b, s, l)
+        parts, starts = [], self.chunks(classes)
+        for i, j in zip(starts, starts[1:] + [len(classes)]):
+            b, s, l = _topk(*self._predict_chunk(image, classes[i:j]))
             parts.append((b, s, l + i))
         return _topk(*(np.concatenate(x) for x in zip(*parts)))
 
@@ -78,17 +89,26 @@ class OWLv2:
         self.proc = Owlv2Processor.from_pretrained(repo, revision=rev)
         self.model = Owlv2ForObjectDetection.from_pretrained(repo, revision=rev).to(DEVICE).eval()
 
+    # Each query's score is a dot product with the patch embeddings; queries never interact, so one
+    # pass with all prompts gives every class exactly its single-class score (checked in tests/).
+    independent_classes = True
+
     @torch.no_grad()
-    def predict(self, image, classes):
+    def predict(self, image, classes, per_class=False):
+        """per_class=False: each box keeps its best class (full-vocabulary mode).
+        per_class=True: every class keeps its own top MAX_DET boxes (single-class mode in one pass)."""
         inputs = self.proc(text=[classes], images=image, return_tensors="pt").to(DEVICE)
         out = self.model(**inputs)
         # OWLv2 pads the image to a square (bottom/right), so boxes are relative to the padded size.
         side = max(image.size)
         logits = out.logits[0].sigmoid().cpu()  # (patches, classes)
-        scores, labels = logits.max(-1)
         cx, cy, bw, bh = out.pred_boxes[0].cpu().unbind(-1)
-        boxes = torch.stack([(cx - bw / 2), (cy - bh / 2), (cx + bw / 2), (cy + bh / 2)], -1) * side
-        return _topk(boxes.numpy(), scores.numpy(), labels.numpy())
+        boxes = (torch.stack([(cx - bw / 2), (cy - bh / 2), (cx + bw / 2), (cy + bh / 2)], -1) * side).numpy()
+        if per_class:
+            parts = [_topk(boxes, logits[:, j].numpy(), np.full(len(boxes), j)) for j in range(len(classes))]
+            return tuple(np.concatenate(x) for x in zip(*parts))
+        scores, labels = logits.max(-1)
+        return _topk(boxes, scores.numpy(), labels.numpy())
 
     @torch.no_grad()
     def predict_exemplars(self, image, exemplars):

@@ -32,6 +32,9 @@ def _coco(gt):
 
 def _per_image_matches(gt, preds):
     """For each class: list over images of (scores, tp[iou, det], n_gt). Uses COCOeval's matching."""
+    # pycocotools marks a match by storing the matched GT id and treats id 0 as "unmatched", so a GT
+    # with id 0 can never be matched. Our loaders number from 0: renumber from 1 (bug found 2026-12-09).
+    gt = {**gt, "annotations": [{**a, "id": i + 1} for i, a in enumerate(gt["annotations"])]}
     g = _coco(gt)
     with contextlib.redirect_stdout(io.StringIO()):
         d = g.loadRes(preds) if preds else None

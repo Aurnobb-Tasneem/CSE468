@@ -1,0 +1,23 @@
+{
+ "writer": "YOUR NAME",
+ "dataset": "bangladeshi-native",
+ "descriptions": {
+  "Bicycle": "",
+  "Bus": "",
+  "Bhotbhoti": "",
+  "Car": "",
+  "CNG": "",
+  "Easybike": "",
+  "Leguna": "",
+  "Motorbike": "",
+  "MPV": "",
+  "Pedestrian": "",
+  "Pickup": "",
+  "PowerTiller": "",
+  "Rickshaw": "",
+  "ShoppingVan": "",
+  "Truck": "",
+  "Van": "",
+  "Wheelbarrow": ""
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "status": "DRAFT: pairs marked ? await the user's label-pair decision (2026-12-09); freeze with the taxonomy",
+ "rsud20k": {
+  "person": "person", "rickshaw": "rickshaw", "rickshaw van": "rickshaw van", "auto rickshaw": "CNG?",
+  "truck": "truck", "pickup truck": "pickup", "private car": "car", "motorcycle": "motorcycle",
+  "bicycle": "bicycle", "bus": "bus", "micro bus": "microbus", "covered van": "covered van", "human hauler": "leguna?"
+ },
+ "bangladeshi-native": {
+  "Bhotbhoti": "bhotbhoti", "Bicycle": "bicycle", "Bus": "bus", "CNG": "CNG", "Car": "car", "Easybike": "easybike",
+  "Leguna": "leguna", "MPV": "microbus?", "Motorbike": "motorcycle", "Pedestrian": "person", "Pickup": "pickup",
+  "PowerTiller": "power tiller", "Rickshaw": "rickshaw", "ShoppingVan": "shopping van", "Truck": "truck",
+  "Van": "rickshaw van?", "Wheelbarrow": "wheelbarrow"
+ },
+ "poribohon": {
+  "bike": "motorcycle", "bus": "bus", "car": "car", "cng": "CNG", "easybike": "easybike", "leguna": "leguna",
+  "rickshaw": "rickshaw", "truck": "truck", "van": "rickshaw van?"
+ }
+}

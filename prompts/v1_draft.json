@@ -1,0 +1,37 @@
+{
+ "version": "v1-DRAFT (not frozen; needs user review, native-speaker check of P5, and the label-pair decision)",
+ "drafted": "2026-12-09",
+ "drafted_by": "Claude Code (names and categories only; no description text)",
+ "conditions": {
+  "P0": "local name, English script (the shared class name)",
+  "P1": "generic English category",
+  "P2": "human visual description, no name: from the three independent writers (prompts/p2_drafts/), filled in after collection",
+  "P3": "LLM description, fixed protocol (prompts/p3_protocol.md): generated, not hand-written",
+  "P4": "P0 + ', ' + P2: built mechanically after P2 is collected",
+  "P5": "Bangla script name (NEEDS NATIVE-SPEAKER CHECK)",
+  "P6": "romanized or alternative local names (each string is one prompt; the best is NOT picked on test)",
+  "P7": "image exemplars (1 and 5 tight GT crops from fewshot_pool): no text",
+  "C1": "nonce word replacing the name (familiar-name/familiar-appearance classes only)",
+  "C2": "description only for familiar classes: taken from the P2 writers' car/motorcycle/bicycle/person entries"
+ },
+ "classes": {
+  "car":          {"P0": "car",          "P1": "car",               "P5": "গাড়ি",         "P6": ["private car"],                 "C1": "blicket"},
+  "motorcycle":   {"P0": "motorcycle",   "P1": "motorcycle",        "P5": "মোটরসাইকেল",   "P6": ["motorbike", "bike"],           "C1": "dax"},
+  "bicycle":      {"P0": "bicycle",      "P1": "bicycle",           "P5": "সাইকেল",       "P6": ["cycle"],                       "C1": "wug"},
+  "person":       {"P0": "person",       "P1": "pedestrian",        "P5": "পথচারী",       "P6": [],                              "C1": "fep"},
+  "bus":          {"P0": "bus",          "P1": "bus",               "P5": "বাস",          "P6": []},
+  "truck":        {"P0": "truck",        "P1": "truck",             "P5": "ট্রাক",         "P6": ["lorry"]},
+  "pickup":       {"P0": "pickup truck", "P1": "pickup truck",      "P5": "পিকআপ",        "P6": ["pickup van"]},
+  "microbus":     {"P0": "microbus",     "P1": "minivan",           "P5": "মাইক্রোবাস",    "P6": ["micro bus", "hiace"]},
+  "covered van":  {"P0": "covered van",  "P1": "box truck",         "P5": "কাভার্ড ভ্যান",  "P6": ["covered van truck"]},
+  "rickshaw":     {"P0": "rickshaw",     "P1": "cycle rickshaw",    "P5": "রিকশা",        "P6": ["riksha"]},
+  "rickshaw van": {"P0": "rickshaw van", "P1": "cargo tricycle",    "P5": "ভ্যান",         "P6": ["van gari", "pedal van"]},
+  "CNG":          {"P0": "CNG",          "P1": "auto rickshaw",     "P5": "সিএনজি",       "P6": ["CNG auto", "baby taxi"]},
+  "easybike":     {"P0": "easybike",     "P1": "electric rickshaw", "P5": "ইজিবাইক",      "P6": ["easy bike", "battery rickshaw", "tomtom"]},
+  "leguna":       {"P0": "leguna",       "P1": "shared minibus",    "P5": "লেগুনা",       "P6": ["human hauler", "tempo"]},
+  "bhotbhoti":    {"P0": "bhotbhoti",    "P1": "motorized cart",    "P5": "ভটভটি",        "P6": ["nosimon", "korimon"]},
+  "power tiller": {"P0": "power tiller", "P1": "two-wheel tractor", "P5": "পাওয়ার টিলার", "P6": []},
+  "shopping van": {"P0": "shopping van", "P1": "vendor cart",       "P5": "ভ্যান",         "P6": [], "note": "meaning of BNVD 'ShoppingVan' unconfirmed; check crops"},
+  "wheelbarrow":  {"P0": "wheelbarrow",  "P1": "handcart",          "P5": "ঠেলাগাড়ি",     "P6": ["thela gari"]}
+ }
+}
