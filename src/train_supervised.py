@@ -56,11 +56,18 @@ def main():
 
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    root = find_root(args.dataset, args.data_base)
-    names = class_names(root)
-    train = image_list(root, args.train_split, args.train_file)
     _, gt, shared, map_status = load_shared(args.dataset, args.dev_split, args.dev_file, args.data_base,
                                             args.max_images)
+    if args.dataset == "bmd45":  # COCO from Hugging Face: fetch the train images and write YOLO labels for Ultralytics
+        from bmd45_fetch import ensure, write_yolo_labels
+        train_files = (ROOT / args.train_file).read_text().splitlines()
+        root = ensure(train_files)
+        names = write_yolo_labels(root, train_files + [im["file_name"] for im in gt["images"]])
+        train = [str(root / f) for f in train_files]
+    else:
+        root = find_root(args.dataset, args.data_base)
+        names = class_names(root)
+        train = image_list(root, args.train_split, args.train_file)
     if args.max_images:
         train = train[:args.max_images]
     work = out / "work"

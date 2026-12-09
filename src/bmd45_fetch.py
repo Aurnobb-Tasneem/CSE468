@@ -65,6 +65,32 @@ def load_bmd45(root, split):
             "categories": j["categories"]}
 
 
+def write_yolo_labels(root, files):
+    """YOLO label .txt next to each listed image: Ultralytics looks there because BMD-45's folders are
+    images_000/... rather than images/. Class index = BMD-45 category id (0-12, the same in train and val).
+    Returns the class names in index order."""
+    files = set(files)
+    names = None
+    for split in FOLDERS:
+        coco = load_bmd45(root, split)
+        cats = sorted(coco["categories"], key=lambda c: c["id"])
+        assert [c["id"] for c in cats] == list(range(len(cats))), "category ids must be 0..n-1"
+        names = names or [c["name"] for c in cats]
+        boxes = {}
+        for a in coco["annotations"]:
+            boxes.setdefault(a["image_id"], []).append(a)
+        for im in coco["images"]:
+            if im["file_name"] not in files:
+                continue
+            W, H = im["width"], im["height"]
+            lines = []
+            for a in boxes.get(im["id"], []):
+                x, y, w, h = a["bbox"]
+                lines.append(f"{a['category_id']} {(x + w / 2) / W:.6f} {(y + h / 2) / H:.6f} {w / W:.6f} {h / H:.6f}")
+            (root / im["file_name"]).with_suffix(".txt").write_text("\n".join(lines) + "\n")
+    return names
+
+
 def audit(files, threshold=0.95):
     """DINOv2 CLS cosine between the parts: (test vs dev/pool) and (dev vs pool) pairs above threshold."""
     import torch
