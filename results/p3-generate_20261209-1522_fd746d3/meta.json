@@ -1,0 +1,13 @@
+{
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "instruction": "A common road vehicle in Bangladesh is called \"{name}\" (a kind of {category}). Describe what it looks like so that someone who has never heard its name could spot it in a street photo. Answer with one noun phrase of at most 8 words, without commas. Mention only visible features: size, shape, number of wheels, body or cabin type, typical colour, what it carries. Do not use the words \"{name}\" or \"{category}\" or any other name, brand or nickname for this vehicle. Reply with the phrase only.",
+ "n_gpu": 2,
+ "placement": [
+  "0",
+  "1"
+ ],
+ "prompts": "prompts/v1_draft.json",
+ "prompts_version": "v1-DRAFT (not frozen; needs user review, native-speaker check of P5, and the label-pair decision)",
+ "commit": "fd746d33db5bb1804c880a77c2efa726f69759fc"
+}

@@ -1,0 +1,349 @@
+{
+ "car": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Medium-sized four-wheeled sedan carrying passengers",
+   "clip_tokens": 10,
+   "problems": []
+  }
+ ],
+ "motorcycle": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Two-wheeled motorbike with small cabin, typically red, carries passengers",
+   "clip_tokens": 14,
+   "problems": [
+    "uses a name: ['motorbike']"
+   ]
+  },
+  {
+   "attempt": 1,
+   "seed": 1,
+   "text": "Two-wheeled bike with open cabin, usually red, carrying passengers",
+   "clip_tokens": 14,
+   "problems": [
+    "uses a name: ['bike']"
+   ]
+  },
+  {
+   "attempt": 2,
+   "seed": 2,
+   "text": "Small two-wheeled motorcycle-like object, typically motorbike, carrying passenger, usually dark green or metallic",
+   "clip_tokens": 21,
+   "problems": [
+    "21 > 14 tokens",
+    "uses a name: ['motorbike', 'motorcycle']"
+   ]
+  },
+  {
+   "attempt": 3,
+   "seed": 3,
+   "text": "Two-wheeled, metal body scooter, red, passenger",
+   "clip_tokens": 13,
+   "problems": []
+  }
+ ],
+ "bicycle": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Two-wheeled, open, small, metallic, usually red, carries passengers",
+   "clip_tokens": 16,
+   "problems": [
+    "16 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 1,
+   "seed": 1,
+   "text": "Two-wheeled bike, small size, frame, seat, pedals, handlebars, simple design",
+   "clip_tokens": 20,
+   "problems": [
+    "20 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 2,
+   "seed": 2,
+   "text": "Two-wheeled personal transport vehicle with simple frame, seat, and pedals, often painted bright colors, carrying one to two passengers",
+   "clip_tokens": 26,
+   "problems": [
+    "26 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 3,
+   "seed": 3,
+   "text": "Two-wheeled, metal-framed, seatless, open-top scooter, typically red, carries passengers and goods",
+   "clip_tokens": 25,
+   "problems": [
+    "25 > 14 tokens"
+   ]
+  }
+ ],
+ "bus": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Large rectangular yellow coach carrying passengers",
+   "clip_tokens": 6,
+   "problems": []
+  }
+ ],
+ "truck": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Large boxy four-wheeled cargo carrier",
+   "clip_tokens": 9,
+   "problems": []
+  }
+ ],
+ "pickup": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Large boxy four-wheeled cargo carrier",
+   "clip_tokens": 9,
+   "problems": []
+  }
+ ],
+ "microbus": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Compact van, four wheels, boxy shape, typically yellow, carries passengers",
+   "clip_tokens": 15,
+   "problems": [
+    "15 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 1,
+   "seed": 1,
+   "text": "Small boxy van, six wheels, mostly white, passenger capacity, seating arrangements",
+   "clip_tokens": 16,
+   "problems": [
+    "16 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 2,
+   "seed": 2,
+   "text": "Compact boxy van with four wheels in light brown, carrying passengers and goods",
+   "clip_tokens": 15,
+   "problems": [
+    "15 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 3,
+   "seed": 3,
+   "text": "Compact van, four wheels, cabin, mostly red, carries passengers",
+   "clip_tokens": 13,
+   "problems": []
+  }
+ ],
+ "covered van": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Large boxy cargo vehicle, four wheels, open-top, typically blue, carries goods",
+   "clip_tokens": 18,
+   "problems": [
+    "18 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 1,
+   "seed": 1,
+   "text": "Large boxy cargo truck, ten wheels, open-air, green, goods",
+   "clip_tokens": 16,
+   "problems": [
+    "16 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 2,
+   "seed": 2,
+   "text": "Large boxy cargo delivery truck",
+   "clip_tokens": 6,
+   "problems": []
+  }
+ ],
+ "rickshaw": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Small three-wheeled cart with open cabin, typically yellow, carrying passengers",
+   "clip_tokens": 15,
+   "problems": [
+    "15 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 1,
+   "seed": 1,
+   "text": "Small open three-wheeled vehicle carries passengers",
+   "clip_tokens": 9,
+   "problems": []
+  }
+ ],
+ "rickshaw van": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Small three-wheeled open cargo vehicle",
+   "clip_tokens": 8,
+   "problems": []
+  }
+ ],
+ "CNG": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Small three-wheeled motorized taxi, typically yellow, carrying passengers",
+   "clip_tokens": 14,
+   "problems": []
+  }
+ ],
+ "easybike": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Small motorized three-wheeled cart carrying passengers",
+   "clip_tokens": 10,
+   "problems": []
+  }
+ ],
+ "leguna": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Medium-sized boxy van, four wheels, passenger capacity, typically yellow, carries passengers",
+   "clip_tokens": 18,
+   "problems": [
+    "18 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 1,
+   "seed": 1,
+   "text": "Small boxy, four-wheel bus carries passengers",
+   "clip_tokens": 10,
+   "problems": []
+  }
+ ],
+ "bhotbhoti": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Small, boxy, three-wheeled, open-body cart, typically red, carries goods",
+   "clip_tokens": 20,
+   "problems": [
+    "20 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 1,
+   "seed": 1,
+   "text": "Small boxy, two-wheeled, open-air cart, typically yellow, loaded goods",
+   "clip_tokens": 19,
+   "problems": [
+    "19 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 2,
+   "seed": 2,
+   "text": "Small boxy vehicle with single wheel in front, typically reddish-pink, carries goods on back",
+   "clip_tokens": 19,
+   "problems": [
+    "19 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 3,
+   "seed": 3,
+   "text": "Small three-wheeled auto rickshaw red carrying goods",
+   "clip_tokens": 11,
+   "problems": []
+  }
+ ],
+ "power tiller": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Small, boxy, two-wheeled, open-cab tractor, typically red, carrying agricultural tools",
+   "clip_tokens": 21,
+   "problems": [
+    "21 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 1,
+   "seed": 1,
+   "text": "Small dark red, two-wheeled, open-cab tractor, plow attached",
+   "clip_tokens": 16,
+   "problems": [
+    "16 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 2,
+   "seed": 2,
+   "text": "Small red car-like vehicle with wheelbarrow attached",
+   "clip_tokens": 10,
+   "problems": []
+  }
+ ],
+ "shopping van": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Small, open, three-wheeled cart, typically red, carrying goods",
+   "clip_tokens": 15,
+   "problems": [
+    "15 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 1,
+   "seed": 1,
+   "text": "Small boxy, four-wheeled, open-air cart, typically yellow, loaded goods",
+   "clip_tokens": 19,
+   "problems": [
+    "19 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 2,
+   "seed": 2,
+   "text": "Small boxy vehicle with single wheel in front, typically colorful, carrying goods",
+   "clip_tokens": 15,
+   "problems": [
+    "15 > 14 tokens"
+   ]
+  },
+  {
+   "attempt": 3,
+   "seed": 3,
+   "text": "Small, rectangular, four-wheeled, open-body, typically red, carrying goods",
+   "clip_tokens": 18,
+   "problems": [
+    "18 > 14 tokens"
+   ]
+  }
+ ],
+ "wheelbarrow": [
+  {
+   "attempt": 0,
+   "seed": 0,
+   "text": "Small cart with two wheels, open body, typically red, carries goods",
+   "clip_tokens": 14,
+   "problems": []
+  }
+ ]
+}
