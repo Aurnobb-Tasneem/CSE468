@@ -14,7 +14,7 @@ MAX_TOKENS = 14
 INSTRUCTION = (
     'A common road vehicle in Bangladesh is called "{name}" (a kind of {category}). Describe what it looks like '
     "so that someone who has never heard its name could spot it in a street photo. Answer with one noun phrase "
-    "of at most 12 words. Mention only visible features: size, shape, number of wheels, body or cabin type, "
+    "of at most 8 words, without commas. Mention only visible features: size, shape, number of wheels, body or cabin type, "
     "typical colour, what it carries. Do not use the words \"{name}\" or \"{category}\" or any other name, brand "
     "or nickname for this vehicle. Reply with the phrase only.")
 ROOT = Path(__file__).resolve().parent.parent

@@ -35,7 +35,10 @@ sys.exit(r.returncode)
 
 
 def sh(cmd):
-    return subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
+    try:  # a hung CLI call (seen once while polling) must not stall the poller forever
+        return subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT, timeout=900)
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(cmd, 1, "", "timeout")
 
 
 def bundle(commit, include=()):
@@ -58,7 +61,9 @@ def kaggle_user():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True, help="experiment name; one Kaggle kernel per name, new version per push")
-    ap.add_argument("--cmd", required=True, help="command run from the repo root; {run_id} is substituted")
+    ap.add_argument("--cmd", help="command run from the repo root; {run_id} is substituted")
+    ap.add_argument("--attach", help="RUN_ID of a kernel already pushed under --name: just wait for it and fetch "
+                                     "its results (when the local poller died)")
     ap.add_argument("--user", help="Kaggle username (default: read from your own kernel list)")
     ap.add_argument("--datasets", default="", help="comma-separated Kaggle dataset refs to attach")
     ap.add_argument("--include", default="", help="comma-separated committed repo files to ship with src/ (e.g. audit outputs)")
@@ -66,31 +71,38 @@ def main():
     ap.add_argument("--wait", action="store_true")
     args = ap.parse_args()
 
-    if sh(["git", "status", "--porcelain", "src", *[f for f in args.include.split(",") if f]]).stdout.strip():
-        sys.exit("src/ has uncommitted changes; commit first so the result can name its commit.")
-    commit = sh(["git", "rev-parse", "HEAD"]).stdout.strip()
-    run_id = f"{args.name}_{datetime.now(timezone.utc):%Y%m%d-%H%M}_{commit[:7]}"
-    user = args.user or kaggle_user()
-    slug = f"cse468-{args.name}"
+    if args.attach:
+        run_id, commit = args.attach, args.attach.rsplit("_", 1)[1]
+        user, slug = args.user or kaggle_user(), f"cse468-{args.name}"
+        args.wait = True
+    else:
+        if not args.cmd:
+            sys.exit("--cmd is required unless --attach is given")
+        if sh(["git", "status", "--porcelain", "src", *[f for f in args.include.split(",") if f]]).stdout.strip():
+            sys.exit("src/ has uncommitted changes; commit first so the result can name its commit.")
+        commit = sh(["git", "rev-parse", "HEAD"]).stdout.strip()
+        run_id = f"{args.name}_{datetime.now(timezone.utc):%Y%m%d-%H%M}_{commit[:7]}"
+        user = args.user or kaggle_user()
+        slug = f"cse468-{args.name}"
 
-    build = ROOT / "kaggle" / "build" / run_id
-    build.mkdir(parents=True)
-    cmd = args.cmd.format(run_id=run_id)
-    (build / "run.py").write_text(f"BUNDLE = {bundle(commit, [f for f in args.include.split(',') if f])!r}\nPIP = {PIP!r}\nCMD = {cmd!r}\n" + KERNEL)
-    (build / "kernel-metadata.json").write_text(json.dumps({
-        "id": f"{user}/{slug}", "title": slug, "code_file": "run.py", "language": "python",
-        "kernel_type": "script", "is_private": True, "enable_gpu": not args.cpu, "enable_internet": True,
-        "dataset_sources": [d for d in args.datasets.split(",") if d], "competition_sources": [], "kernel_sources": []}, indent=1))
-    for attempt in range(25):  # Kaggle allows 2 concurrent GPU sessions; wait for a free slot (up to ~2 h)
-        r = sh(["kaggle", "kernels", "push", "-p", str(build)])
-        print(r.stdout, r.stderr, flush=True)
-        if "session count" not in (r.stdout + r.stderr).lower():
-            break
-        time.sleep(300)
-    # The CLI can report a failed push with exit code 0, so check the text too.
-    if r.returncode or "error" in (r.stdout + r.stderr).lower():
-        sys.exit("push failed")
-    print("run_id:", run_id)
+        build = ROOT / "kaggle" / "build" / run_id
+        build.mkdir(parents=True)
+        cmd = args.cmd.format(run_id=run_id)
+        (build / "run.py").write_text(f"BUNDLE = {bundle(commit, [f for f in args.include.split(',') if f])!r}\nPIP = {PIP!r}\nCMD = {cmd!r}\n" + KERNEL)
+        (build / "kernel-metadata.json").write_text(json.dumps({
+            "id": f"{user}/{slug}", "title": slug, "code_file": "run.py", "language": "python",
+            "kernel_type": "script", "is_private": True, "enable_gpu": not args.cpu, "enable_internet": True,
+            "dataset_sources": [d for d in args.datasets.split(",") if d], "competition_sources": [], "kernel_sources": []}, indent=1))
+        for attempt in range(25):  # Kaggle allows 2 concurrent GPU sessions; wait for a free slot (up to ~2 h)
+            r = sh(["kaggle", "kernels", "push", "-p", str(build)])
+            print(r.stdout, r.stderr, flush=True)
+            if "session count" not in (r.stdout + r.stderr).lower():
+                break
+            time.sleep(300)
+        # The CLI can report a failed push with exit code 0, so check the text too.
+        if r.returncode or "error" in (r.stdout + r.stderr).lower():
+            sys.exit("push failed")
+        print("run_id:", run_id)
     if not args.wait:
         return
 
