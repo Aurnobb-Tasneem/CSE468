@@ -50,6 +50,22 @@ def prompt_table(prompts, classes, conditions):
     return table
 
 
+def dedupe(table):
+    """Single-class mode: a (class, prompt text) pair already run under an earlier sub-condition is not run
+    again (e.g. P1 "car" = P0 "car"). Returns (alias {(sub, class): earlier sub}, table without the repeats)."""
+    seen, alias, out = {}, {}, {}
+    for sub, cls_prompt in table.items():
+        out[sub] = {}
+        for c, text in cls_prompt.items():
+            key = (c, text.strip().lower())
+            if key in seen:
+                alias[(sub, c)] = seen[key]
+            else:
+                seen[key] = sub
+                out[sub][c] = text
+    return alias, out
+
+
 def load_shared(dataset, split, split_file="", data_base="/kaggle/input", max_images=0):
     """GT for the requested official split(s) (and optional frozen split file) as one COCO dict whose
     categories are the shared class names from configs/label_map.json. Returns (root, gt, shared, map_status)."""
@@ -106,12 +122,17 @@ def main():
 
     prompts = json.loads((ROOT / args.prompts).read_text(encoding="utf-8"))
     table = prompt_table(prompts, shared, args.conditions.split(","))
+    alias = {}  # (sub, class) -> earlier sub with the identical prompt text for that class (single mode only)
+    if args.mode == "single":
+        alias, table = dedupe(table)
     p0 = prompt_table(prompts, shared, ["P0"]).get("P0", {})
     det = models.load(args.model)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     rows, t0 = [], time.time()
     for sub, cls_prompt in table.items():
+        if not cls_prompt:
+            continue
         preds = []
         if args.mode == "full":
             vocab = [c for c in shared if c in cls_prompt or c in p0]
@@ -146,8 +167,12 @@ def main():
             ap_, lo, hi = ci[c]
             rows.append({"dataset": args.dataset, "split": args.split_file or args.split, "model": args.model,
                          "mode": args.mode, "condition": sub, "class": c, "prompt": cls_prompt[c],
-                         "n_gt": n_gt[c], "AP": round(ap_, 3), "ci_lo": round(lo, 3), "ci_hi": round(hi, 3)})
+                         "n_gt": n_gt[c], "AP": round(ap_, 3), "ci_lo": round(lo, 3), "ci_hi": round(hi, 3),
+                         "same_as": ""})
         print(f"{sub}: done at {time.time() - t0:.0f}s", flush=True)
+    by_key = {(r["condition"], r["class"]): r for r in rows}
+    for (sub, c), src in alias.items():  # identical prompt => identical single-class result: copy, marked
+        rows.append({**by_key[(src, c)], "condition": sub, "same_as": src})
     with open(out / "metrics.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
