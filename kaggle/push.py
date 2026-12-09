@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 # Kaggle images ship torch/torchvision; install the rest at the pinned versions.
-PIP = "transformers==5.27.0 huggingface_hub==2.6.0 ultralytics==8.4.230 pycocotools==2.0.11 timm==1.0.32"
+PIP = "transformers==5.27.0 huggingface_hub==2.6.0 ultralytics==8.4.230 pycocotools==2.0.11 timm==1.0.32 accelerate==1.16.0"
 
 KERNEL = '''import base64, io, os, shutil, subprocess, sys, zipfile
 zipfile.ZipFile(io.BytesIO(base64.b64decode(BUNDLE))).extractall("/tmp/repo")

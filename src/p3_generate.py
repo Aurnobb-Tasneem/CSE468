@@ -51,8 +51,13 @@ def main():
     from transformers import AutoProcessor, AutoTokenizer, Qwen2_5_VLForConditionalGeneration
     rev = HfApi().model_info(MODEL[0], revision=MODEL[1]).sha
     proc = AutoProcessor.from_pretrained(MODEL[0], revision=rev)
+    # ~16.6 GB in fp16: split over the visible GPUs (13 GiB each, leaving room for activations), rest in CPU RAM.
+    n_gpu = torch.cuda.device_count()
+    max_memory = {**{i: "13GiB" for i in range(n_gpu)}, "cpu": "24GiB"}
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-        MODEL[0], revision=rev, torch_dtype=torch.float16, device_map="auto").eval()
+        MODEL[0], revision=rev, dtype=torch.float16, device_map="auto", max_memory=max_memory).eval()
+    placement = sorted({str(v) for v in model.hf_device_map.values()})
+    print("GPUs:", n_gpu, "placement:", placement, flush=True)
     clip = AutoTokenizer.from_pretrained("google/owlv2-base-patch16-ensemble",
                                          revision="cfd3195ba4ea9592eec887ded089f4c08eff231d")
     prompts = json.loads((ROOT / args.prompts).read_text(encoding="utf-8"))
@@ -83,6 +88,7 @@ def main():
     (out / "p3_raw.json").write_text(json.dumps(raw, indent=1, ensure_ascii=False), encoding="utf-8")
     commit = ROOT / "COMMIT"
     (out / "meta.json").write_text(json.dumps({"model": MODEL[0], "revision": rev, "instruction": INSTRUCTION,
+                                               "n_gpu": n_gpu, "placement": placement,
                                                "prompts": args.prompts, "prompts_version": prompts.get("version"),
                                                "commit": commit.read_text().strip() if commit.exists() else ""},
                                               indent=1))

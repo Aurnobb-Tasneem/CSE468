@@ -17,3 +17,4 @@ pillow==13.0.0
 matplotlib==3.11.2
 gradio==6.33.0
 kaggle==2.2.5
+accelerate==1.16.0  # splits the 7B VLM (P3/E6) across GPUs / CPU on Kaggle
