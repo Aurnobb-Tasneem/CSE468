@@ -263,3 +263,29 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - **Draft label map** for bmd45 (marked ?, for the taxonomy review): Two-wheeler → motorcycle; Hatchback/Sedan/SUV/MUV → car; Bus, Truck, Bicycle → same; Three-wheeler → CNG? (same vehicle type: auto rickshaw); LCV → pickup?; Van → microbus?; Tempo-traveller and Mini-bus → own classes?.
 - **Running:** fetch + DINOv2 near-duplicate audit between the parts (Kaggle CPU). If the block split still leaves pairs over cos 0.95, those test images get dropped before the freeze.
 - **Second P2 kit built** ([results/p2-kit-bnvd_20261209-1551_dba4bba/](results/p2-kit-bnvd_20261209-1551_dba4bba/), Kaggle CPU): 12 crops each for Bhotbhoti, Easybike, PowerTiller, ShoppingVan, Wheelbarrow; all 60 verified to come from `splits/bnvd/fewshot_pool.txt` (3 from fog images). Contact-sheet check found 2 BNVD label errors (PowerTiller: a video subtitle overlay; ShoppingVan: a police vehicle), left out of the writers' zip `p2_kit/p2_kit_bnvd.zip` (gitignored, licensed images). Label-noise examples for the limitations section. Writer guide updated.
+
+## 2026-12-09 (Week 1, iteration 24): BNVD supervised upper bound; all three upper bounds done
+- **BNVD supervised upper bound** ([results/sup-bnvd_20261209-0937_6ddbb0f/](results/sup-bnvd_20261209-0937_6ddbb0f/), YOLO11m, 50 epochs, trained on fewshot_pool 10,328 images incl. fog, evaluated on full dev 3,569 images; training 4.49 GPU-h). Dev n_gt matches the full dev split (e.g. CNG 2,105), confirming the split-file fix. Dev AP@[.5:.95], 95% bootstrap CI:
+
+  | class | n_gt | AP | 95% CI |
+  |---|---|---|---|
+  | power tiller | 282 | 77.8 | 75.3–80.4 |
+  | leguna | 239 | 77.6 | 73.4–81.7 |
+  | bus | 1217 | 77.1 | 75.4–78.6 |
+  | bhotbhoti | 215 | 74.4 | 70.4–78.4 |
+  | car | 2124 | 71.7 | 69.8–73.4 |
+  | CNG | 2105 | 71.6 | 70.2–73.1 |
+  | rickshaw | 2292 | 71.5 | 70.2–72.7 |
+  | easybike | 819 | 70.3 | 68.4–72.4 |
+  | bicycle | 620 | 64.6 | 62.0–67.1 |
+  | wheelbarrow | 215 | 59.7 | 55.1–64.7 |
+  | microbus | 637 | 55.0 | 51.8–58.7 |
+  | truck | 703 | 54.0 | 50.5–57.9 |
+  | rickshaw van | 534 | 52.3 | 49.4–55.6 |
+  | pickup | 443 | 50.6 | 46.8–54.5 |
+  | motorcycle | 1537 | 49.3 | 47.6–50.9 |
+  | shopping van | 241 | 49.1 | 44.1–54.3 |
+  | person | 2117 | 38.6 | 36.4–41.0 |
+
+- **Across the three datasets:** the local vehicles (CNG, leguna, easybike, bhotbhoti, power tiller) sit in the upper half with supervision on BNVD and Poribohon; leguna's low RSUD20K score rests on 23 instances. So supervised detectors find these vehicles readily: a large zero-shot gap on them would not be explained by intrinsic difficulty. Motorcycle and person are low on BNVD (49, 39), likely small or crowded boxes; not checked. Cross-check vs Ultralytics: mean |Δ| 2.0 (largest pickup −6.3, microbus −5.8).
+- **GPU this week:** 19.8 h logged (upper bounds, duplicate Poribohon row skipped), plus the BNVD appearance rerun now running (≤0.9 h). Remaining ≈9 h if the quota is 30 h (not verified on kaggle.com). BNVD GPU row corrected (the re-attached poller had logged 1.51 h).

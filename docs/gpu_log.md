@@ -29,3 +29,4 @@
 | 2026-12-09 | aurnobb | cse468-sup-rsud20k / sup-rsud20k_20261209-0949_96da998 | Kaggle GPU | <= 3.7 (train 3.52 h + setup/eval; poller re-attached) | sup-rsud20k | 96da998 |
 | 2026-12-09 | aurnobb | cse468-p3-generate / p3-generate_20261209-1522_fd746d3 | Kaggle GPU | <= 0.09 | p3-generate | fd746d3 |
 | 2026-12-09 | aurnobb | cse468-p2-kit-bnvd / p2-kit-bnvd_20261209-1551_dba4bba | Kaggle CPU | 0 (CPU) | p2-kit-bnvd | dba4bba |
+| 2026-12-09 | aurnobb | cse468-sup-bnvd / sup-bnvd_20261209-0937_6ddbb0f | Kaggle GPU | <= 4.7 (train 4.49 h + setup/eval; poller re-attached) | sup-bnvd | 6ddbb0f |

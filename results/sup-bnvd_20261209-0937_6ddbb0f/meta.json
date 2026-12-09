@@ -1,0 +1,22 @@
+{
+ "dataset": "bangladeshi-native",
+ "train_split": "",
+ "train_file": "splits/bnvd/fewshot_pool.txt",
+ "dev_split": "",
+ "dev_file": "splits/bnvd/dev.txt",
+ "weights": "yolo11m.pt",
+ "epochs": 50,
+ "imgsz": 640,
+ "batch": 16,
+ "seed": 0,
+ "max_images": 0,
+ "n_boot": 1000,
+ "data_base": "/kaggle/input",
+ "out": "results/sup-bnvd_20261209-0937_6ddbb0f",
+ "n_train_images": 10328,
+ "n_dev_images": 3569,
+ "train_seconds": 16164,
+ "label_map_status": "Pairs decided by the user 2026-12-09 (human hauler=leguna, auto rickshaw=CNG, rickshaw van=Van, micro bus=MPV; ShoppingVan=vendor cart, own class). Freezes with the taxonomy.",
+ "ultralytics": "8.4.230",
+ "commit": "6ddbb0fbee506a371b32aa928531dea8d64def2f"
+}

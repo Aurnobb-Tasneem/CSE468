@@ -1,0 +1,18 @@
+dataset,split,model,condition,class,n_gt,AP,ci_lo,ci_hi
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,CNG,2105,71.613,70.243,73.083
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,bhotbhoti,215,74.393,70.395,78.426
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,bicycle,620,64.637,62.02,67.137
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,bus,1217,77.074,75.437,78.588
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,car,2124,71.734,69.799,73.438
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,easybike,819,70.296,68.393,72.375
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,leguna,239,77.631,73.4,81.697
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,microbus,637,55.025,51.845,58.725
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,motorcycle,1537,49.259,47.551,50.907
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,person,2117,38.587,36.431,40.968
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,pickup,443,50.565,46.839,54.53
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,power tiller,282,77.793,75.29,80.372
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,rickshaw,2292,71.454,70.207,72.721
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,rickshaw van,534,52.337,49.38,55.592
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,shopping van,241,49.129,44.078,54.297
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,truck,703,53.99,50.522,57.887
+bangladeshi-native,splits/bnvd/dev.txt,supervised-yolo11m,supervised,wheelbarrow,215,59.727,55.116,64.695
