@@ -4,7 +4,8 @@ Corpora: COCO captions (train2017) and Conceptual Captions 3M (train, Hugging Fa
 Counts are whole-word (plural -s/-es included), case-insensitive, and reported per million captions. A name that is rare
 in captions is one the text encoders have likely seen little of (cf. Parashar et al. 2024).
 
-Run (Kaggle CPU):  python src/name_freq.py --out results/{run_id}
+Run (Kaggle CPU):  python src/name_freq.py --out results/{run_id} [--prompts prompts/v1_draft.json,prompts/v1_india_draft.json]
+(--prompts adds every Latin-script P0/P1/P6/C1 string of those prompt files to TERMS.)
 Out: name_freq.csv (term, corpus, count, n_captions, per_million), meta.json
 """
 import argparse
@@ -34,6 +35,17 @@ TERMS = [
 ]
 
 
+def prompt_terms(paths):
+    """Lower-cased Latin-script P0/P1/P6/C1 strings of the given prompt files (local-script P5 cannot occur in captions)."""
+    out = set()
+    for p in paths:
+        for entry in json.loads(Path(p).read_text(encoding="utf-8"))["classes"].values():
+            for cond in ("P0", "P1", "P6", "C1"):
+                v = entry.get(cond) or []
+                out.update(s.lower() for s in (v if isinstance(v, list) else [v]) if s.isascii())
+    return out
+
+
 def count(captions, terms):
     caps = captions.str.lower()
     return {t: int(caps.str.contains(rf"(?<![\w-]){re.escape(t)}(?:e?s)?(?![\w-])", regex=True).sum()) for t in terms}
@@ -42,7 +54,9 @@ def count(captions, terms):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--prompts", default="")
     args = ap.parse_args()
+    terms = sorted(set(TERMS) | prompt_terms([p for p in args.prompts.split(",") if p]))
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -56,7 +70,7 @@ def main():
 
     rows = []
     for corpus, caps in [("coco_captions_train2017", coco), ("cc3m_train", cc3m)]:
-        for t, c in count(caps, TERMS).items():
+        for t, c in count(caps, terms).items():
             rows.append({"term": t, "corpus": corpus, "count": c, "n_captions": len(caps),
                          "per_million": round(c / len(caps) * 1e6, 2)})
         print(corpus, len(caps), flush=True)
@@ -65,7 +79,7 @@ def main():
         w.writeheader(); w.writerows(rows)
     commit = Path(__file__).resolve().parent.parent / "COMMIT"
     (out / "meta.json").write_text(json.dumps({
-        "script": "src/name_freq.py", "coco_zip": COCO_ZIP, "cc3m": CC3M, "cc3m_revision": rev, "cc3m_files": CC3M_FILES,
+        "script": "src/name_freq.py", "coco_zip": COCO_ZIP, "cc3m": CC3M, "cc3m_revision": rev, "cc3m_files": CC3M_FILES, "prompts": args.prompts, "n_terms": len(terms),
         "commit": commit.read_text().strip() if commit.exists() else
         subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}, indent=1))
     print(pd.DataFrame(rows).pivot(index="term", columns="corpus", values="per_million").to_string())
