@@ -25,6 +25,7 @@
  },
  "n_blocks": 100,
  "dropped_near_boundary": 1403,
+ "dropped_near_duplicates": 17,
  "eligible": {
   "fewshot_pool": 20919,
   "dev": 3382,

@@ -74,9 +74,13 @@ def main():
             eligible[part][f] = c
     out = ROOT / "splits" / "bmd45"
     out.mkdir(parents=True, exist_ok=True)
+    drop_file = out / "near_dup_drop.txt"
+    drop = set(drop_file.read_text().splitlines()) if drop_file.exists() else set()
     chosen = {}
     for part, (n, min_inst) in SIZES.items():
-        chosen[part] = choose(eligible[part], n, min_inst, SEED)
+        # Near-duplicates across parts found by the DINOv2 audit (bmd45_fetch.py, cos > 0.95) are removed afterwards,
+        # without replacement, so every remaining image has been audited.
+        chosen[part] = [f for f in choose(eligible[part], n, min_inst, SEED) if f not in drop]
         (out / f"{part}.txt").write_text("\n".join(chosen[part]) + "\n")
     # self-check: parts are disjoint and no two parts share a block
     blocks = {p: {number(f) // BLOCK for f in fs} for p, fs in chosen.items()}
@@ -91,7 +95,7 @@ def main():
             w.writerow([c, *[sum(img_classes[f][c] for f in chosen[p]) for p in SIZES]])
     (out / "meta.json").write_text(json.dumps({
         "hf_dataset": "iisc-aim/BMD-45", "revision": REVISION, "block": BLOCK, "guard": GUARD, "seed": SEED,
-        "shares": SHARES, "sizes": SIZES, "n_blocks": n_blocks, "dropped_near_boundary": dropped,
+        "shares": SHARES, "sizes": SIZES, "n_blocks": n_blocks, "dropped_near_boundary": dropped, "dropped_near_duplicates": len(drop),
         "eligible": {p: len(v) for p, v in eligible.items()}}, indent=1))
     print(open(out / "split_stats.csv").read())
     print("eligible:", {p: len(v) for p, v in eligible.items()}, "dropped near boundaries:", dropped)

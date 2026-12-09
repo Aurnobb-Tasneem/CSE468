@@ -1,0 +1,17 @@
+BMD-45-Train/images_004/595573.png
+BMD-45-Train/images_004/595735.png
+BMD-45-Val/images_000/1304.png
+BMD-45-Val/images_000/155412.png
+BMD-45-Val/images_000/209167.png
+BMD-45-Val/images_000/215230.png
+BMD-45-Val/images_000/224443.png
+BMD-45-Val/images_000/229882.png
+BMD-45-Val/images_000/271973.png
+BMD-45-Val/images_000/27366.png
+BMD-45-Val/images_000/424165.png
+BMD-45-Val/images_000/445701.png
+BMD-45-Val/images_000/54549.png
+BMD-45-Val/images_000/66312.png
+BMD-45-Val/images_001/572154.png
+BMD-45-Val/images_001/859390.png
+BMD-45-Val/images_001/879338.png

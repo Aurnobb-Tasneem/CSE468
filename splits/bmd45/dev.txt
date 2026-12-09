@@ -189,8 +189,6 @@ BMD-45-Train/images_004/594508.png
 BMD-45-Train/images_004/595025.png
 BMD-45-Train/images_004/595250.png
 BMD-45-Train/images_004/595377.png
-BMD-45-Train/images_004/595573.png
-BMD-45-Train/images_004/595735.png
 BMD-45-Train/images_004/595901.png
 BMD-45-Train/images_004/596841.png
 BMD-45-Train/images_004/596926.png

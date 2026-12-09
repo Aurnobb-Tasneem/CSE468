@@ -12,3 +12,5 @@ One folder per dataset: `fewshot_pool.txt`, `dev.txt`, `test.txt` (image paths r
 
 `<dataset>/dev_subset.txt`: frozen 400-image dev subsets for E1/E2 development (user-approved 2026-12-09; rarest class first to ≥50 instances, then random fill, seed 0). rsud20k and poribohon from results/dev-subsets_20261209-0822_93f92fb (commit 93f92fb). The bnvd subset from that run is INVALID (fog images dropped by the split-file reading bug) and is rebuilt separately.
 bnvd/dev_subset.txt: rebuilt with the split-file fix from results/dev-subset-bnvd_20261209-0931_b80748d (commit b80748d); all 3,569 dev images considered, 40 of the 400 chosen are fog images.
+
+`bmd45/` (E4, India): frozen 2026-12-09 by `src/bmd45_subset.py` (block-based split of BMD-45's interleaved frame numbering; see RESEARCH_LOG iteration 23) minus 17 cross-part near-duplicates from the DINOv2 audit in results/bmd45-fetch_20261209-1616_0db0c30 (`near_dup_drop.txt`). test 1,485 (from BMD-45 val), dev 398, fewshot_pool 1,500 (from BMD-45 train); every class ≥50 test instances. Images are fetched from iisc-aim/BMD-45 at revision 3e3f6a0 by `src/bmd45_fetch.py`.

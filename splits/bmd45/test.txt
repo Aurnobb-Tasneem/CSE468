@@ -67,7 +67,6 @@ BMD-45-Val/images_000/12879.png
 BMD-45-Val/images_000/12911.png
 BMD-45-Val/images_000/12972.png
 BMD-45-Val/images_000/1300.png
-BMD-45-Val/images_000/1304.png
 BMD-45-Val/images_000/14032.png
 BMD-45-Val/images_000/14082.png
 BMD-45-Val/images_000/14085.png
@@ -116,7 +115,6 @@ BMD-45-Val/images_000/15515.png
 BMD-45-Val/images_000/15531.png
 BMD-45-Val/images_000/155330.png
 BMD-45-Val/images_000/155337.png
-BMD-45-Val/images_000/155412.png
 BMD-45-Val/images_000/155738.png
 BMD-45-Val/images_000/155866.png
 BMD-45-Val/images_000/155917.png
@@ -210,7 +208,6 @@ BMD-45-Val/images_000/208405.png
 BMD-45-Val/images_000/208670.png
 BMD-45-Val/images_000/208772.png
 BMD-45-Val/images_000/20901.png
-BMD-45-Val/images_000/209167.png
 BMD-45-Val/images_000/209175.png
 BMD-45-Val/images_000/209300.png
 BMD-45-Val/images_000/209484.png
@@ -242,7 +239,6 @@ BMD-45-Val/images_000/21386.png
 BMD-45-Val/images_000/214097.png
 BMD-45-Val/images_000/214420.png
 BMD-45-Val/images_000/214727.png
-BMD-45-Val/images_000/215230.png
 BMD-45-Val/images_000/215387.png
 BMD-45-Val/images_000/215513.png
 BMD-45-Val/images_000/215846.png
@@ -289,7 +285,6 @@ BMD-45-Val/images_000/223949.png
 BMD-45-Val/images_000/224016.png
 BMD-45-Val/images_000/224185.png
 BMD-45-Val/images_000/224202.png
-BMD-45-Val/images_000/224443.png
 BMD-45-Val/images_000/224445.png
 BMD-45-Val/images_000/22467.png
 BMD-45-Val/images_000/224793.png
@@ -323,7 +318,6 @@ BMD-45-Val/images_000/229546.png
 BMD-45-Val/images_000/22957.png
 BMD-45-Val/images_000/229682.png
 BMD-45-Val/images_000/229725.png
-BMD-45-Val/images_000/229882.png
 BMD-45-Val/images_000/229944.png
 BMD-45-Val/images_000/23008.png
 BMD-45-Val/images_000/23027.png
@@ -450,14 +444,12 @@ BMD-45-Val/images_000/271268.png
 BMD-45-Val/images_000/27158.png
 BMD-45-Val/images_000/271634.png
 BMD-45-Val/images_000/27185.png
-BMD-45-Val/images_000/271973.png
 BMD-45-Val/images_000/272073.png
 BMD-45-Val/images_000/272759.png
 BMD-45-Val/images_000/273366.png
 BMD-45-Val/images_000/273454.png
 BMD-45-Val/images_000/273543.png
 BMD-45-Val/images_000/27356.png
-BMD-45-Val/images_000/27366.png
 BMD-45-Val/images_000/273682.png
 BMD-45-Val/images_000/273957.png
 BMD-45-Val/images_000/273963.png
@@ -697,7 +689,6 @@ BMD-45-Val/images_000/423955.png
 BMD-45-Val/images_000/423980.png
 BMD-45-Val/images_000/424035.png
 BMD-45-Val/images_000/424084.png
-BMD-45-Val/images_000/424165.png
 BMD-45-Val/images_000/424507.png
 BMD-45-Val/images_000/424572.png
 BMD-45-Val/images_000/424590.png
@@ -823,7 +814,6 @@ BMD-45-Val/images_000/445281.png
 BMD-45-Val/images_000/445356.png
 BMD-45-Val/images_000/445359.png
 BMD-45-Val/images_000/445615.png
-BMD-45-Val/images_000/445701.png
 BMD-45-Val/images_000/446253.png
 BMD-45-Val/images_000/446516.png
 BMD-45-Val/images_000/446627.png
@@ -912,7 +902,6 @@ BMD-45-Val/images_000/53657.png
 BMD-45-Val/images_000/54214.png
 BMD-45-Val/images_000/54222.png
 BMD-45-Val/images_000/545.png
-BMD-45-Val/images_000/54549.png
 BMD-45-Val/images_000/54703.png
 BMD-45-Val/images_000/54998.png
 BMD-45-Val/images_000/55744.png
@@ -976,7 +965,6 @@ BMD-45-Val/images_000/64862.png
 BMD-45-Val/images_000/64910.png
 BMD-45-Val/images_000/65578.png
 BMD-45-Val/images_000/65607.png
-BMD-45-Val/images_000/66312.png
 BMD-45-Val/images_000/6676.png
 BMD-45-Val/images_000/66778.png
 BMD-45-Val/images_000/66815.png
@@ -1079,7 +1067,6 @@ BMD-45-Val/images_001/571417.png
 BMD-45-Val/images_001/571500.png
 BMD-45-Val/images_001/571534.png
 BMD-45-Val/images_001/572052.png
-BMD-45-Val/images_001/572154.png
 BMD-45-Val/images_001/572167.png
 BMD-45-Val/images_001/572316.png
 BMD-45-Val/images_001/572502.png
@@ -1381,7 +1368,6 @@ BMD-45-Val/images_001/858275.png
 BMD-45-Val/images_001/858831.png
 BMD-45-Val/images_001/859176.png
 BMD-45-Val/images_001/859239.png
-BMD-45-Val/images_001/859390.png
 BMD-45-Val/images_001/859531.png
 BMD-45-Val/images_001/870331.png
 BMD-45-Val/images_001/870338.png
@@ -1438,7 +1424,6 @@ BMD-45-Val/images_001/878645.png
 BMD-45-Val/images_001/878745.png
 BMD-45-Val/images_001/879307.png
 BMD-45-Val/images_001/879335.png
-BMD-45-Val/images_001/879338.png
 BMD-45-Val/images_001/879536.png
 BMD-45-Val/images_001/879620.png
 BMD-45-Val/images_001/960466.png

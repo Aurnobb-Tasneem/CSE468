@@ -1,0 +1,124 @@
+{
+ "revision": "3e3f6a0b4834d282890c34986216c487914c5dff",
+ "gb_per_part": {
+  "test": 4.98,
+  "dev": 1.33,
+  "fewshot_pool": 5.02
+ },
+ "near_duplicates": {
+  "test~dev": {
+   "pairs_over": 2,
+   "max_cos": 0.9675,
+   "examples": [
+    [
+     "BMD-45-Val/images_000/271973.png",
+     "BMD-45-Train/images_006/952713.png",
+     0.9675
+    ],
+    [
+     "BMD-45-Val/images_001/879338.png",
+     "BMD-45-Train/images_002/290932.png",
+     0.9505
+    ]
+   ]
+  },
+  "test~fewshot_pool": {
+   "pairs_over": 14,
+   "max_cos": 0.9951,
+   "examples": [
+    [
+     "BMD-45-Val/images_000/1304.png",
+     "BMD-45-Train/images_006/899432.png",
+     0.9607
+    ],
+    [
+     "BMD-45-Val/images_000/155412.png",
+     "BMD-45-Train/images_002/329200.png",
+     0.9913
+    ],
+    [
+     "BMD-45-Val/images_000/209167.png",
+     "BMD-45-Train/images_006/900240.png",
+     0.9843
+    ],
+    [
+     "BMD-45-Val/images_000/215230.png",
+     "BMD-45-Train/images_000/87760.png",
+     0.9693
+    ],
+    [
+     "BMD-45-Val/images_000/224443.png",
+     "BMD-45-Train/images_004/586570.png",
+     0.956
+    ],
+    [
+     "BMD-45-Val/images_000/229882.png",
+     "BMD-45-Train/images_002/328774.png",
+     0.9539
+    ],
+    [
+     "BMD-45-Val/images_000/27366.png",
+     "BMD-45-Train/images_004/686953.png",
+     0.957
+    ],
+    [
+     "BMD-45-Val/images_000/424165.png",
+     "BMD-45-Train/images_006/885379.png",
+     0.9594
+    ],
+    [
+     "BMD-45-Val/images_000/445701.png",
+     "BMD-45-Train/images_005/834434.png",
+     0.9898
+    ],
+    [
+     "BMD-45-Val/images_000/54549.png",
+     "BMD-45-Train/images_003/549689.png",
+     0.9951
+    ],
+    [
+     "BMD-45-Val/images_000/66312.png",
+     "BMD-45-Train/images_003/543795.png",
+     0.9764
+    ],
+    [
+     "BMD-45-Val/images_000/66312.png",
+     "BMD-45-Train/images_005/816146.png",
+     0.9767
+    ],
+    [
+     "BMD-45-Val/images_001/572154.png",
+     "BMD-45-Train/images_002/328553.png",
+     0.9707
+    ],
+    [
+     "BMD-45-Val/images_001/859390.png",
+     "BMD-45-Train/images_005/837906.png",
+     0.9621
+    ]
+   ]
+  },
+  "dev~fewshot_pool": {
+   "pairs_over": 3,
+   "max_cos": 0.9732,
+   "examples": [
+    [
+     "BMD-45-Train/images_004/595573.png",
+     "BMD-45-Train/images_000/47593.png",
+     0.9561
+    ],
+    [
+     "BMD-45-Train/images_004/595735.png",
+     "BMD-45-Train/images_000/89461.png",
+     0.9732
+    ],
+    [
+     "BMD-45-Train/images_004/595735.png",
+     "BMD-45-Train/images_003/528293.png",
+     0.9614
+    ]
+   ]
+  }
+ },
+ "commit": "0db0c30142ba6f0442dcf28330496b274fa6e124"
+}
