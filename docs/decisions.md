@@ -79,3 +79,6 @@ The official Roboflow splits leak: 46% of test images have a near-duplicate (DIN
   - Recommendation: BMD-45. Awaiting the user's choice and OK on the image-subset download size.
   - Note: BMD-45's Grounding DINO zero-shot figure is reported as "0.13 mAP@50:95" on a 3,000-image reference set (not val) next to other baselines of 0.46/0.39, so it is a fraction (≈13 mAP). Cite it as such.
 - **2026-12-09: User APPROVED BMD-45 for E4** and a ~3,400-image subset (~11 GB estimated), fetched inside Kaggle jobs only, never to the laptop.
+
+## 2026-12-10: Appearance axis uses a borderline group (user decision)
+The user chose "borderline group" over a hard 75% cut, before any E1 numbers exist. Rule: the share of a class's crops whose DINOv2 kNN vote goes to its own COCO counterpart, lowest over that country's datasets: **≥0.80 familiar, 0.70–0.80 borderline, <0.70 or no counterpart unfamiliar**. Borderline classes are reported separately in E2 and not counted in either appearance cell. Computed by `src/appearance_cells.py`; output [results/appearance-cells_e1d5a7d/cells.csv](../results/appearance-cells_e1d5a7d/cells.csv). The rule freezes with the taxonomy.

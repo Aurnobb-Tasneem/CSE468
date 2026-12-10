@@ -161,3 +161,14 @@ Source: [results/appearance-bmd45_20261209-2055_068d70f/bmd45/appearance_sim.csv
 - Familiar (own COCO class ≥75%): MUV/Sedan/Hatchback/SUV → car 0.89–0.98; Two-wheeler → motorcycle 0.94; Bus → bus 0.90; Bicycle → bicycle 0.83; Van → car 0.87.
 - **Truck → truck 0.735: borderline again**, as on BNVD (0.74). Truck sits just under the 75% cut in both countries, which strengthens the case for a "borderline" group rather than a hard cut.
 - Unfamiliar (no COCO counterpart wins clearly): Three-wheeler → car 0.42 (cf. Bangladesh CNG → car 0.68 on BNVD), LCV → car 0.51, Tempo-traveller → car 0.63, Mini-bus → bus 0.71.
+
+## Appearance cells under the borderline rule (2026-12-10, user decision)
+Rule and source: docs/decisions.md (2026-12-10), [results/appearance-cells_e1d5a7d/cells.csv](../results/appearance-cells_e1d5a7d/cells.csv).
+- **Familiar:** car, motorcycle, bicycle, bus, in both countries (lowest own-class share 0.82–0.94).
+- **Borderline:** truck in both countries (Bangladesh 0.74, India 0.735).
+- **Unfamiliar:** everything else, including pickup (its COCO counterpart, truck, does not win the vote in RSUD20K).
+
+Open points for the freeze review:
+- **Microbus is "unfamiliar" only because COCO has no microbus class**, yet 88–94% of its crops vote car. If the review maps microbus → car as its counterpart, it becomes familiar. This changes a cell, so it should be settled at the freeze.
+- **Minibus (India) has no counterpart yet** (label map "minibus?"). If mapped to bus, its share is 0.708, which is borderline.
+- This settles the provisional table's bus and truck question: bus is familiar-appearance by this measure, and truck is borderline, so the "familiar name / unfamiliar appearance" cell holds rickshaw (and rickshaw van, if its name counts as familiar).
