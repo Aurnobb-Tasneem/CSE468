@@ -19,10 +19,10 @@ SOURCES = {  # country -> (label_map key, appearance_sim.csv)
                    ("bangladeshi-native", "results/appearance-bnvd_20261209-1738_94370af/bnvd/appearance_sim.csv")],
     "india": [("bmd45", "results/appearance-bmd45_20261209-2055_068d70f/bmd45/appearance_sim.csv")],
 }
-# Shared class -> COCO class. COCO labels pickups as trucks. Minibus has no counterpart until the taxonomy review
+# Shared class -> COCO class. COCO labels pickups as trucks; microbus counts as car (user decision 2026-12-10). Minibus has no counterpart until the taxonomy review
 # decides its label (bmd45 "minibus?"); if it is mapped to bus, its share is the BMD-45 Mini-bus row.
 COUNTERPART = {"car": "car", "motorcycle": "motorcycle", "bicycle": "bicycle", "bus": "bus", "truck": "truck",
-               "pickup": "truck"}
+               "pickup": "truck", "microbus": "car"}
 FAMILIAR, BORDERLINE = 0.80, 0.70
 
 
