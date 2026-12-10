@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Milestone 2 Mid-Progress Report - Is it the word or the object?</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<h1>Is it the word or the object? Diagnosing why open-vocabulary detectors fail on Bangladeshi vehicles</h1>
+<p class="sub">Milestone 2: Mid-Progress Report</p>
+<p class="meta">CSE 468 (Section 2), Computer Vision, Fall 2026 &middot; Instructor: Dr. Md. Shaifur Rahman<br>
+<b>Tasneem Abdullah Aurnobb</b>, ID <b>2111752642</b> (single-member group) &middot; Code: <span class="todo">[repository link]</span></p>
+
+<h2>1. Implementation plan</h2>
+<p><b>Question.</b> When an open-vocabulary detector fails on a local vehicle, is it because it does not know the <i>word</i> (lexical gap) or because it has never seen the <i>object</i> (visual gap)? Each detector is prompted in several ways and compared with a detector trained on labeled data, which gives the "gap to close". The share of that gap recovered by changing only the prompt tells us which failure dominates for each class.</p>
+<div class="flow">
+ <div class="box"><b>Input</b>Road image + one prompt type per class: local name (P0), English category (P1), name-free description (P2 human, P3 VLM), Bangla script (P5), example crops (P7)</div><div class="arr">&rarr;</div>
+ <div class="box"><b>Zero-shot detectors</b>Grounding DINO T/B, OWLv2, YOLO-World v2, YOLOE (frozen weights)</div><div class="arr">&rarr;</div>
+ <div class="box"><b>Evaluation</b>Per-class COCO AP@[.5:.95] with bootstrap 95% CIs, against a supervised YOLO11m upper bound</div><div class="arr">&rarr;</div>
+ <div class="box"><b>Decomposition</b>lexical gain = AP(best name-free) &minus; AP(name); placed on a 2&times;2 of measured name &times; appearance familiarity</div>
+</div>
+<p class="cap">Figure 1. System design.</p>
+<ul>
+<li><b>Language and libraries:</b> Python 3.13, PyTorch 2.14, Hugging Face <code>transformers</code> (Grounding DINO, OWLv2, DINOv2, CLIP, Qwen2.5-VL), Ultralytics (YOLO-World, YOLOE, YOLO11), pycocotools, Gradio for the demo. All versions are pinned in <code>requirements.txt</code>.</li>
+<li><b>Platforms:</b> laptop (GTX 1650 Ti, 4 GB) for development and the demo; free Kaggle GPU notebooks (Tesla T4) for heavy runs, driven from scripts. Every result file records the git commit that produced it.</li>
+<li><b>Course concepts used:</b>
+  <ul>
+  <li>CNN detectors (YOLO11, YOLO-World);</li>
+  <li>vision transformers and vision-language models (Grounding DINO, OWLv2, CLIP);</li>
+  <li>self-supervised image embeddings (DINOv2) for measuring appearance similarity;</li>
+  <li>IoU-based detection metrics (AP).</li>
+  </ul></li>
+<li><b>Protocol:</b> the vehicle-class taxonomy, the prompt sets and the data splits are frozen <i>before</i> any prompt experiment runs. The test split stays locked until the final numbers; all prompt development uses the dev split.</li>
+</ul>
+
+<h2>2. Progress to date</h2>
+<h3>Survey</h3>
+<p>The closest prior work is Kaul et al. (ICML 2023). It shows that LLM descriptions and example images help rare LVIS classes, but it does not separate naming from appearance failures. Regional datasets (RSUD20K, BMD-45, Indi2Go) report only name-prompted baselines.</p>
+<p>Reading these papers closely corrected two common claims:</p>
+<ul>
+<li>RSUD20K's often-quoted "~9 mAP for Grounding DINO" is a YOLO detector trained on Grounding DINO pseudo-labels, not a zero-shot score.</li>
+<li>Indi2Go's real name-prompted results are OWLv2 14.4 AP and Grounding DINO-B 11.2 AP.</li>
+</ul>
+<p>A weekly search for new overlapping papers has found no high overlap so far.</p>
+
+<h3>Data: four datasets downloaded, audited and split</h3>
+<table>
+<tr><th>Dataset</th><th>Country</th><th class="n">Images</th><th>Classes</th><th>Audit finding &rarr; action</th></tr>
+<tr><td>RSUD20K</td><td>Bangladesh</td><td class="n">20,334</td><td>13</td><td>Official splits clean; train is video-like (18,681 &rarr; 7,936 unique) &rarr; de-duplicated</td></tr>
+<tr><td>BNVD</td><td>Bangladesh</td><td class="n">17,326</td><td>17</td><td>1.3% boxes outside the image &rarr; clipped; new 60/20/20 split</td></tr>
+<tr><td>Poribohon-BD</td><td>Bangladesh</td><td class="n">5,205</td><td>10</td><td>46% of test images have a near-copy in another split &rarr; group-aware re-split</td></tr>
+<tr><td>BMD-45 (subset)</td><td>India</td><td class="n">3,383</td><td>13</td><td>Official train/val are interleaved video frames &rarr; block split; 17 duplicates dropped</td></tr>
+</table>
+<p class="cap">Table 1. Near-duplicates were found with DINOv2 embeddings (cosine &gt; 0.95).</p>
+
+<h3>Sanity check: the detectors are run correctly</h3>
+<p>Each detector was run on 500 COCO val2017 images:</p>
+<ul>
+<li>Grounding DINO-T: 50.9 AP (published 48.4);</li>
+<li>Grounding DINO-B: 58.0 AP (published 56.7);</li>
+<li>YOLO-World v2-L: 46.3 AP (published 45.8);</li>
+<li>OWLv2: 48.2 AP and YOLOE-11L: 41.5 AP (no published COCO number to compare).</li>
+</ul>
+<p>The three checkable models are within 0.5–2.5 AP of their published numbers. The evaluation code reproduces pycocotools exactly on synthetic data.</p>
+
+<h3>Supervised upper bound: local vehicles are not hard to detect</h3>
+<p>YOLO11m was trained for 50 epochs on each dataset's training pool and scored on dev:</p>
+<table>
+<tr><th>Dataset</th><th class="n">CNG (auto rickshaw) AP</th><th class="n">Other local vehicles AP</th><th class="n">Range over classes</th></tr>
+<tr><td>RSUD20K</td><td class="n">79.3</td><td class="n">leguna 36.2 (only 23 boxes)</td><td class="n">36.2–79.3</td></tr>
+<tr><td>Poribohon-BD</td><td class="n">69.2</td><td class="n">easybike 71.8, leguna 69.3</td><td class="n">46.9–71.8</td></tr>
+<tr><td>BNVD</td><td class="n">71.6</td><td class="n">leguna 77.6, easybike 70.3</td><td class="n">38.6–77.8</td></tr>
+<tr><td>BMD-45</td><td class="n">78.0</td><td class="n">tempo traveller 53.2</td><td class="n">31.4–78.0</td></tr>
+</table>
+<p class="cap">Table 2. Dev AP@[.5:.95]. 95% bootstrap CIs are in the repository, e.g. RSUD20K CNG 77.2–81.4.</p>
+<p>With labeled data, CNG is among the easiest classes in all four datasets. So if zero-shot detectors fail on it, the vehicle being hard to detect is not the explanation.</p>
+
+<h3>Measuring the two axes of the 2&times;2</h3>
+<ul>
+<li><b>Name familiarity</b> (word count in 3.3M CC3M image captions):
+  <ul>
+  <li>common names: car 53,744, truck 8,018, bus 6,823;</li>
+  <li>local names: auto rickshaw 76, CNG 3, leguna 0, easybike 0;</li>
+  <li>India's own labels: two-wheeler 0, three-wheeler 0.</li>
+  </ul>
+  The naming axis is wide and measurable.</li>
+<li><b>Appearance familiarity:</b> for each class, how often its crops' nearest COCO neighbours in DINOv2 space are its own COCO class. Rule: 80% or more is familiar, 70–80% borderline, under 70% unfamiliar.
+  <ul>
+  <li>Familiar in both countries: car, motorcycle, bicycle, bus, microbus.</li>
+  <li>Borderline: truck (74% Bangladesh, 73.5% India).</li>
+  <li>Unfamiliar: CNG, leguna, easybike, rickshaw and the other local types.</li>
+  </ul>
+  <b>A surprise:</b> the Dhaka bus looks "familiar" to these encoders, against my initial guess.</li>
+<li><b>Tokenizers:</b> Grounding DINO's tokenizer does <i>not</i> map Bangla script to "unknown". It splits words into single characters, while CLIP-based models split them into byte pieces. So the Bangla hypothesis is now framed as "no word-level unit", not "unknown tokens".</li>
+</ul>
+
+<h3>Prompts and demo</h3>
+<ul>
+<li>A draft prompt set covers all conditions.</li>
+<li>VLM descriptions (P3) were generated with Qwen2.5-VL-7B under one fixed instruction for every class: 15 of 17 classes got a valid one.</li>
+<li>The Gradio demo (<code>demo/app.py</code>) runs on the laptop. It shows name, description and example-image prompting side by side.</li>
+<li>About 21.5 Kaggle GPU-hours have been used so far.</li>
+</ul>
+
+<h2>3. Challenges and solutions</h2>
+<ul>
+<li><b>GPU budget.</b> The full prompt study was estimated at about 80 GPU-hours per dataset, against roughly 30 free hours per week. Solutions:
+  <ul>
+  <li>400-image dev subsets, with at least 50 instances per class;</li>
+  <li>half-precision inference, checked to change COCO AP by at most 0.12;</li>
+  <li>running the slowest model (Grounding DINO) only on the key prompt types.</li>
+  </ul>
+  The study now needs about 12–15 GPU-hours per dataset.</li>
+<li><b>Leaky splits.</b> Near-identical frames in train and test would inflate every trained baseline. Fixed with group-aware and block-based re-splits (Table 1), checked in code.</li>
+<li><b>A silent data bug.</b> File names with spaces made one loader drop all 1,807 foggy BNVD training images. It was caught because an image count did not match. Fixed, and the affected runs were redone.</li>
+<li><b>Text-length limit.</b> OWLv2's text encoder accepts only 16 tokens, so longer descriptions would be cut off silently. All descriptions are capped at 14 tokens for every model, checked automatically.</li>
+<li><b>Thin design cell.</b> Because bus and truck look familiar, the "familiar name, unfamiliar appearance" cell rests mainly on the rickshaw. This is reported as a finding rather than hidden.</li>
+<li><b>Single-member group.</b> The plan had two people write the human descriptions (P2) independently, to measure writer bias. <span class="todo">[Plan to confirm: e.g. one outside volunteer as second writer, or single-writer results with the limitation stated.]</span></li>
+</ul>
+
+<h2>4. Proposal feedback</h2>
+<p><span class="todo">[Add the instructor's feedback on the proposal and how each point is addressed.]</span></p>
+
+<h2>5. Team dynamics</h2>
+<p>I am the only member of the group, so there were no coordination issues. All work (survey, data, experiments, demo, writing) is my own, with AI coding assistance (Claude Code). That assistance is logged in the repository.</p>
+
+<h2>6. Remaining plan to the final submission</h2>
+<ol>
+<li>Finish the human descriptions and freeze the taxonomy and prompt sets.</li>
+<li>Run all five detectors &times; prompt types on the Bangladesh dev subsets, in single-class and full-vocabulary modes.</li>
+<li>Compute the lexical gain and residual visual gap for each class, and plot them against the measured familiarity scores (the main figure).</li>
+<li>Polish the demo and README for the 5-minute in-class demo.</li>
+</ol>
+<p>The India replication, few-shot curves and the locked test split are planned after the course.</p>
+</body></html>

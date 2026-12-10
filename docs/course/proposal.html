@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Milestone 1 Proposal - Is it the word or the object?</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<h1>Is it the word or the object? Diagnosing why open-vocabulary detectors fail on Bangladeshi vehicles</h1>
+<p class="sub">Milestone 1: Group Formation and Initial Proposal</p>
+<p class="meta">CSE 468 (Section 2), Computer Vision, Fall 2026 &middot; Instructor: Dr. Md. Shaifur Rahman<br>
+Group member: <b>Tasneem Abdullah Aurnobb</b>, ID <b>2111752642</b> (single-member group)</p>
+
+<h2>1. Problem</h2>
+<p><b>Open-vocabulary detectors</b> find objects that are named in a text prompt. Examples are Grounding DINO, OWLv2, YOLO-World and YOLOE. You type "bus" and the model draws boxes around buses, with no training on your own labels. That makes them attractive for Bangladesh, where labeled data is scarce. A city could count rickshaws, CNGs and buses at an intersection just by typing their names; this is idea 3 in the course's list of Bangladesh-relevant projects.</p>
+<p>In practice these detectors do poorly on South Asian vehicles. On the Indian Indi2Go dataset, prompting with class names gives OWLv2 14.4 AP and Grounding DINO-B 11.2 AP over 29 classes [1]. Other regional datasets (BMD-45 [2], RSUD20K [3]) report the same picture: the models work on familiar Western objects and break on local ones. The papers stop at reporting the low number; none asks <i>why</i>.</p>
+<p>There are two quite different possible causes, and this project tries to separate them:</p>
+<ul>
+<li><b>A naming (lexical) gap.</b> The model can see the vehicle but does not understand the word. "CNG", "leguna" and "easybike" almost never appear in the English image captions these models learned from.</li>
+<li><b>An appearance (visual) gap.</b> The model has never learned what the object looks like, whatever you call it. A Dhaka rickshaw has no close equivalent in Western photo collections.</li>
+</ul>
+
+<h2>2. Why it matters</h2>
+<ul>
+<li><b>The fix depends on the cause.</b> A naming gap might be fixed for free, by describing the vehicle in plain English ("small green three-wheeler with a metal cage cabin") or by showing the model one example picture. An appearance gap needs labeled training images, which cost time and money. Knowing which gap a class has tells a practitioner whether to rewrite a prompt or start labeling.</li>
+<li><b>Research gap.</b> Earlier work shows that descriptions and example images help rare classes in general [4]. Nobody has separated the two failure causes with a controlled design on real regional objects, or tested prompts in the local language (Bangla script).</li>
+<li><b>Local relevance.</b> Traffic monitoring, road-safety analysis and ride-sharing analytics in Bangladesh all need to recognise local vehicle types that global models were not built for.</li>
+</ul>
+
+<h2>3. Input and expected output</h2>
+<p><b>System input:</b> a road-scene photo from Bangladesh, plus a prompt for each vehicle type in one of several forms:</p>
+<ul>
+<li>the local name ("CNG");</li>
+<li>a generic English category ("auto rickshaw");</li>
+<li>a visual description that does not use the name;</li>
+<li>the Bangla-script name ("সিএনজি");</li>
+<li>one or a few example pictures of the vehicle.</li>
+</ul>
+<p><b>System output:</b> bounding boxes around the matching vehicles, each with a label and a confidence score. For example: <i>a Dhaka street photo + "CNG" &rarr; boxes on every CNG in the photo</i>.</p>
+<p><b>Study output:</b> for each vehicle type, how much of the gap to a detector trained on labeled data can be closed by changing <i>only the prompt</i>. Classes where a description or an example picture recovers most of the gap have a naming problem. Classes where nothing but training data helps have an appearance problem.</p>
+<p>The vehicle types are placed in a 2&times;2 design: familiar or unfamiliar <i>name</i> &times; familiar or unfamiliar <i>appearance</i>. Car has both familiar. A rickshaw has a familiar name but an unfamiliar look. CNG and leguna have both unfamiliar. Name familiarity will be <i>measured</i>, from how often the word appears in public image-caption collections, not guessed.</p>
+<p><b>Demo:</b> a small web app. You upload a traffic photo, pick a detector and a prompt type, and see the boxes from the name prompt, the description prompt and the example-picture prompt side by side.</p>
+
+<h2>4. Possible data sources</h2>
+<ul>
+<li><b>Bangladesh:</b>
+  <ul>
+  <li>RSUD20K: about 20,000 Dhaka road images, 13 classes including rickshaw, CNG and human hauler (leguna); CC BY-NC 4.0 [3].</li>
+  <li>BNVD (Bangladeshi native vehicles): 17 classes, the only large source that labels easybike and leguna separately from CNG.</li>
+  <li>Poribohon-BD: 10 classes; CC BY 4.0.</li>
+  <li>DhakaAI (from the course list) as a backup.</li>
+  </ul></li>
+<li><b>India, for comparison:</b> BMD-45 (Bengaluru traffic cameras; CC BY 4.0) [2]. If the pattern repeats in a second country, it is a property of the models, not of one dataset.</li>
+<li><b>Sanity check:</b> COCO, to confirm that the detectors are run correctly before trusting any regional numbers.</li>
+</ul>
+<p>All of these are free to download. Heavy model runs will use free Kaggle GPU notebooks, and the demo will run on a laptop.</p>
+
+<h2>5. Scope for the course</h2>
+<p>The course deliverable is the zero-shot study on held-out development images of the Bangladesh datasets, plus a trained-detector reference and the demo. That is enough to show, class by class, whether the naming or the appearance gap dominates. Extensions such as few-shot learning curves and the India replication are planned beyond the course and are not promised for the course deadline.</p>
+
+<ol class="refs">
+<li>Indi2Go: A 360 Vision Dataset for Two-Wheeler-Centric Autonomous Driving in Mixed Traffic, arXiv:2611.35802.</li>
+<li>BMD-45, arXiv:2604.24419.</li>
+<li>RSUD20K: A Dataset for Road Scene Understanding in Autonomous Driving, arXiv:2401.07322.</li>
+<li>P. Kaul, W. Xie, A. Zisserman, "Multi-Modal Classifiers for Open-Vocabulary Object Detection", ICML 2023.</li>
+</ol>
+</body></html>

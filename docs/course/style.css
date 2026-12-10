@@ -1,0 +1,22 @@
+@page { size: A4; margin: 16mm 17mm 15mm 17mm; }
+body { font-family: "Times New Roman", Times, serif; font-size: 10.6pt; line-height: 1.32; color: #111; margin: 0; }
+h1 { font-size: 15pt; text-align: center; margin: 0 0 3pt; line-height: 1.2; }
+.sub { text-align: center; font-size: 10pt; margin: 0 0 2pt; }
+.meta { text-align: center; font-size: 10pt; margin: 4pt 0 9pt; border-bottom: 0.6pt solid #888; padding-bottom: 6pt; }
+h2 { font-size: 11.6pt; margin: 9pt 0 3pt; }
+h3 { font-size: 10.6pt; margin: 6pt 0 2pt; font-style: italic; }
+p { margin: 0 0 5pt; text-align: justify; }
+ul, ol { margin: 0 0 5pt; padding-left: 17pt; }
+li { margin: 0 0 2pt; text-align: justify; }
+table { border-collapse: collapse; margin: 3pt auto 6pt; font-size: 9.3pt; }
+th, td { border-top: 0.5pt solid #999; border-bottom: 0.5pt solid #999; padding: 1.6pt 5pt; text-align: left; vertical-align: top; }
+th { background: #eee; }
+td.n, th.n { text-align: right; }
+.cap { font-size: 9pt; text-align: center; margin: -3pt 0 7pt; color: #333; }
+.todo { background: #fff2a8; padding: 0 2pt; }
+.refs { font-size: 8.8pt; }
+.refs li { margin: 0 0 1pt; }
+.flow { display: flex; align-items: stretch; justify-content: center; gap: 4pt; margin: 5pt 0 3pt; font-size: 8.6pt; }
+.flow div.box { border: 0.8pt solid #333; border-radius: 3pt; padding: 3pt 5pt; background: #f6f6f6; width: 19%; line-height: 1.22; }
+.flow div.box b { display: block; margin-bottom: 1pt; }
+.flow div.arr { align-self: center; font-size: 12pt; }
