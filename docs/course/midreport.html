@@ -112,7 +112,7 @@
 <li><b>A silent data bug.</b> File names with spaces made one loader drop all 1,807 foggy BNVD training images. It was caught because an image count did not match. Fixed, and the affected runs were redone.</li>
 <li><b>Text-length limit.</b> OWLv2's text encoder accepts only 16 tokens, so longer descriptions would be cut off silently. All descriptions are capped at 14 tokens for every model, checked automatically.</li>
 <li><b>Thin design cell.</b> Because bus and truck look familiar, the "familiar name, unfamiliar appearance" cell rests mainly on the rickshaw. This is reported as a finding rather than hidden.</li>
-<li><b>Single-member group.</b> The plan had two people write the human descriptions (P2) independently, to measure writer bias. <span class="todo">[Plan to confirm: e.g. one outside volunteer as second writer, or single-writer results with the limitation stated.]</span></li>
+<li><b>Single-member group.</b> The plan had two people write the human descriptions (P2) independently, to measure writer bias. I write one set, and one volunteer from outside the group writes a second set independently from the same image kit, without seeing mine. The AP difference between the two sets measures how much the results depend on the writer.</li>
 </ul>
 
 <h2>4. Proposal feedback</h2>
