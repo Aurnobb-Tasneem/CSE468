@@ -335,3 +335,4 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - Small dev classes (bicycle, minibus, microbus, tempo traveller: 50–53 instances) have wide CIs; final comparisons rest on the 1,485-image test split.
 - GPU this week ≈21.5 h logged (upper bounds).
 - **User decision: borderline group for the appearance axis.** New `src/appearance_cells.py` applies it to the existing kNN results ([results/appearance-cells_e1d5a7d/](results/appearance-cells_e1d5a7d/)): car, motorcycle, bicycle and bus are familiar in both countries; truck is borderline in both; everything else is unfamiliar. Two freeze points flagged: microbus (car-like, but no COCO counterpart) and India's minibus (0.708 if counted as a bus).
+- **User decision: microbus counts as car** on the appearance axis → familiar in both countries (0.935 / 0.871). Rerun: [results/appearance-cells_e862da9/](results/appearance-cells_e862da9/). Still open: India's minibus counterpart.

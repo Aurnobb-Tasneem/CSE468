@@ -1,0 +1,28 @@
+country,class,coco_counterpart,own_share_by_dataset,min_own_share,cell
+bangladesh,CNG,,"{""rsud20k"": null, ""bangladeshi-native"": null}",,unfamiliar
+bangladesh,bhotbhoti,,"{""bangladeshi-native"": null}",,unfamiliar
+bangladesh,bicycle,bicycle,"{""rsud20k"": 0.875, ""bangladeshi-native"": 0.91}",0.875,familiar
+bangladesh,bus,bus,"{""rsud20k"": 0.82, ""bangladeshi-native"": 0.935}",0.82,familiar
+bangladesh,car,car,"{""rsud20k"": 0.955, ""bangladeshi-native"": 0.935}",0.935,familiar
+bangladesh,covered van,,"{""rsud20k"": null}",,unfamiliar
+bangladesh,easybike,,"{""bangladeshi-native"": null}",,unfamiliar
+bangladesh,leguna,,"{""rsud20k"": null, ""bangladeshi-native"": null}",,unfamiliar
+bangladesh,microbus,car,"{""rsud20k"": 0.935, ""bangladeshi-native"": 0.935}",0.935,familiar
+bangladesh,motorcycle,motorcycle,"{""rsud20k"": 0.935, ""bangladeshi-native"": 0.97}",0.935,familiar
+bangladesh,pickup,truck,"{""rsud20k"": null, ""bangladeshi-native"": 0.53}",,unfamiliar
+bangladesh,power tiller,,"{""bangladeshi-native"": null}",,unfamiliar
+bangladesh,rickshaw,,"{""rsud20k"": null, ""bangladeshi-native"": null}",,unfamiliar
+bangladesh,rickshaw van,,"{""rsud20k"": null, ""bangladeshi-native"": null}",,unfamiliar
+bangladesh,shopping van,,"{""bangladeshi-native"": null}",,unfamiliar
+bangladesh,truck,truck,"{""rsud20k"": 0.795, ""bangladeshi-native"": 0.74}",0.74,borderline
+bangladesh,wheelbarrow,,"{""bangladeshi-native"": null}",,unfamiliar
+india,CNG,,"{""bmd45"": null}",,unfamiliar
+india,bicycle,bicycle,"{""bmd45"": 0.827}",0.827,familiar
+india,bus,bus,"{""bmd45"": 0.895}",0.895,familiar
+india,car,car,"{""bmd45"": 0.89}",0.89,familiar
+india,microbus,car,"{""bmd45"": 0.871}",0.871,familiar
+india,minibus,,"{""bmd45"": null}",,unfamiliar
+india,motorcycle,motorcycle,"{""bmd45"": 0.94}",0.94,familiar
+india,pickup,truck,"{""bmd45"": null}",,unfamiliar
+india,tempo traveller,,"{""bmd45"": null}",,unfamiliar
+india,truck,truck,"{""bmd45"": 0.735}",0.735,borderline

@@ -1,0 +1,32 @@
+{
+ "commit": "e862da9",
+ "sources": {
+  "bangladesh": [
+   [
+    "rsud20k",
+    "results/appearance-v2_20261209-0041_218a668/rsud20k/appearance_sim.csv"
+   ],
+   [
+    "bangladeshi-native",
+    "results/appearance-bnvd_20261209-1738_94370af/bnvd/appearance_sim.csv"
+   ]
+  ],
+  "india": [
+   [
+    "bmd45",
+    "results/appearance-bmd45_20261209-2055_068d70f/bmd45/appearance_sim.csv"
+   ]
+  ]
+ },
+ "counterpart": {
+  "car": "car",
+  "motorcycle": "motorcycle",
+  "bicycle": "bicycle",
+  "bus": "bus",
+  "truck": "truck",
+  "pickup": "truck",
+  "microbus": "car"
+ },
+ "familiar": 0.8,
+ "borderline": 0.7
+}

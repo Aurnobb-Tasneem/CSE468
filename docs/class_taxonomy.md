@@ -172,3 +172,4 @@ Open points for the freeze review:
 - **Microbus is "unfamiliar" only because COCO has no microbus class**, yet 88–94% of its crops vote car. If the review maps microbus → car as its counterpart, it becomes familiar. This changes a cell, so it should be settled at the freeze.
 - **Minibus (India) has no counterpart yet** (label map "minibus?"). If mapped to bus, its share is 0.708, which is borderline.
 - This settles the provisional table's bus and truck question: bus is familiar-appearance by this measure, and truck is borderline, so the "familiar name / unfamiliar appearance" cell holds rickshaw (and rickshaw van, if its name counts as familiar).
+- **Decided 2026-12-10:** microbus counts as car → **familiar** appearance (Bangladesh 0.935, India 0.871). Updated output: [results/appearance-cells_e862da9/cells.csv](../results/appearance-cells_e862da9/cells.csv). Minibus is still open.
