@@ -345,3 +345,13 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - Built `p2_site/`, a private Next.js site for writing the P2 descriptions (tested locally on desktop and phone sizes; not deployed; the user hosts it on Vercel).
 - `p2_site/`: a Send button now saves finished sets to a private Vercel Blob store (user request); every submission is kept. Tested against a stand-in storage service, not yet on Vercel.
 - **P2 site deployed** at the user's request: Vercel project `p2-descriptions` (https://p2-descriptions.vercel.app, private key needed) with a private Blob store. Checked live: no key gives 401 for the page, images and submit; all pictures load with the key; one test submission was stored, read back and deleted. The key is only in the gitignored `p2_site/.env.site-key`. Delete the project and store after collection.
+
+## 2026-12-24 (Week 3): P2 written by two AI models; E1/E2 code ready; waiting for the freeze
+- **User decision:** two AI models write P2 instead of people, to save time (docs/decisions.md 2026-12-24). `opus` and `sonnet` each described 18 anonymised contact sheets; both sets pass the checker after `opus` shortened two of its own texts. P2 must be reported as model-written. Mid-report, README and guide corrected; mid-report PDF re-rendered (3 pages).
+- **`prompts/v1_draft.json` is now complete** for Bangladesh (P0–P6, C1; C2 = P2). No valid P3 for bicycle and shopping van.
+- **Bug found before the run:** OWLv2 crashed on any text over 16 tokens, which would have killed every OWLv2 P5 run. Fixed by truncating; affected cells are flagged in the E2 tables.
+- **New code:** P7 runner, two-GPU launcher (`src/run_e1.py`), E2 decomposition (`src/e2_decompose.py`) with a bootstrap that matches the original scorer exactly on random data (`tests/test_e2.py`).
+- **Running:** Kaggle smoke tests on 4 images per dataset (RSUD20K, BNVD), results pending; their numbers are not results.
+- **Novelty check done:** no high overlap; LV-OSD (2605.28271) added as partial.
+- **Behind schedule:** the plan put E1 in week 2 and E2 in week 3. Neither has run. Kaggle quota: 30 h unused, resets 2026-12-26 00:00 UTC.
+- **Next:** user approves the freeze (2×2 grid, prompts v1, Bangla spellings) and the E1 GPU time (about 20 session-hours for all three Bangladesh datasets, extrapolated from the 2026-12-09 timing and two GPUs per session, not yet confirmed), then E1 → E2 → figure → demo polish.
