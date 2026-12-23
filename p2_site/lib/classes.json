@@ -1,0 +1,412 @@
+{
+ "maxTokens": 14,
+ "classes": [
+  {
+   "key": "person",
+   "note": "",
+   "banned": [
+    "person",
+    "pedestrian"
+   ],
+   "images": [
+    "/part1/crops/person/01.jpg",
+    "/part1/crops/person/02.jpg",
+    "/part1/crops/person/03.jpg",
+    "/part1/crops/person/04.jpg",
+    "/part1/crops/person/05.jpg",
+    "/part1/crops/person/06.jpg",
+    "/part1/crops/person/07.jpg",
+    "/part1/crops/person/08.jpg",
+    "/part1/crops/person/09.jpg",
+    "/part1/crops/person/10.jpg",
+    "/part1/crops/person/11.jpg",
+    "/part1/crops/person/12.jpg"
+   ]
+  },
+  {
+   "key": "rickshaw",
+   "note": "",
+   "banned": [
+    "rickshaw"
+   ],
+   "images": [
+    "/part1/crops/rickshaw/01.jpg",
+    "/part1/crops/rickshaw/02.jpg",
+    "/part1/crops/rickshaw/03.jpg",
+    "/part1/crops/rickshaw/04.jpg",
+    "/part1/crops/rickshaw/05.jpg",
+    "/part1/crops/rickshaw/06.jpg",
+    "/part1/crops/rickshaw/07.jpg",
+    "/part1/crops/rickshaw/08.jpg",
+    "/part1/crops/rickshaw/09.jpg",
+    "/part1/crops/rickshaw/10.jpg",
+    "/part1/crops/rickshaw/11.jpg",
+    "/part1/crops/rickshaw/12.jpg"
+   ]
+  },
+  {
+   "key": "rickshaw van",
+   "note": "",
+   "banned": [
+    "rickshaw",
+    "van"
+   ],
+   "images": [
+    "/part1/crops/rickshaw_van/01.jpg",
+    "/part1/crops/rickshaw_van/02.jpg",
+    "/part1/crops/rickshaw_van/03.jpg",
+    "/part1/crops/rickshaw_van/04.jpg",
+    "/part1/crops/rickshaw_van/05.jpg",
+    "/part1/crops/rickshaw_van/06.jpg",
+    "/part1/crops/rickshaw_van/07.jpg",
+    "/part1/crops/rickshaw_van/08.jpg",
+    "/part1/crops/rickshaw_van/09.jpg",
+    "/part1/crops/rickshaw_van/10.jpg",
+    "/part1/crops/rickshaw_van/11.jpg",
+    "/part1/crops/rickshaw_van/12.jpg"
+   ]
+  },
+  {
+   "key": "auto rickshaw",
+   "note": "",
+   "banned": [
+    "auto",
+    "rickshaw",
+    "cng",
+    "tuk",
+    "tuk-tuk",
+    "baby taxi"
+   ],
+   "images": [
+    "/part1/crops/auto_rickshaw/01.jpg",
+    "/part1/crops/auto_rickshaw/02.jpg",
+    "/part1/crops/auto_rickshaw/03.jpg",
+    "/part1/crops/auto_rickshaw/04.jpg",
+    "/part1/crops/auto_rickshaw/05.jpg",
+    "/part1/crops/auto_rickshaw/06.jpg",
+    "/part1/crops/auto_rickshaw/07.jpg",
+    "/part1/crops/auto_rickshaw/08.jpg",
+    "/part1/crops/auto_rickshaw/09.jpg",
+    "/part1/crops/auto_rickshaw/10.jpg",
+    "/part1/crops/auto_rickshaw/11.jpg",
+    "/part1/crops/auto_rickshaw/12.jpg"
+   ]
+  },
+  {
+   "key": "truck",
+   "note": "",
+   "banned": [
+    "truck",
+    "lorry"
+   ],
+   "images": [
+    "/part1/crops/truck/01.jpg",
+    "/part1/crops/truck/02.jpg",
+    "/part1/crops/truck/03.jpg",
+    "/part1/crops/truck/04.jpg",
+    "/part1/crops/truck/05.jpg",
+    "/part1/crops/truck/06.jpg",
+    "/part1/crops/truck/07.jpg",
+    "/part1/crops/truck/08.jpg",
+    "/part1/crops/truck/09.jpg",
+    "/part1/crops/truck/10.jpg",
+    "/part1/crops/truck/11.jpg",
+    "/part1/crops/truck/12.jpg"
+   ]
+  },
+  {
+   "key": "pickup truck",
+   "note": "",
+   "banned": [
+    "pickup",
+    "pick-up"
+   ],
+   "images": [
+    "/part1/crops/pickup_truck/01.jpg",
+    "/part1/crops/pickup_truck/02.jpg",
+    "/part1/crops/pickup_truck/03.jpg",
+    "/part1/crops/pickup_truck/04.jpg",
+    "/part1/crops/pickup_truck/05.jpg",
+    "/part1/crops/pickup_truck/06.jpg",
+    "/part1/crops/pickup_truck/07.jpg",
+    "/part1/crops/pickup_truck/08.jpg",
+    "/part1/crops/pickup_truck/09.jpg",
+    "/part1/crops/pickup_truck/10.jpg",
+    "/part1/crops/pickup_truck/11.jpg",
+    "/part1/crops/pickup_truck/12.jpg"
+   ]
+  },
+  {
+   "key": "private car",
+   "note": "",
+   "banned": [
+    "car"
+   ],
+   "images": [
+    "/part1/crops/private_car/01.jpg",
+    "/part1/crops/private_car/02.jpg",
+    "/part1/crops/private_car/03.jpg",
+    "/part1/crops/private_car/04.jpg",
+    "/part1/crops/private_car/05.jpg",
+    "/part1/crops/private_car/06.jpg",
+    "/part1/crops/private_car/07.jpg",
+    "/part1/crops/private_car/08.jpg",
+    "/part1/crops/private_car/09.jpg",
+    "/part1/crops/private_car/10.jpg",
+    "/part1/crops/private_car/11.jpg",
+    "/part1/crops/private_car/12.jpg"
+   ]
+  },
+  {
+   "key": "motorcycle",
+   "note": "",
+   "banned": [
+    "motorcycle",
+    "motorbike",
+    "bike"
+   ],
+   "images": [
+    "/part1/crops/motorcycle/01.jpg",
+    "/part1/crops/motorcycle/02.jpg",
+    "/part1/crops/motorcycle/03.jpg",
+    "/part1/crops/motorcycle/04.jpg",
+    "/part1/crops/motorcycle/05.jpg",
+    "/part1/crops/motorcycle/06.jpg",
+    "/part1/crops/motorcycle/07.jpg",
+    "/part1/crops/motorcycle/08.jpg",
+    "/part1/crops/motorcycle/09.jpg",
+    "/part1/crops/motorcycle/10.jpg",
+    "/part1/crops/motorcycle/11.jpg",
+    "/part1/crops/motorcycle/12.jpg"
+   ]
+  },
+  {
+   "key": "bicycle",
+   "note": "",
+   "banned": [
+    "bicycle",
+    "cycle",
+    "bike"
+   ],
+   "images": [
+    "/part1/crops/bicycle/01.jpg",
+    "/part1/crops/bicycle/02.jpg",
+    "/part1/crops/bicycle/03.jpg",
+    "/part1/crops/bicycle/04.jpg",
+    "/part1/crops/bicycle/05.jpg",
+    "/part1/crops/bicycle/06.jpg",
+    "/part1/crops/bicycle/07.jpg",
+    "/part1/crops/bicycle/08.jpg",
+    "/part1/crops/bicycle/09.jpg",
+    "/part1/crops/bicycle/10.jpg",
+    "/part1/crops/bicycle/11.jpg",
+    "/part1/crops/bicycle/12.jpg"
+   ]
+  },
+  {
+   "key": "bus",
+   "note": "",
+   "banned": [
+    "bus"
+   ],
+   "images": [
+    "/part1/crops/bus/01.jpg",
+    "/part1/crops/bus/02.jpg",
+    "/part1/crops/bus/03.jpg",
+    "/part1/crops/bus/04.jpg",
+    "/part1/crops/bus/05.jpg",
+    "/part1/crops/bus/06.jpg",
+    "/part1/crops/bus/07.jpg",
+    "/part1/crops/bus/08.jpg",
+    "/part1/crops/bus/09.jpg",
+    "/part1/crops/bus/10.jpg",
+    "/part1/crops/bus/11.jpg",
+    "/part1/crops/bus/12.jpg"
+   ]
+  },
+  {
+   "key": "micro bus",
+   "note": "",
+   "banned": [
+    "microbus",
+    "micro bus",
+    "minibus"
+   ],
+   "images": [
+    "/part1/crops/micro_bus/01.jpg",
+    "/part1/crops/micro_bus/02.jpg",
+    "/part1/crops/micro_bus/03.jpg",
+    "/part1/crops/micro_bus/04.jpg",
+    "/part1/crops/micro_bus/05.jpg",
+    "/part1/crops/micro_bus/06.jpg",
+    "/part1/crops/micro_bus/07.jpg",
+    "/part1/crops/micro_bus/08.jpg",
+    "/part1/crops/micro_bus/09.jpg",
+    "/part1/crops/micro_bus/10.jpg",
+    "/part1/crops/micro_bus/11.jpg",
+    "/part1/crops/micro_bus/12.jpg"
+   ]
+  },
+  {
+   "key": "covered van",
+   "note": "",
+   "banned": [
+    "covered van"
+   ],
+   "images": [
+    "/part1/crops/covered_van/01.jpg",
+    "/part1/crops/covered_van/02.jpg",
+    "/part1/crops/covered_van/03.jpg",
+    "/part1/crops/covered_van/04.jpg",
+    "/part1/crops/covered_van/05.jpg",
+    "/part1/crops/covered_van/06.jpg",
+    "/part1/crops/covered_van/07.jpg",
+    "/part1/crops/covered_van/08.jpg",
+    "/part1/crops/covered_van/09.jpg",
+    "/part1/crops/covered_van/10.jpg",
+    "/part1/crops/covered_van/11.jpg",
+    "/part1/crops/covered_van/12.jpg"
+   ]
+  },
+  {
+   "key": "human hauler",
+   "note": "",
+   "banned": [
+    "human hauler",
+    "hauler",
+    "leguna",
+    "tempo"
+   ],
+   "images": [
+    "/part1/crops/human_hauler/01.jpg",
+    "/part1/crops/human_hauler/02.jpg",
+    "/part1/crops/human_hauler/03.jpg",
+    "/part1/crops/human_hauler/04.jpg",
+    "/part1/crops/human_hauler/05.jpg",
+    "/part1/crops/human_hauler/06.jpg",
+    "/part1/crops/human_hauler/07.jpg",
+    "/part1/crops/human_hauler/08.jpg",
+    "/part1/crops/human_hauler/09.jpg",
+    "/part1/crops/human_hauler/10.jpg",
+    "/part1/crops/human_hauler/11.jpg",
+    "/part1/crops/human_hauler/12.jpg"
+   ]
+  },
+  {
+   "key": "Bhotbhoti",
+   "note": "",
+   "banned": [
+    "bhotbhoti",
+    "nosimon",
+    "korimon"
+   ],
+   "images": [
+    "/part2/crops/Bhotbhoti/01.jpg",
+    "/part2/crops/Bhotbhoti/02.jpg",
+    "/part2/crops/Bhotbhoti/03.jpg",
+    "/part2/crops/Bhotbhoti/04.jpg",
+    "/part2/crops/Bhotbhoti/05.jpg",
+    "/part2/crops/Bhotbhoti/06.jpg",
+    "/part2/crops/Bhotbhoti/07.jpg",
+    "/part2/crops/Bhotbhoti/08.jpg",
+    "/part2/crops/Bhotbhoti/09.jpg",
+    "/part2/crops/Bhotbhoti/10.jpg",
+    "/part2/crops/Bhotbhoti/11.jpg",
+    "/part2/crops/Bhotbhoti/12.jpg"
+   ]
+  },
+  {
+   "key": "Easybike",
+   "note": "",
+   "banned": [
+    "easybike",
+    "easy bike",
+    "rickshaw",
+    "tomtom",
+    "toto"
+   ],
+   "images": [
+    "/part2/crops/Easybike/01.jpg",
+    "/part2/crops/Easybike/02.jpg",
+    "/part2/crops/Easybike/03.jpg",
+    "/part2/crops/Easybike/04.jpg",
+    "/part2/crops/Easybike/05.jpg",
+    "/part2/crops/Easybike/06.jpg",
+    "/part2/crops/Easybike/07.jpg",
+    "/part2/crops/Easybike/08.jpg",
+    "/part2/crops/Easybike/09.jpg",
+    "/part2/crops/Easybike/10.jpg",
+    "/part2/crops/Easybike/11.jpg",
+    "/part2/crops/Easybike/12.jpg"
+   ]
+  },
+  {
+   "key": "PowerTiller",
+   "note": "",
+   "banned": [
+    "power tiller",
+    "tiller",
+    "tractor"
+   ],
+   "images": [
+    "/part2/crops/PowerTiller/01.jpg",
+    "/part2/crops/PowerTiller/02.jpg",
+    "/part2/crops/PowerTiller/03.jpg",
+    "/part2/crops/PowerTiller/04.jpg",
+    "/part2/crops/PowerTiller/05.jpg",
+    "/part2/crops/PowerTiller/06.jpg",
+    "/part2/crops/PowerTiller/07.jpg",
+    "/part2/crops/PowerTiller/09.jpg",
+    "/part2/crops/PowerTiller/10.jpg",
+    "/part2/crops/PowerTiller/11.jpg",
+    "/part2/crops/PowerTiller/12.jpg"
+   ]
+  },
+  {
+   "key": "ShoppingVan",
+   "note": "A street vendor's cart.",
+   "banned": [
+    "shopping van",
+    "van",
+    "vendor cart",
+    "hawker"
+   ],
+   "images": [
+    "/part2/crops/ShoppingVan/01.jpg",
+    "/part2/crops/ShoppingVan/02.jpg",
+    "/part2/crops/ShoppingVan/03.jpg",
+    "/part2/crops/ShoppingVan/04.jpg",
+    "/part2/crops/ShoppingVan/05.jpg",
+    "/part2/crops/ShoppingVan/06.jpg",
+    "/part2/crops/ShoppingVan/07.jpg",
+    "/part2/crops/ShoppingVan/08.jpg",
+    "/part2/crops/ShoppingVan/09.jpg",
+    "/part2/crops/ShoppingVan/10.jpg",
+    "/part2/crops/ShoppingVan/12.jpg"
+   ]
+  },
+  {
+   "key": "Wheelbarrow",
+   "note": "",
+   "banned": [
+    "wheelbarrow",
+    "handcart",
+    "thela"
+   ],
+   "images": [
+    "/part2/crops/Wheelbarrow/01.jpg",
+    "/part2/crops/Wheelbarrow/02.jpg",
+    "/part2/crops/Wheelbarrow/03.jpg",
+    "/part2/crops/Wheelbarrow/04.jpg",
+    "/part2/crops/Wheelbarrow/05.jpg",
+    "/part2/crops/Wheelbarrow/06.jpg",
+    "/part2/crops/Wheelbarrow/07.jpg",
+    "/part2/crops/Wheelbarrow/08.jpg",
+    "/part2/crops/Wheelbarrow/09.jpg",
+    "/part2/crops/Wheelbarrow/10.jpg",
+    "/part2/crops/Wheelbarrow/11.jpg",
+    "/part2/crops/Wheelbarrow/12.jpg"
+   ]
+  }
+ ]
+}
