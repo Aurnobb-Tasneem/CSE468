@@ -341,3 +341,4 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 
 ## 2026-12-23: P2 writer packages
 - Fixed the P2 guide (the example primed the CNG answer; it still said three writers) and built two ready-to-send writer zips. No experiments ran. E1 still waits on P2 and the freeze review, and the course final is due the last class in December. Details in docs/decisions.md.
+- User confirmed the P2 writers: the user + one outside volunteer. The user's prior exposure to the CNG example is logged as a limitation.
