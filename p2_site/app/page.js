@@ -11,7 +11,8 @@ export default function Page() {
   const [ranks, setRanks] = useState(null);
   const [loadError, setLoadError] = useState(false);
   const [step, setStep] = useState(-1); // -1 instructions, 0..n-1 classes, n review
-  const [copied, setCopied] = useState("");
+  const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
     let saved = null;
@@ -50,8 +51,15 @@ export default function Page() {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
-  const copy = () => navigator.clipboard.writeText(output())
-    .then(() => setCopied("Copied. Paste it into your message."), () => setCopied("Copying was blocked. Use Download instead."));
+  const send = async () => {
+    setSending(true);
+    setStatus("Sending…");
+    const ok = await fetch("/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: output() })
+      .then((res) => res.ok, () => false);
+    setStatus(ok ? "Sent. Thank you, you can close this page."
+      : "Sending didn't work. Your writing is still saved here. Try again, or download the file and send it to Tasneem.");
+    setSending(false);
+  };
 
   if (step === -1) return (
     <main className="narrow">
@@ -84,7 +92,7 @@ export default function Page() {
         <button key={c.key} aria-label={`${c.key}${problems(c).length ? "" : ", done"}`} aria-current={i === step ? "step" : undefined}
           className={problems(c).length ? "" : "done"} onClick={() => setStep(i)}>{i + 1}</button>
       ))}
-      <button className="wide" aria-current={step === classes.length ? "step" : undefined} onClick={() => setStep(classes.length)}>Finish</button>
+      <button className="wide" aria-current={step === classes.length ? "step" : undefined} onClick={() => { setStatus(""); setStep(classes.length); }}>Finish</button>
     </nav>
   );
 
@@ -101,12 +109,11 @@ export default function Page() {
           </li>
         ))}
       </ol>
-      <p>Download the file and send it to Tasneem. Nothing is sent automatically.</p>
       <div className="row">
-        <button className="primary" disabled={done < classes.length || !draft.writer.trim()} onClick={download}>Download my file</button>
-        <button disabled={done < classes.length || !draft.writer.trim()} onClick={copy}>Copy as text</button>
+        <button className="primary" disabled={sending || done < classes.length || !draft.writer.trim()} onClick={send}>Send to Tasneem</button>
+        <button disabled={done < classes.length || !draft.writer.trim()} onClick={download}>Download a copy</button>
       </div>
-      <p role="status">{copied}</p>
+      <p role="status">{status}</p>
     </main>
   );
 
@@ -128,7 +135,7 @@ export default function Page() {
           <p className="hint">Don't use: {c.banned.join(", ")}, or any other vehicle name.</p>
           <div className="row">
             <button onClick={() => setStep(step - 1)}>Back</button>
-            <button className="primary" onClick={() => setStep(step + 1)}>{step === classes.length - 1 ? "Finish" : "Next"}</button>
+            <button className="primary" onClick={() => { setStatus(""); setStep(step + 1); }}>{step === classes.length - 1 ? "Finish" : "Next"}</button>
           </div>
         </section>
         <section className="pictures" aria-label="Pictures">
