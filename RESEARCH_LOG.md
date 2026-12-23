@@ -338,3 +338,6 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - **User decision: microbus counts as car** on the appearance axis → familiar in both countries (0.935 / 0.871). Rerun: [results/appearance-cells_e862da9/](results/appearance-cells_e862da9/). Still open: India's minibus counterpart.
 - **Course reports drafted** at the user's request: `docs/course/proposal.html/.pdf` (Milestone 1, 2 pages) and `docs/course/midreport.html/.pdf` (Milestone 2, 3 pages), rendered with headless Chrome. Every number is from the result files cited above. Placeholders the user must fill in (highlighted): repository link, instructor's proposal feedback, and the plan for the second P2 writer. **The user says they are the only group member**, so the protocol's two independent P2 writers (and the planned three-writer kits) need a new plan; not changed here, pending the user's decision.
 - **User decision:** P2 = the user's set + one outside volunteer's independent set (docs/decisions.md). Mid-report updated and re-rendered.
+
+## 2026-12-23: P2 writer packages
+- Fixed the P2 guide (the example primed the CNG answer; it still said three writers) and built two ready-to-send writer zips. No experiments ran. E1 still waits on P2 and the freeze review, and the course final is due the last class in December. Details in docs/decisions.md.

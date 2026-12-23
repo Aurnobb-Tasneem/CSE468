@@ -86,3 +86,8 @@ The user chose "borderline group" over a hard 75% cut, before any E1 numbers exi
 
 ## 2026-12-10: P2 writers with a single-member group (user decision)
 The user is the only group member, so the planned three group writers are not available. **Decision: the user writes one P2 set and one volunteer from outside the group writes a second set independently**, from the same crop kits (`p2_kit/`, fewshot_pool images only), without seeing the user's set. Both sets are reported, and their AP difference is the inter-writer check (CLAUDE.md §10.3). The volunteer is credited in the acknowledgements, not as an author, unless the user decides otherwise.
+
+## 2026-12-23: P2 guide corrected, two writer packages built
+- `docs/P2_WRITERS.md` now says two writers, and its example no longer resembles a real class. The old example ("small green three-wheeled vehicle with a metal cage cabin") effectively described a CNG and would have primed writers. The rules also now ban AI tools.
+- `p2_kit/p2_writer_A.zip` and `p2_writer_B.zip` (gitignored, identical content) hold both kits plus the guide. The checker was tested on dummy files for both templates.
+- The user asked for two people to write P2. Recommended: both from outside the project, because the user has already seen the CNG example and the P3 outputs. To be confirmed by the user; the 2026-12-10 plan (user + one volunteer) stands until then.
