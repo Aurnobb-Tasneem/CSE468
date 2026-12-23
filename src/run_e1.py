@@ -37,7 +37,15 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-images", default="0")
     args = ap.parse_args()
+    import gzip
+    import json
     import torch
+    from e1_prompts import load_shared
+    split, _, _, _ = DATA[args.dataset]
+    dev = {"bangladeshi-native": "splits/bnvd/dev.txt", "poribohon": "splits/poribohon/dev.txt"}.get(args.dataset, "")
+    Path(args.out).mkdir(parents=True, exist_ok=True)
+    with gzip.open(Path(args.out) / "gt_dev_full.json.gz", "wt") as fh:  # E2 aligns the supervised predictions with it
+        json.dump(load_shared(args.dataset, split, dev)[1], fh)
     n = max(1, torch.cuda.device_count())
     gpus = Queue()
     for g in range(n):
@@ -48,7 +56,6 @@ def main():
         extra = ["--prompts", args.prompts] if "e1_prompts" in cmd[0] else []
         g = gpus.get()
         try:
-            Path(args.out).mkdir(parents=True, exist_ok=True)
             with open(Path(args.out) / f"{name}.log", "w") as log:
                 r = subprocess.run([sys.executable, *cmd, *extra, "--max-images", args.max_images,
                                     "--out", f"{args.out}/{name}"], stdout=log, stderr=subprocess.STDOUT,

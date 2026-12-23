@@ -85,6 +85,36 @@ def _ap(rows, idx=None):
     return 100 * float(np.mean(aps))
 
 
+def boot_matrix(gt, preds, counts):
+    """{class: array of AP, first the full sample, then one per row of counts (resamples x images: how often
+    each image was drawn)}. Same AP as _ap, but sorts once: only true-positive ranks can change the curve."""
+    names = {c["id"]: c["name"] for c in gt["categories"]}
+    m, ids = _per_image_matches(gt, preds)
+    counts = np.vstack([np.ones(len(ids), int), counts])
+    out = {}
+    for c, rows in m.items():
+        n_gt = counts @ np.array([r[2] for r in rows])
+        scores = np.concatenate([r[0] for r in rows])
+        order = np.argsort(-scores, kind="mergesort")
+        img = np.repeat(np.arange(len(rows)), [len(r[0]) for r in rows])[order]
+        tp = np.concatenate([r[1] for r in rows], axis=1)[:, order]
+        ap = np.full(len(counts), np.nan)
+        for b, w in enumerate(counts):
+            if n_gt[b] == 0:
+                continue
+            w = w[img]
+            seen, total = np.cumsum(w), 0.0
+            for t in range(len(IOUS)):
+                hit = tp[t]
+                ctp = np.cumsum(w[hit])
+                prec = np.maximum.accumulate((ctp / np.maximum(seen[hit], 1))[::-1])[::-1]
+                q = np.searchsorted(ctp / n_gt[b], RECALL, side="left")
+                total += np.append(prec, 0.0)[q].mean() if len(prec) else 0.0
+            ap[b] = 100 * total / len(IOUS)
+        out[names[c]] = ap
+    return out
+
+
 def per_class_ap(gt, preds):
     names = {c["id"]: c["name"] for c in gt["categories"]}
     m, _ = _per_image_matches(gt, preds)
