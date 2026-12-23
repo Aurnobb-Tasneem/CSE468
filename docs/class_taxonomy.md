@@ -173,3 +173,11 @@ Open points for the freeze review:
 - **Minibus (India) has no counterpart yet** (label map "minibus?"). If mapped to bus, its share is 0.708, which is borderline.
 - This settles the provisional table's bus and truck question: bus is familiar-appearance by this measure, and truck is borderline, so the "familiar name / unfamiliar appearance" cell holds rickshaw (and rickshaw van, if its name counts as familiar).
 - **Decided 2026-12-10:** microbus counts as car → **familiar** appearance (Bangladesh 0.935, India 0.871). Updated output: [results/appearance-cells_e862da9/cells.csv](../results/appearance-cells_e862da9/cells.csv). Minibus is still open.
+
+## Proposed final Bangladesh 2×2 (2026-12-24, for the freeze review)
+Name axis: P0 count in CC3M ≥100 = familiar ([name_freq.csv](../results/name-freq_20261209-1812_e50a708/name_freq.csv)). Appearance axis: the borderline rule ([cells.csv](../results/appearance-cells_e862da9/cells.csv)). Person is a reference class, outside the grid.
+
+| | Familiar appearance | Borderline | Unfamiliar appearance |
+|---|---|---|---|
+| **Familiar name** | car, motorcycle, bicycle, bus | truck | rickshaw, pickup, wheelbarrow |
+| **Unfamiliar name** | microbus; control C1 (nonce names) | | CNG, leguna, easybike, rickshaw van, covered van, bhotbhoti, power tiller, shopping van |

@@ -134,7 +134,8 @@ class OWLv2:
     def predict(self, image, classes, per_class=False):
         """per_class=False: each box keeps its best class (full-vocabulary mode).
         per_class=True: every class keeps its own top MAX_DET boxes (single-class mode in one pass)."""
-        inputs = self.proc(text=[classes], images=image, return_tensors="pt").to(DEVICE)
+        # OWLv2 reads 16 tokens; longer text (Bangla P5, some P4) is cut there instead of crashing.
+        inputs = self.proc(text=[classes], images=image, truncation=True, return_tensors="pt").to(DEVICE)
         with _amp():
             out = self.model(**inputs)
         # OWLv2 pads the image to a square (bottom/right), so boxes are relative to the padded size.
@@ -149,23 +150,39 @@ class OWLv2:
         return _topk(boxes, scores.numpy(), labels.numpy())
 
     @torch.no_grad()
-    def predict_exemplars(self, image, exemplars):
-        """P7: image-guided detection of ONE class from k exemplar crops (PIL images).
-        Runs OWLv2's image-guided head once per exemplar and averages the logits per box,
-        a simple ensemble that needs no access to model internals. Labels are all 0."""
-        logits, boxes = [], None
+    def embed_exemplars(self, exemplars):
+        """(1, k, dim) query embeddings of k crops: OWLv2's own choice of the most object-like box in each."""
+        embeds = []
         for ex in exemplars:
-            inputs = self.proc(images=image, query_images=ex, return_tensors="pt").to(DEVICE)
+            px = self.proc(images=ex, return_tensors="pt").to(DEVICE)["pixel_values"]
             with _amp():
-                out = self.model.image_guided_detection(**inputs)
-            logits.append(out.logits[0, :, 0].float().cpu())
-            boxes = out.target_pred_boxes[0].float().cpu()
+                fmap = self.model.image_embedder(pixel_values=px)[0]
+                embeds.append(self.model.embed_image_query(fmap.flatten(1, 2), fmap)[0])
+        return torch.cat(embeds, 1)
+
+    @torch.no_grad()
+    def predict_queries(self, image, class_embeds):
+        """P7 for several classes in one image pass. A class's logit is the mean over its k exemplars.
+        Returns (single-class mode, full-vocabulary mode), each as (boxes, scores, labels)."""
+        px = self.proc(images=image, return_tensors="pt").to(DEVICE)["pixel_values"]
+        with _amp():
+            fmap = self.model.image_embedder(pixel_values=px)[0]
+            feats = fmap.flatten(1, 2)
+            logits = self.model.class_predictor(feats, torch.cat(class_embeds, 1))[0][0]
+            pred = self.model.box_predictor(feats, fmap)[0]
         # Image-guided logits are large (up to ~13 seen); float64 keeps sigmoid from tying top scores at 1.0.
-        scores = torch.stack(logits).mean(0).double().sigmoid()
+        logits = logits.float().cpu()
+        scores = torch.stack([g.mean(1) for g in logits.split([e.shape[1] for e in class_embeds], 1)], 1).double().sigmoid()
         side = max(image.size)  # same square padding as predict()
-        cx, cy, bw, bh = boxes.unbind(-1)
-        xyxy = torch.stack([(cx - bw / 2), (cy - bh / 2), (cx + bw / 2), (cy + bh / 2)], -1) * side
-        return _topk(xyxy.numpy(), scores.numpy(), np.zeros(len(scores), dtype=int))
+        cx, cy, bw, bh = pred.float().cpu().unbind(-1)
+        boxes = (torch.stack([(cx - bw / 2), (cy - bh / 2), (cx + bw / 2), (cy + bh / 2)], -1) * side).numpy()
+        parts = [_topk(boxes, scores[:, j].numpy(), np.full(len(boxes), j)) for j in range(scores.shape[1])]
+        best, labels = scores.max(1)
+        return (tuple(np.concatenate(x) for x in zip(*parts)), _topk(boxes, best.numpy(), labels.numpy()))
+
+    def predict_exemplars(self, image, exemplars):
+        """P7 for ONE class from k exemplar crops (PIL images); labels are all 0 (used by the demo)."""
+        return self.predict_queries(image, [self.embed_exemplars(exemplars)])[0]
 
 
 class Ultralytics:

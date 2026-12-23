@@ -1,6 +1,6 @@
 """Name-familiarity proxy 3: cosine between a class name's text embedding and a name-free description of it,
 inside each detector's own text encoder. A low cosine means the encoder does not place the name near what the
-object looks like (CLAUDE.md, section 1). Descriptions: P3 (LLM, generated) now; P2 (human writers) when collected.
+object looks like (CLAUDE.md, section 1). Descriptions: P3 (LLM, generated) now; P2 (two AI writers) when collected.
 
 Encoders: OWLv2's CLIP text tower (pooled text embedding) and Grounding DINO-T's BERT (mean over tokens).
 Run (local CPU, a few minutes):

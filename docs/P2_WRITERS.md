@@ -1,5 +1,7 @@
 # P2 writing guide (for the two writers)
 
+> **Not used for prompts v1.** On 2026-12-24 the user replaced the human writers with two AI models (docs/decisions.md). Kept for a later human-written set.
+
 You write one short **visual description** per vehicle class. Detectors will be prompted with your description **instead of the vehicle's name**. This tests whether they can find a vehicle from what it looks like.
 
 ## Rules

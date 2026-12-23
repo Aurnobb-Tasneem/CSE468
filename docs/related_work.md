@@ -34,3 +34,9 @@ Method: Claude Code literature-search subagent (web search, arXiv and CVF pages;
 | 2025-07-26 | DriveIndia (ITSC 2025) | arxiv.org/abs/2507.19912 | 66,986 images, 24 classes, YOLO baselines. | none: candidate India dataset for E4; license unstated. |
 
 **Implication for the paper:** LexiDet-OVD, Roboflow100-VL, Text Describability and ViTPrompt each touch one piece of our project. None decomposes failures into naming vs appearance with a controlled design on real regional objects. The novelty defense (CLAUDE.md §10.7) needs to address all four, plus RSUD20K's own use of LLM descriptions.
+
+## 2026-12-24: weekly check (covers the missed 14 and 21 December checks)
+Method: three web searches by Claude Code (search summaries only; no papers read in full). **No high overlap found.**
+- New: **LV-OSD** (arxiv.org/abs/2605.28271): detection from class names, descriptions, exemplar images or combinations, with a module that weights the prompt types. Overlap **partial**: close to E6's fusion; per the search summary, no naming-vs-appearance decomposition or regional data. Read before writing E6.
+- New, supporting only: a Sylhet vehicle dataset (Mendeley tx6699m24b, v2, October 2026; 6,989 images, 11 classes incl. CNG and leguna). Not used.
+- LexiDet-OVD (2611.29851) came up again; already logged as partial.

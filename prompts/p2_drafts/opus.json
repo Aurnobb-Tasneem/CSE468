@@ -1,0 +1,25 @@
+{
+ "writer": "opus",
+ "human": false,
+ "input": "anonymised contact sheets of p2_kit training crops",
+ "descriptions": {
+  "micro bus": "tall boxy enclosed passenger vehicle with large upright rear window",
+  "pickup truck": "small blue four-wheeled vehicle with low open cargo bed",
+  "ShoppingVan": "pedal vehicle with three spoked wheels carrying piled goods",
+  "Wheelbarrow": "long narrow two-wheeled wooden platform with thick rubber tyres",
+  "bus": "very large long passenger vehicle with rows of side windows",
+  "person": "upright human figure standing or walking on the street",
+  "PowerTiller": "muddy open farm machine with exposed engine and lugged wheels",
+  "Easybike": "three-wheeled passenger vehicle with open sides and flat canopy roof",
+  "auto rickshaw": "compact green three-wheeled vehicle with enclosed cabin and rounded roof",
+  "private car": "low four-wheeled passenger vehicle with smooth silver or white body",
+  "covered van": "medium four-wheeled vehicle with tall white closed cargo box",
+  "Bhotbhoti": "colourful hand-painted wooden vehicle with long flat open cargo bed",
+  "human hauler": "small four-wheeled vehicle with roofed open rear passenger benches",
+  "motorcycle": "two-wheeled motorised vehicle with thick tyres and red tail light",
+  "rickshaw": "three-wheeled pedal vehicle with colourful decorated rounded folding hood",
+  "bicycle": "slim two-wheeled pedal vehicle with thin frame and spoked wheels",
+  "rickshaw van": "flat bare wooden platform on three large thin spoked wheels",
+  "truck": "huge heavy vehicle with high yellow cabin and large cargo body"
+ }
+}

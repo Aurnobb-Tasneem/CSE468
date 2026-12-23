@@ -95,3 +95,19 @@ The user is the only group member, so the planned three group writers are not av
 
 ## 2026-12-23: P2 collected through a private website (user request)
 `p2_site/` (Next.js) replaces hand-editing the JSON templates. Same crops and same rules as the zip kits; its token and name checks matched the Python checker on 1,503/1,503 test strings. Its example is a helicopter, which is not a study class. All pages and images need a private key because BNVD's licence is unknown; the site is to be deleted after collection. Writers should both use the site, so both see the same instructions.
+
+## 2026-12-24: P2 written by two AI models instead of people (user decision)
+The user has no time left for the human writers and asked for two different models to write P2. This replaces the 2026-12-10 and 2026-12-23 plans and departs from CLAUDE.md §6 ("two of the group members write P2").
+- **Writers:** `opus` (Claude Opus) and `sonnet` (Claude Sonnet), each a fresh Claude Code subagent that had not seen this conversation. Exact model builds are not exposed to us; aliases and date are recorded. Both are Anthropic models, so they are less independent than two people or two vendors.
+- **Input:** one contact sheet per class (up to 12 crops, all from training splits), named obj01–obj18 in shuffled order. No class names were given, the instruction was identical, and vehicle-type words were banned. Both reported seeing no project files.
+- **Length retry:** `opus` was 1 token over on two classes (shopping van, leguna) and rewrote them itself, told only which rule failed. No text was edited by hand or chosen by us. Files: `prompts/p2_drafts/opus.json`, `sonnet.json`; both pass `p2_kit.py check`.
+- **How to report it:** P2 is "model-written from images", **never "human-written"**. P3 stays "model-written from the name, no images". The two P2 sets are reported separately; their AP difference measures writer-model variation, not human inter-annotator agreement (CLAUDE.md §10.3 is therefore not met; a human set can be added later as v2 through `p2_site/`).
+- `opus` noted that the sheets for microbus, CNG and leguna are visibly mixed (label noise), so those texts are less certain.
+
+## 2026-12-24: E1 runner changes before the freeze
+- **Bug fixed:** OWLv2 crashed on text over 16 tokens (Bangla P5, some P4). It now truncates, as the P5 proposal of 2026-12-09 assumed. Truncated OWLv2 P4/P5 cells must be marked in every table.
+- **P7 added** (`src/e1_exemplars.py`): OWLv2 exemplars, k = 1 and 5, 3 seeds, crops from the few-shot pool only. YOLOE visual prompts are not wrapped yet, so P7 covers OWLv2 only.
+- **Two jobs per Kaggle session** (`src/run_e1.py`), one per T4. Bootstrap CIs are computed afterwards on a CPU from the saved predictions, so they use no GPU quota.
+
+## 2026-12-24: Proposed name-familiarity rule (for the freeze review)
+Familiar name = P0 occurs at least 100 times in CC3M (3.3M captions). The cut falls in an empty gap for Bangladesh: every P0 name has either ≥385 occurrences (rickshaw 385, wheelbarrow 413, pickup truck 499, then thousands) or ≤3 (CNG 3, covered van 1, all others 0).

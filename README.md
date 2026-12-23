@@ -36,11 +36,11 @@ Heavy runs go to Kaggle GPUs via `kaggle/push.py`. It bundles `src/` with the co
 | `src/e0_coco.py` | E0 sanity check on COCO (passed, see `docs/e0_reference.md`) |
 | `src/yolo_data.py`, `src/audit.py` | Dataset loading (RSUD20K, BNVD, Poribohon-BD) and the data audit |
 | `src/tokenizer_check.py`, `src/name_freq.py`, `src/appearance_sim.py` | Familiarity proxies |
-| `src/p2_kit.py` | Crops and checker for the human-written P2 descriptions |
+| `src/p2_kit.py` | Crops and checker for the P2 descriptions (written by two AI models from training crops) |
 | `docs/` | Taxonomy, decisions, related work, venues, GPU log |
 
 ## Data and licenses
 We do not redistribute data. Datasets are attached on Kaggle from their original uploads: RSUD20K (CC BY-NC 4.0), BNVD (license unconfirmed), Poribohon-BD (CC BY 4.0).
 
 ## AI assistance
-Code, experiment runs and the research log were produced with Claude Code (Anthropic) under the group's direction. `RESEARCH_LOG.md` records what was done. Human-written prompt descriptions (P2) are written by group members only.
+Code, experiment runs and the research log were produced with Claude Code (Anthropic) under the group's direction. `RESEARCH_LOG.md` records what was done. The name-free P2 descriptions were written by two AI models (Claude Opus and Claude Sonnet) from anonymised training crops, not by people.

@@ -11,7 +11,7 @@
 <h2>1. Implementation plan</h2>
 <p><b>Question.</b> When an open-vocabulary detector fails on a local vehicle, is it because it does not know the <i>word</i> (lexical gap) or because it has never seen the <i>object</i> (visual gap)? Each detector is prompted in several ways and compared with a detector trained on labeled data, which gives the "gap to close". The share of that gap recovered by changing only the prompt tells us which failure dominates for each class.</p>
 <div class="flow">
- <div class="box"><b>Input</b>Road image + one prompt type per class: local name (P0), English category (P1), name-free description (P2 human, P3 VLM), Bangla script (P5), example crops (P7)</div><div class="arr">&rarr;</div>
+ <div class="box"><b>Input</b>Road image + one prompt type per class: local name (P0), English category (P1), name-free description (P2 written by two AI models from example images, P3 written by an AI model from the name), Bangla script (P5), example crops (P7)</div><div class="arr">&rarr;</div>
  <div class="box"><b>Zero-shot detectors</b>Grounding DINO T/B, OWLv2, YOLO-World v2, YOLOE (frozen weights)</div><div class="arr">&rarr;</div>
  <div class="box"><b>Evaluation</b>Per-class COCO AP@[.5:.95] with bootstrap 95% CIs, against a supervised YOLO11m upper bound</div><div class="arr">&rarr;</div>
  <div class="box"><b>Decomposition</b>lexical gain = AP(best name-free) &minus; AP(name); placed on a 2&times;2 of measured name &times; appearance familiarity</div>
@@ -112,7 +112,7 @@
 <li><b>A silent data bug.</b> File names with spaces made one loader drop all 1,807 foggy BNVD training images. It was caught because an image count did not match. Fixed, and the affected runs were redone.</li>
 <li><b>Text-length limit.</b> OWLv2's text encoder accepts only 16 tokens, so longer descriptions would be cut off silently. All descriptions are capped at 14 tokens for every model, checked automatically.</li>
 <li><b>Thin design cell.</b> Because bus and truck look familiar, the "familiar name, unfamiliar appearance" cell rests mainly on the rickshaw. This is reported as a finding rather than hidden.</li>
-<li><b>Single-member group.</b> The plan had two people write the human descriptions (P2) independently, to measure writer bias. I write one set, and one volunteer from outside the group writes a second set independently from the same image kit, without seeing mine. The AP difference between the two sets measures how much the results depend on the writer.</li>
+<li><b>Single-member group.</b> The plan had two people write the name-free descriptions (P2) independently, to measure writer bias. With one member and limited time, two different AI vision models (Claude Opus and Claude Sonnet) write them instead. Each works separately from the same anonymised training-image sheets, without seeing the class names or the other's text. The AP difference between the two sets measures how much the results depend on the writer. The limitation is that this shows model-to-model variation, not how people would describe the vehicles.</li>
 </ul>
 
 <h2>4. Team dynamics</h2>
@@ -120,7 +120,7 @@
 
 <h2>5. Remaining plan to the final submission</h2>
 <ol>
-<li>Finish the human descriptions and freeze the taxonomy and prompt sets.</li>
+<li>Freeze the taxonomy and prompt sets.</li>
 <li>Run all five detectors &times; prompt types on the Bangladesh dev subsets, in single-class and full-vocabulary modes.</li>
 <li>Compute the lexical gain and residual visual gap for each class, and plot them against the measured familiarity scores (the main figure).</li>
 <li>Polish the demo and README for the 5-minute in-class demo.</li>

@@ -102,6 +102,36 @@ def load_shared(dataset, split, split_file="", data_base="/kaggle/input", max_im
     return root, gt, shared, lmap_all["status"]
 
 
+def save_condition(out, args, model, mode, sub, gt, shared, preds, cls_prompt):
+    """Write one condition's predictions (and the ground truth, once) and return its metrics rows.
+    With --n-boot 0 the CIs stay empty: bootstrap later on a CPU from the saved files."""
+    import evaluate
+    with gzip.open(out / f"predictions_{sub}.json.gz", "wt") as fh:
+        json.dump(preds, fh)
+    if not (out / "gt.json.gz").exists():
+        with gzip.open(out / "gt.json.gz", "wt") as fh:
+            json.dump(gt, fh)
+    if args.n_boot:
+        ci = evaluate.bootstrap_ap(gt, preds, n=args.n_boot)
+    else:
+        ci = {c: (v, None, None) for c, v in evaluate.per_class_ap(gt, preds).items()}
+    n_gt = {c: 0 for c in shared}
+    for a in gt["annotations"]:
+        n_gt[shared[a["category_id"]]] += 1
+    r3 = lambda v: "" if v is None else round(v, 3)
+    return [{"dataset": args.dataset, "split": args.split_file or args.split, "model": model, "mode": mode,
+             "condition": sub, "class": c, "prompt": cls_prompt[c], "n_gt": n_gt[c], "AP": r3(ci[c][0]),
+             "ci_lo": r3(ci[c][1]), "ci_hi": r3(ci[c][2]), "same_as": ""}
+            for c in cls_prompt]  # only classes that really had this condition are scored
+
+
+def write_metrics(out, rows):
+    with open(out / "metrics.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", required=True)
@@ -117,7 +147,6 @@ def main():
     ap.add_argument("--fp16", action="store_true", help="fp16 autocast for GDINO/OWLv2 (validate on E0 first)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
-    import evaluate
     import models
     models.set_fp16(args.fp16)
 
@@ -162,26 +191,12 @@ def main():
                     preds += [{"image_id": im["id"], "category_id": cid[c], "score": float(sc),
                                "bbox": [float(x1), float(y1), float(x2 - x1), float(y2 - y1)]}
                               for (x1, y1, x2, y2), sc in zip(b, s)]
-        with gzip.open(out / f"predictions_{sub}.json.gz", "wt") as fh:
-            json.dump(preds, fh)
-        ci = evaluate.bootstrap_ap(gt, preds, n=args.n_boot)
-        n_gt = {c: 0 for c in shared}
-        for a in gt["annotations"]:
-            n_gt[shared[a["category_id"]]] += 1
-        for c in cls_prompt:  # only classes that really had this condition are scored
-            ap_, lo, hi = ci[c]
-            rows.append({"dataset": args.dataset, "split": args.split_file or args.split, "model": args.model,
-                         "mode": args.mode, "condition": sub, "class": c, "prompt": cls_prompt[c],
-                         "n_gt": n_gt[c], "AP": round(ap_, 3), "ci_lo": round(lo, 3), "ci_hi": round(hi, 3),
-                         "same_as": ""})
+        rows += save_condition(out, args, args.model, args.mode, sub, gt, shared, preds, cls_prompt)
         print(f"{sub}: done at {time.time() - t0:.0f}s", flush=True)
     by_key = {(r["condition"], r["class"]): r for r in rows}
     for (sub, c), src in alias.items():  # identical prompt => identical single-class result: copy, marked
         rows.append({**by_key[(src, c)], "condition": sub, "same_as": src})
-    with open(out / "metrics.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
+    write_metrics(out, rows)
     import transformers
     import ultralytics
     commit = ROOT / "COMMIT"

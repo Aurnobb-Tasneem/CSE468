@@ -1,0 +1,25 @@
+{
+ "writer": "sonnet",
+ "human": false,
+ "input": "anonymised contact sheets of p2_kit training crops",
+ "descriptions": {
+  "micro bus": "tall boxy enclosed four-wheeled vehicle with flat rear window",
+  "pickup truck": "small blue four-wheeled vehicle with open slatted cargo bed",
+  "ShoppingVan": "three thin spoked wheels carrying goods or locked box",
+  "Wheelbarrow": "long flat frame on two thick tyres pushed manually",
+  "bus": "huge long colourful vehicle with many side passenger windows",
+  "person": "upright human figure with two legs walking or standing",
+  "PowerTiller": "exposed engine machine with long handles working muddy fields",
+  "Easybike": "open-sided three-wheeled passenger vehicle with decorated canopy roof",
+  "auto rickshaw": "small rounded green three-wheeled vehicle with front windscreen",
+  "private car": "low sleek enclosed four-wheeled vehicle with sloping windows",
+  "covered van": "medium vehicle with tall closed white rectangular cargo box",
+  "Bhotbhoti": "brightly painted motorised vehicle with long open wooden bed",
+  "human hauler": "small vehicle with open-sided railed rear cabin for riders",
+  "motorcycle": "narrow two-wheeled engine machine with rider seen from behind",
+  "rickshaw": "pedal-driven three-wheeler with folding decorated hood over rear seat",
+  "bicycle": "thin two-wheeled frame with large spoked wheels and pedals",
+  "rickshaw van": "bare flat wooden platform on three thin spoked wheels",
+  "truck": "large heavy vehicle with tall cab and big cargo body"
+ }
+}

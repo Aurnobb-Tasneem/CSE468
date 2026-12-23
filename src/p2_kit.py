@@ -1,4 +1,4 @@
-"""P2 writing kit: training-split crops for the human writers, and a checker for their files.
+"""P2 writing kit: training-split crops for the P2 writers, and a checker for their files.
 
 1. crops (Kaggle, dataset attached): saves up to N crops per class from the TRAIN split only,
    one crop per image, short side >= 48 px, no dark or near-duplicate crops, plus an empty template.json to fill in.
@@ -7,7 +7,7 @@
    (OWLv2's limit, see docs/decisions.md) and must not contain the class's own name or aliases.
      python src/p2_kit.py check prompts/p2_drafts/<writer>.json
 
-Writers work independently and do not share drafts until all three are submitted.
+The v1 writers are two AI models, not people (docs/decisions.md, 2026-12-24); they work independently.
 """
 import argparse
 import json
