@@ -35,3 +35,5 @@
 | 2026-12-10 | aurnobb | cse468-appearance-bnvd / appearance-bnvd_20261209-1738_94370af | Kaggle GPU | 0.37 (kernel runtime; ~1.9 h of the 2.27 h wall time was queueing) | appearance-bnvd | 94370af |
 | 2026-12-10 | aurnobb | cse468-appearance-bmd45 / appearance-bmd45_20261209-2055_068d70f | Kaggle GPU | <= 0.14 | appearance-bmd45 | 068d70f |
 | 2026-12-10 | aurnobb | cse468-sup-bmd45 / sup-bmd45_20261209-2206_8a88dbd | Kaggle GPU | <= 0.79 | sup-bmd45 | 8a88dbd |
+| 2026-12-24 | aurnobb | cse468-e1-smoke-bnvd / e1-smoke-bnvd_20261223-2028_739fba3 | Kaggle GPU | ~0.97 (1.94 h for both smoke runs, from `kaggle quota`) | e1-smoke-bnvd | 739fba3 |
+| 2026-12-24 | aurnobb | cse468-e1-smoke-rsud20k / e1-smoke-rsud20k_20261223-2028_739fba3 | Kaggle GPU | ~0.97 (1.94 h for both smoke runs, from `kaggle quota`) | e1-smoke-rsud20k | 739fba3 |

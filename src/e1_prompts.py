@@ -102,10 +102,22 @@ def load_shared(dataset, split, split_file="", data_base="/kaggle/input", max_im
     return root, gt, shared, lmap_all["status"]
 
 
+def top100(preds):
+    """The 100 best detections per image and class: all that COCO scoring reads (maxDets=100)."""
+    n, out = {}, []
+    for p in sorted(preds, key=lambda p: -p["score"]):
+        k = (p["image_id"], p["category_id"])
+        n[k] = n.get(k, 0) + 1
+        if n[k] <= 100:
+            out.append(p)
+    return out
+
+
 def save_condition(out, args, model, mode, sub, gt, shared, preds, cls_prompt):
     """Write one condition's predictions (and the ground truth, once) and return its metrics rows.
     With --n-boot 0 the CIs stay empty: bootstrap later on a CPU from the saved files."""
     import evaluate
+    preds = top100(preds)
     with gzip.open(out / f"predictions_{sub}.json.gz", "wt") as fh:
         json.dump(preds, fh)
     if not (out / "gt.json.gz").exists():

@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/1182 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 200/1182 [00:00<00:00, 1985.78it/s]Loading weights:  34%|███▍      | 403/1182 [00:00<00:00, 2008.54it/s]Loading weights:  54%|█████▎    | 633/1182 [00:00<00:00, 2136.08it/s]Loading weights:  72%|███████▏  | 847/1182 [00:00<00:00, 2131.71it/s]Loading weights:  90%|████████▉ | 1061/1182 [00:00<00:00, 2082.25it/s]Loading weights: 100%|██████████| 1182/1182 [00:00<00:00, 2098.65it/s]
+P0: done at 3s
+P1: done at 5s
+P2.opus: done at 7s
+P2.sonnet: done at 10s
+P3: done at 12s
+P4.opus: done at 14s
+P4.sonnet: done at 16s
+P5: done at 18s
+P6.0: done at 20s
+P6.1: done at 22s
+C1: done at 24s

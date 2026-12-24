@@ -111,3 +111,10 @@ The user has no time left for the human writers and asked for two different mode
 
 ## 2026-12-24: Proposed name-familiarity rule (for the freeze review)
 Familiar name = P0 occurs at least 100 times in CC3M (3.3M captions). The cut falls in an empty gap for Bangladesh: every P0 name has either ≥385 occurrences (rickshaw 385, wheelbarrow 413, pickup truck 499, then thousands) or ≤3 (CNG 3, covered van 1, all others 0).
+
+## 2026-12-25: FREEZE for Bangladesh (approved by the user: "Freeze and run")
+- **Frozen before any E1 number existed:** `prompts/v1.json`, the final Bangladesh 2×2 and both axis rules in `docs/class_taxonomy.md`, and the Bangladesh blocks of `configs/label_map.json`. `prompts/v1_draft.json` is kept as history. The 4-image smoke tests (2026-12-24) only checked that the code runs; their AP values were not used.
+- **Metrics frozen as coded** in `src/e2_decompose.py`: lexical gain, P2 gain, residual gap, lexical share. Truncated OWLv2 P4/P5 cells never count as "best".
+- **E1 GPU time approved:** up to about 20 session-hours for the three Bangladesh dev subsets. Estimate from the smoke timings: about 15 h.
+- Predictions keep the 100 best detections per image and class, which is all COCO scoring reads. They stay local and on Kaggle (gitignored: large); metrics are committed.
+- Not frozen: everything for India (E4).

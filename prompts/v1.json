@@ -1,0 +1,329 @@
+{
+ "version": "v1 (FROZEN 2026-12-25, approved by the user; never edit, add v2 instead)",
+ "drafted": "2026-12-09",
+ "drafted_by": "Claude Code (names and categories only; no description text)",
+ "conditions": {
+  "P0": "local name, English script (the shared class name)",
+  "P1": "generic English category",
+  "P2": "visual description, no name, written by two AI models independently from anonymised training crops (opus = Claude Opus, sonnet = Claude Sonnet; prompts/p2_drafts/). NOT human-written.",
+  "P3": "LLM description, fixed protocol (prompts/p3_protocol.md): generated, not hand-written. Source: results/p3-generate_20261209-1522_fd746d3; bicycle and shopping van have no valid P3 (3 retries failed), person is skipped",
+  "P4": "P0 + ', ' + P2: built mechanically, one per P2 writer",
+  "P5": "Bangla script name (spellings shown to the user at the freeze review, 2026-12-24)",
+  "P6": "romanized or alternative local names (each string is one prompt; the best is NOT picked on test)",
+  "P7": "image exemplars (1 and 5 tight GT crops from fewshot_pool): no text",
+  "C1": "nonce word replacing the name (familiar-name/familiar-appearance classes only)",
+  "C2": "description only for familiar classes: identical to P2 for the car/motorcycle/bicycle/person entries"
+ },
+ "classes": {
+  "car": {
+   "P0": "car",
+   "P1": "car",
+   "P2": {
+    "opus": "low four-wheeled passenger vehicle with smooth silver or white body",
+    "sonnet": "low sleek enclosed four-wheeled vehicle with sloping windows"
+   },
+   "P3": "Medium-sized four-wheeled sedan carrying passengers",
+   "P4": {
+    "opus": "car, low four-wheeled passenger vehicle with smooth silver or white body",
+    "sonnet": "car, low sleek enclosed four-wheeled vehicle with sloping windows"
+   },
+   "P5": "গাড়ি",
+   "P6": [
+    "private car"
+   ],
+   "C1": "blicket"
+  },
+  "motorcycle": {
+   "P0": "motorcycle",
+   "P1": "motorcycle",
+   "P2": {
+    "opus": "two-wheeled motorised vehicle with thick tyres and red tail light",
+    "sonnet": "narrow two-wheeled engine machine with rider seen from behind"
+   },
+   "P3": "Two-wheeled, metal body scooter, red, passenger",
+   "P4": {
+    "opus": "motorcycle, two-wheeled motorised vehicle with thick tyres and red tail light",
+    "sonnet": "motorcycle, narrow two-wheeled engine machine with rider seen from behind"
+   },
+   "P5": "মোটরসাইকেল",
+   "P6": [
+    "motorbike",
+    "bike"
+   ],
+   "C1": "dax"
+  },
+  "bicycle": {
+   "P0": "bicycle",
+   "P1": "bicycle",
+   "P2": {
+    "opus": "slim two-wheeled pedal vehicle with thin frame and spoked wheels",
+    "sonnet": "thin two-wheeled frame with large spoked wheels and pedals"
+   },
+   "P4": {
+    "opus": "bicycle, slim two-wheeled pedal vehicle with thin frame and spoked wheels",
+    "sonnet": "bicycle, thin two-wheeled frame with large spoked wheels and pedals"
+   },
+   "P5": "সাইকেল",
+   "P6": [
+    "cycle"
+   ],
+   "C1": "wug"
+  },
+  "person": {
+   "P0": "person",
+   "P1": "pedestrian",
+   "P2": {
+    "opus": "upright human figure standing or walking on the street",
+    "sonnet": "upright human figure with two legs walking or standing"
+   },
+   "P4": {
+    "opus": "person, upright human figure standing or walking on the street",
+    "sonnet": "person, upright human figure with two legs walking or standing"
+   },
+   "P5": "পথচারী",
+   "P6": [],
+   "C1": "fep"
+  },
+  "bus": {
+   "P0": "bus",
+   "P1": "bus",
+   "P2": {
+    "opus": "very large long passenger vehicle with rows of side windows",
+    "sonnet": "huge long colourful vehicle with many side passenger windows"
+   },
+   "P3": "Large rectangular yellow coach carrying passengers",
+   "P4": {
+    "opus": "bus, very large long passenger vehicle with rows of side windows",
+    "sonnet": "bus, huge long colourful vehicle with many side passenger windows"
+   },
+   "P5": "বাস",
+   "P6": []
+  },
+  "truck": {
+   "P0": "truck",
+   "P1": "truck",
+   "P2": {
+    "opus": "huge heavy vehicle with high yellow cabin and large cargo body",
+    "sonnet": "large heavy vehicle with tall cab and big cargo body"
+   },
+   "P3": "Large boxy four-wheeled cargo carrier",
+   "P4": {
+    "opus": "truck, huge heavy vehicle with high yellow cabin and large cargo body",
+    "sonnet": "truck, large heavy vehicle with tall cab and big cargo body"
+   },
+   "P5": "ট্রাক",
+   "P6": [
+    "lorry"
+   ]
+  },
+  "pickup": {
+   "P0": "pickup truck",
+   "P1": "pickup truck",
+   "P2": {
+    "opus": "small blue four-wheeled vehicle with low open cargo bed",
+    "sonnet": "small blue four-wheeled vehicle with open slatted cargo bed"
+   },
+   "P3": "Large boxy four-wheeled cargo carrier",
+   "P4": {
+    "opus": "pickup truck, small blue four-wheeled vehicle with low open cargo bed",
+    "sonnet": "pickup truck, small blue four-wheeled vehicle with open slatted cargo bed"
+   },
+   "P5": "পিকআপ",
+   "P6": [
+    "pickup van"
+   ]
+  },
+  "microbus": {
+   "P0": "microbus",
+   "P1": "minivan",
+   "P2": {
+    "opus": "tall boxy enclosed passenger vehicle with large upright rear window",
+    "sonnet": "tall boxy enclosed four-wheeled vehicle with flat rear window"
+   },
+   "P3": "Compact van, four wheels, cabin, mostly red, carries passengers",
+   "P4": {
+    "opus": "microbus, tall boxy enclosed passenger vehicle with large upright rear window",
+    "sonnet": "microbus, tall boxy enclosed four-wheeled vehicle with flat rear window"
+   },
+   "P5": "মাইক্রোবাস",
+   "P6": [
+    "micro bus",
+    "hiace"
+   ]
+  },
+  "covered van": {
+   "P0": "covered van",
+   "P1": "box truck",
+   "P2": {
+    "opus": "medium four-wheeled vehicle with tall white closed cargo box",
+    "sonnet": "medium vehicle with tall closed white rectangular cargo box"
+   },
+   "P3": "Large boxy cargo delivery truck",
+   "P4": {
+    "opus": "covered van, medium four-wheeled vehicle with tall white closed cargo box",
+    "sonnet": "covered van, medium vehicle with tall closed white rectangular cargo box"
+   },
+   "P5": "কাভার্ড ভ্যান",
+   "P6": [
+    "covered van truck"
+   ]
+  },
+  "rickshaw": {
+   "P0": "rickshaw",
+   "P1": "cycle rickshaw",
+   "P2": {
+    "opus": "three-wheeled pedal vehicle with colourful decorated rounded folding hood",
+    "sonnet": "pedal-driven three-wheeler with folding decorated hood over rear seat"
+   },
+   "P3": "Small open three-wheeled vehicle carries passengers",
+   "P4": {
+    "opus": "rickshaw, three-wheeled pedal vehicle with colourful decorated rounded folding hood",
+    "sonnet": "rickshaw, pedal-driven three-wheeler with folding decorated hood over rear seat"
+   },
+   "P5": "রিকশা",
+   "P6": [
+    "riksha"
+   ]
+  },
+  "rickshaw van": {
+   "P0": "rickshaw van",
+   "P1": "cargo tricycle",
+   "P2": {
+    "opus": "flat bare wooden platform on three large thin spoked wheels",
+    "sonnet": "bare flat wooden platform on three thin spoked wheels"
+   },
+   "P3": "Small three-wheeled open cargo vehicle",
+   "P4": {
+    "opus": "rickshaw van, flat bare wooden platform on three large thin spoked wheels",
+    "sonnet": "rickshaw van, bare flat wooden platform on three thin spoked wheels"
+   },
+   "P5": "ভ্যান",
+   "P6": [
+    "van gari",
+    "pedal van"
+   ]
+  },
+  "CNG": {
+   "P0": "CNG",
+   "P1": "auto rickshaw",
+   "P2": {
+    "opus": "compact green three-wheeled vehicle with enclosed cabin and rounded roof",
+    "sonnet": "small rounded green three-wheeled vehicle with front windscreen"
+   },
+   "P3": "Small three-wheeled motorized taxi, typically yellow, carrying passengers",
+   "P4": {
+    "opus": "CNG, compact green three-wheeled vehicle with enclosed cabin and rounded roof",
+    "sonnet": "CNG, small rounded green three-wheeled vehicle with front windscreen"
+   },
+   "P5": "সিএনজি",
+   "P6": [
+    "CNG auto",
+    "baby taxi"
+   ]
+  },
+  "easybike": {
+   "P0": "easybike",
+   "P1": "electric rickshaw",
+   "P2": {
+    "opus": "three-wheeled passenger vehicle with open sides and flat canopy roof",
+    "sonnet": "open-sided three-wheeled passenger vehicle with decorated canopy roof"
+   },
+   "P3": "Small motorized three-wheeled cart carrying passengers",
+   "P4": {
+    "opus": "easybike, three-wheeled passenger vehicle with open sides and flat canopy roof",
+    "sonnet": "easybike, open-sided three-wheeled passenger vehicle with decorated canopy roof"
+   },
+   "P5": "ইজিবাইক",
+   "P6": [
+    "easy bike",
+    "battery rickshaw",
+    "tomtom"
+   ]
+  },
+  "leguna": {
+   "P0": "leguna",
+   "P1": "shared minibus",
+   "P2": {
+    "opus": "small four-wheeled vehicle with roofed open rear passenger benches",
+    "sonnet": "small vehicle with open-sided railed rear cabin for riders"
+   },
+   "P3": "Small boxy, four-wheel bus carries passengers",
+   "P4": {
+    "opus": "leguna, small four-wheeled vehicle with roofed open rear passenger benches",
+    "sonnet": "leguna, small vehicle with open-sided railed rear cabin for riders"
+   },
+   "P5": "লেগুনা",
+   "P6": [
+    "human hauler",
+    "tempo"
+   ]
+  },
+  "bhotbhoti": {
+   "P0": "bhotbhoti",
+   "P1": "motorized cart",
+   "P2": {
+    "opus": "colourful hand-painted wooden vehicle with long flat open cargo bed",
+    "sonnet": "brightly painted motorised vehicle with long open wooden bed"
+   },
+   "P3": "Small three-wheeled auto rickshaw red carrying goods",
+   "P4": {
+    "opus": "bhotbhoti, colourful hand-painted wooden vehicle with long flat open cargo bed",
+    "sonnet": "bhotbhoti, brightly painted motorised vehicle with long open wooden bed"
+   },
+   "P5": "ভটভটি",
+   "P6": [
+    "nosimon",
+    "korimon"
+   ]
+  },
+  "power tiller": {
+   "P0": "power tiller",
+   "P1": "two-wheel tractor",
+   "P2": {
+    "opus": "muddy open farm machine with exposed engine and lugged wheels",
+    "sonnet": "exposed engine machine with long handles working muddy fields"
+   },
+   "P3": "Small red car-like vehicle with wheelbarrow attached",
+   "P4": {
+    "opus": "power tiller, muddy open farm machine with exposed engine and lugged wheels",
+    "sonnet": "power tiller, exposed engine machine with long handles working muddy fields"
+   },
+   "P5": "পাওয়ার টিলার",
+   "P6": []
+  },
+  "shopping van": {
+   "P0": "shopping van",
+   "P1": "vendor cart",
+   "P2": {
+    "opus": "pedal vehicle with three spoked wheels carrying piled goods",
+    "sonnet": "three thin spoked wheels carrying goods or locked box"
+   },
+   "P4": {
+    "opus": "shopping van, pedal vehicle with three spoked wheels carrying piled goods",
+    "sonnet": "shopping van, three thin spoked wheels carrying goods or locked box"
+   },
+   "P5": "ফেরিওয়ালার ভ্যান",
+   "P6": [
+    "hawker van"
+   ],
+   "note": "user 2026-12-09: a street vendor's cart (van-gari); P5 needs the native-speaker check"
+  },
+  "wheelbarrow": {
+   "P0": "wheelbarrow",
+   "P1": "handcart",
+   "P2": {
+    "opus": "long narrow two-wheeled wooden platform with thick rubber tyres",
+    "sonnet": "long flat frame on two thick tyres pushed manually"
+   },
+   "P3": "Small cart with two wheels, open body, typically red, carries goods",
+   "P4": {
+    "opus": "wheelbarrow, long narrow two-wheeled wooden platform with thick rubber tyres",
+    "sonnet": "wheelbarrow, long flat frame on two thick tyres pushed manually"
+   },
+   "P5": "ঠেলাগাড়ি",
+   "P6": [
+    "thela gari"
+   ]
+  }
+ }
+}

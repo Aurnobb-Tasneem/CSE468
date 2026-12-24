@@ -1,4 +1,6 @@
-# Class taxonomy (DRAFT, not frozen)
+# Class taxonomy (Bangladesh FROZEN 2026-12-25; India still draft)
+
+> **Frozen 2x2:** the section "Final Bangladesh 2×2" at the end, approved by the user before any E1 result existed. Earlier tables on this page are the working history.
 
 Status: draft for the user's review, 2026-12-09. Nothing has been run on any dataset yet.
 Cell assignments below are **provisional guesses**. CLAUDE.md requires them to be confirmed by measured familiarity proxies (caption-corpus frequency, tokenizer behaviour, name-vs-description embedding similarity; crop similarity to nearest COCO/LVIS class) before freezing.
@@ -174,7 +176,7 @@ Open points for the freeze review:
 - This settles the provisional table's bus and truck question: bus is familiar-appearance by this measure, and truck is borderline, so the "familiar name / unfamiliar appearance" cell holds rickshaw (and rickshaw van, if its name counts as familiar).
 - **Decided 2026-12-10:** microbus counts as car → **familiar** appearance (Bangladesh 0.935, India 0.871). Updated output: [results/appearance-cells_e862da9/cells.csv](../results/appearance-cells_e862da9/cells.csv). Minibus is still open.
 
-## Proposed final Bangladesh 2×2 (2026-12-24, for the freeze review)
+## Final Bangladesh 2×2 (proposed 2026-12-24, FROZEN 2026-12-25)
 Name axis: P0 count in CC3M ≥100 = familiar ([name_freq.csv](../results/name-freq_20261209-1812_e50a708/name_freq.csv)). Appearance axis: the borderline rule ([cells.csv](../results/appearance-cells_e862da9/cells.csv)). Person is a reference class, outside the grid.
 
 | | Familiar appearance | Borderline | Unfamiliar appearance |

@@ -1,0 +1,25 @@
+{
+ "dataset": "rsud20k",
+ "split": "val",
+ "split_file": "splits/rsud20k/dev_subset.txt",
+ "model": "gdino-base",
+ "prompts": "prompts/v1_draft.json",
+ "conditions": "P0,P1,P2,P3,P4,P5,P6,C1",
+ "mode": "full",
+ "max_images": 4,
+ "n_boot": 0,
+ "data_base": "/kaggle/input",
+ "fp16": true,
+ "out": "results/e1-smoke-rsud20k_20261223-2028_739fba3/gdino-base_full",
+ "n_images": 4,
+ "checkpoint": [
+  "IDEA-Research/grounding-dino-base",
+  "12bdfa3120f3e7ec7b434d90674b3396eccf88eb"
+ ],
+ "label_map_status": "Pairs decided by the user 2026-12-09 (human hauler=leguna, auto rickshaw=CNG, rickshaw van=Van, micro bus=MPV; ShoppingVan=vendor cart, own class). Freezes with the taxonomy. bmd45 block is a DRAFT (entries marked ? await the user's taxonomy review).",
+ "prompts_version": "v1-DRAFT (not frozen; needs user review, native-speaker check of P5, and the label-pair decision)",
+ "transformers": "5.27.0",
+ "ultralytics": "8.4.230",
+ "seconds": 24,
+ "commit": "739fba3cbed906fdedc346c2ca069b387769253b"
+}

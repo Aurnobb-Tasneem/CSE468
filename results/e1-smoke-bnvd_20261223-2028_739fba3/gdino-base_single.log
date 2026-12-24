@@ -1,0 +1,7 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/1182 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 184/1182 [00:00<00:00, 1837.64it/s]Loading weights:  33%|███▎      | 395/1182 [00:00<00:00, 1996.11it/s]Loading weights:  52%|█████▏    | 613/1182 [00:00<00:00, 2079.93it/s]Loading weights:  76%|███████▋  | 904/1182 [00:00<00:00, 2397.81it/s]Loading weights:  99%|█████████▊| 1165/1182 [00:00<00:00, 2473.09it/s]Loading weights: 100%|██████████| 1182/1182 [00:00<00:00, 2347.80it/s]
+P0: done at 33s
+P2.opus: done at 59s
+P2.sonnet: done at 86s
+P5: done at 114s
+C1: done at 121s

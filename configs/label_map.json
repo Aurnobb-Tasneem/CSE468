@@ -1,5 +1,5 @@
 {
- "status": "Pairs decided by the user 2026-12-09 (human hauler=leguna, auto rickshaw=CNG, rickshaw van=Van, micro bus=MPV; ShoppingVan=vendor cart, own class). Freezes with the taxonomy. bmd45 block is a DRAFT (entries marked ? await the user's taxonomy review).",
+ "status": "Bangladesh blocks (rsud20k, bangladeshi-native, poribohon) FROZEN 2026-12-25 with the taxonomy, approved by the user. bmd45 block is still a DRAFT (entries marked ?).",
  "rsud20k": {
   "person": "person",
   "rickshaw": "rickshaw",

@@ -1,0 +1,13 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 244/418 [00:00<00:00, 2422.10it/s]Loading weights: 100%|██████████| 418/418 [00:00<00:00, 2503.38it/s]
+P0: done at 4s
+P1: done at 7s
+P2.opus: done at 10s
+P2.sonnet: done at 13s
+P3: done at 16s
+P4.opus: done at 19s
+P4.sonnet: done at 22s
+P5: done at 25s
+P6.0: done at 28s
+P6.1: done at 31s
+C1: done at 34s

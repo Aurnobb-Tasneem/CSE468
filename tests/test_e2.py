@@ -36,3 +36,8 @@ assert abs(d["lexical_share"] - 0.33) < 0.01 and d["best_any"] == "P1"
 small = {"images": [{"id": 0, "file_name": "7.jpg"}]}
 assert all(p["image_id"] == 0 for p in align(preds, gt, small)) and len(align(preds, gt, small)) == sum(p["image_id"] == 7 for p in preds)
 print("e2 self-tests pass")
+from e1_prompts import top100
+many = [{"image_id": i, "category_id": 0, "score": float(rng.random()), "bbox": [5.0, 5.0, 40.0, 40.0]} for i in range(N) for _ in range(150)]
+cut = top100(preds + many)
+assert len(cut) < len(preds + many) and evaluate.per_class_ap(gt, cut) == evaluate.per_class_ap(gt, preds + many)
+print("top100 keeps AP unchanged")
