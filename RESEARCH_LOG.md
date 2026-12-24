@@ -355,3 +355,9 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - **Novelty check done:** no high overlap; LV-OSD (2605.28271) added as partial.
 - **Behind schedule:** the plan put E1 in week 2 and E2 in week 3. Neither has run. Kaggle quota: 30 h unused, resets 2026-12-26 00:00 UTC.
 - **Next:** user approves the freeze (2×2 grid, prompts v1, Bangla spellings) and the E1 GPU time (about 20 session-hours for all three Bangladesh datasets, extrapolated from the 2026-12-09 timing and two GPUs per session, not yet confirmed), then E1 → E2 → figure → demo polish.
+
+## 2026-12-25: Bangladesh FROZEN, E1 launched
+- User approved the freeze and the GPU time ("Freeze and run"); details in docs/decisions.md. All 22 smoke-test jobs passed (4 images each; not results).
+- **Running on Kaggle:** E1 on RSUD20K and BNVD dev subsets, then Poribohon. About 15 GPU-h estimated from the smoke timings.
+- E2 figure script written and tested on made-up numbers only; the scatter's labels overlap and need fixing on the real data.
+- **Next:** E2 tables and figures when the runs land, then the demo and README.
