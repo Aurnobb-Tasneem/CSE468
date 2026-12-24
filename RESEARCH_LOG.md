@@ -361,3 +361,4 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - **Running on Kaggle:** E1 on RSUD20K and BNVD dev subsets, then Poribohon. About 15 GPU-h estimated from the smoke timings.
 - E2 figure script written and tested on made-up numbers only; the scatter's labels overlap and need fixing on the real data.
 - **Next:** E2 tables and figures when the runs land, then the demo and README.
+- Resumed at 02:17 local after the app closed: both E1 runs still running on Kaggle, pollers re-attached, Poribohon queued behind RSUD20K. Quota: 23.61 of 30 GPU-h left. Scatter figure fixed: every point sits at its true caption count, only labels are moved (checked on made-up numbers).

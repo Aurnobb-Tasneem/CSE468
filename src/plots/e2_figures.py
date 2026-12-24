@@ -58,16 +58,18 @@ def share_figure(e2, mode, out):
         ax.axhline(0, color="#bbbbbb", lw=1)
         ax.axvline(100, color="#bbbbbb", lw=1, ls=":")
         pts = sorted((freq[c] + 1, y, c) for c, y in per_class(path, mode, "lexical_share").items())
-        used = {}
         for x, y, c in pts:
+            ax.scatter(x, min(max(y, YLIM[0]), YLIM[1]), s=46, color=COLORS[cell[c]], marker=MARKERS[cell[c]],
+                       edgecolor="white", linewidth=1, zorder=3)
+        # Points sit at their true count. Labels of names with similar counts are stacked so they do not overlap.
+        placed = []
+        for x, y, c in sorted(pts, key=lambda p: p[1]):
             shown = min(max(y, YLIM[0]), YLIM[1])
-            # Several names have the same count (often 0): spread them sideways a little so points stay visible.
-            k = used[x] = used.get(x, -1) + 1
-            px = x * 1.9 ** k if x < 10 else x
-            ax.scatter(px, shown, s=46, color=COLORS[cell[c]], marker=MARKERS[cell[c]], edgecolor="white", linewidth=1, zorder=3)
-            ax.annotate(c + ("" if shown == y else f" ({y:.1f})"), (px, shown), xytext=(0, 6 if k % 2 == 0 else -13),
-                        textcoords="offset points", fontsize=7, ha="center", color="#666666")
-        ax.set(xscale="log", xlim=(0.6, 2e5), ylim=(YLIM[0] - .1, YLIM[1] + .1), title=name,
+            ly = max([shown] + [q + 0.065 for px, q in placed if max(x, px) / min(x, px) < 30])
+            placed.append((x, ly))
+            ax.annotate(c + ("" if shown == y else f" ({y:.1f})"), (x, shown), xytext=(x * 1.6, ly), fontsize=7,
+                        va="center", color="#666666", arrowprops={"arrowstyle": "-", "color": "#cccccc", "lw": 0.6})
+        ax.set(xscale="log", xlim=(0.6, 1e6), ylim=(YLIM[0] - .1, YLIM[1] + .4), title=name,
                xlabel="Name count in 3.3M captions + 1 (log)")
         ax.grid(axis="y", color="#efefef", lw=0.8, zorder=0)
     axes[0][0].set_ylabel("Lexical share of the gap (median of detectors)")
