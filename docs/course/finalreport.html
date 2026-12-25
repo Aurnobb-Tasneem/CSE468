@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Final Report - Is it the word or the object?</title>
+<link rel="stylesheet" href="style.css">
+<style>figure { margin: 4pt 0 7pt; break-inside: avoid; } figure img { width: 100%; } table { break-inside: avoid; } h2, h3 { break-after: avoid; }</style></head>
+<body>
+<h1>Is it the word or the object? Diagnosing why open-vocabulary detectors fail on Bangladeshi vehicles</h1>
+<p class="sub">Final Project Report</p>
+<p class="meta">CSE 468 (Section 2), Computer Vision, Fall 2026 &middot; Instructor: Dr. Md. Shaifur Rahman<br>
+<b>Tasneem Abdullah Aurnobb</b>, ID <b>2111752642</b> (single-member group)</p>
+
+<h2>Abstract</h2>
+<p>Open-vocabulary detectors find objects from a text prompt, but they do badly on Bangladeshi vehicles such as the CNG, leguna and easybike. This project asks why: does the detector not know the <i>word</i>, or has it not learned the <i>object</i>? Five zero-shot detectors were tested on three Bangladeshi datasets with local names, English names, name-free descriptions, Bangla script, made-up words and example images. Removing the name helps vehicles with rare names and hurts vehicles with common names, as predicted. The effect is small, however: for rare-named vehicles the best name-free prompt typically recovers only 4&ndash;15% of the gap to a trained detector. Descriptions alone add little. For OWLv2, five example images beat the name for 15 of 17 rare-named classes. On this evidence, the word is only a small part of the problem.</p>
+
+<h2>1. Introduction</h2>
+<p>A detector such as Grounding DINO or OWLv2 can be asked for any object by name, without new training. This is attractive for Bangladesh, where labeled data is limited. If it fails on "CNG", there are two possible reasons:</p>
+<ul>
+<li><b>Lexical gap:</b> it can see the vehicle but does not understand the word. A better prompt should fix this.</li>
+<li><b>Visual gap:</b> it never learned what the vehicle looks like. Then no wording helps, and new examples are needed.</li>
+</ul>
+<p>The main hypothesis (H1) was that a name-free prompt recovers a <i>large</i> share of the gap for classes with unfamiliar names, but not for classes with familiar names. A second hypothesis (H3) was that Bangla-script prompts perform near chance.</p>
+
+<h2>2. Related work</h2>
+<p>Kaul et al. [1] show that LLM descriptions and example images help rare LVIS classes. Parashar et al. [2] show that more frequent synonyms help zero-shot classification. Regional datasets such as RSUD20K [3] and BMD-45 [4] report how poorly detectors do when prompted by name, but not why. This project separates the two causes on real regional vehicles, using measured name and appearance familiarity.</p>
+
+<h2>3. Method</h2>
+<div class="flow">
+ <div class="box"><b>Input</b>Road image + one prompt type per class</div><div class="arr">&rarr;</div>
+ <div class="box"><b>Zero-shot detectors</b>Grounding DINO T/B, OWLv2, YOLO-World v2, YOLOE (frozen weights)</div><div class="arr">&rarr;</div>
+ <div class="box"><b>Evaluation</b>Per-class AP@[.5:.95], against a trained YOLO11m</div><div class="arr">&rarr;</div>
+ <div class="box"><b>Decomposition</b>How much of the gap does changing the prompt recover?</div>
+</div>
+<p class="cap">Figure 1. System design.</p>
+<h3>Data</h3>
+<p>Three Bangladeshi datasets were used: RSUD20K, BNVD and Poribohon-BD. Each was checked for near-duplicate images and split again where frames leaked between splits. All results are on a development subset of 400 images per dataset. A separate test split has not been used.</p>
+<h3>Prompts</h3>
+<table>
+<tr><th>Prompt</th><th>Example for CNG</th></tr>
+<tr><td>P0: local name</td><td>"CNG"</td></tr>
+<tr><td>P1: common English name</td><td>"auto rickshaw"</td></tr>
+<tr><td>P2: name-free description, by two AI models separately</td><td>"compact green three-wheeled vehicle with enclosed cabin and rounded roof"</td></tr>
+<tr><td>P3: description by an AI model given only the name</td><td>"Small three-wheeled motorized taxi, typically yellow, carrying passengers"</td></tr>
+<tr><td>P5: Bangla script</td><td>&#x09B8;&#x09BF;&#x098F;&#x09A8;&#x099C;&#x09BF;</td></tr>
+<tr><td>P7: example images (OWLv2 only)</td><td>1 or 5 crops from the training pool, 3 random draws</td></tr>
+<tr><td>C1: made-up word, control</td><td>car &rarr; "blicket"</td></tr>
+</table>
+<p class="cap">Table 1. Main prompt types. Name + description (P4) and alternative local names (P6) were also run.</p>
+<p>Each prompt was run one class at a time ("single-class") and with all classes together ("full vocabulary"). To save GPU time, Grounding DINO's single-class mode used only P0, P2, P5 and C1.</p>
+<h3>Metrics</h3>
+<ul>
+<li><b>Lexical gain</b> = AP(best name-free prompt: P2, P3 or P7) &minus; AP(local name).</li>
+<li><b>Lexical share</b> = lexical gain &divide; (AP(trained detector) &minus; AP(local name)), the part of the gap recovered without the name.</li>
+<li><b>95% confidence intervals (CI)</b> come from 1,000 paired resamples of the images.</li>
+</ul>
+<h3>Grouping the classes</h3>
+<p>A name is "common" if it appears at least 100 times in 3.3 million web image captions (CC3M). Car appears 53,744 times, CNG 3 times, and leguna and easybike never. Appearance familiarity was measured by comparing crops with COCO classes using DINOv2. The groups and prompts were frozen before the experiments ran.</p>
+
+<h2>4. Results</h2>
+<h3>4.1 Removing the name helps rare names and hurts common ones, but the effect is small</h3>
+<table>
+<tr><th rowspan="2">Dataset</th><th colspan="4">Rare names</th><th colspan="3">Common names</th></tr>
+<tr><th class="n">Median gain</th><th class="n">CI above 0</th><th class="n">CI below 0</th><th class="n">Median share</th><th class="n">Median gain</th><th class="n">CI above 0</th><th class="n">CI below 0</th></tr>
+<tr><td>RSUD20K, single</td><td class="n">+5.01</td><td class="n">15 of 25</td><td class="n">2</td><td class="n">11%</td><td class="n">&minus;9.16</td><td class="n">2 of 35</td><td class="n">23</td></tr>
+<tr><td>RSUD20K, full</td><td class="n">+7.26</td><td class="n">22 of 25</td><td class="n">2</td><td class="n">12%</td><td class="n">&minus;7.48</td><td class="n">6 of 35</td><td class="n">19</td></tr>
+<tr><td>BNVD, single</td><td class="n">+2.34</td><td class="n">23 of 40</td><td class="n">3</td><td class="n">4%</td><td class="n">&minus;3.95</td><td class="n">7 of 40</td><td class="n">22</td></tr>
+<tr><td>BNVD, full</td><td class="n">+4.13</td><td class="n">31 of 40</td><td class="n">1</td><td class="n">6%</td><td class="n">&minus;5.08</td><td class="n">5 of 40</td><td class="n">21</td></tr>
+<tr><td>Poribohon, single</td><td class="n">+7.71</td><td class="n">12 of 20</td><td class="n">4</td><td class="n">11%</td><td class="n">&minus;3.87</td><td class="n">2 of 25</td><td class="n">16</td></tr>
+<tr><td>Poribohon, full</td><td class="n">+9.92</td><td class="n">17 of 20</td><td class="n">3</td><td class="n">15%</td><td class="n">&minus;6.33</td><td class="n">1 of 25</td><td class="n">16</td></tr>
+</table>
+<p class="cap">Table 2. Lexical gain in AP points. Counts are class &times; detector pairs.</p>
+<p>The direction matches H1 in every dataset and mode. The size does not: a median share of 4&ndash;15% is not a large share. Even this is optimistic, because the gain uses the best of up to five name-free prompts. With the P2 descriptions alone, the median gain for rare names is only 0.40 to 2.58 AP.</p>
+<figure><img src="../../figures/lexical_share_single.png" alt="Scatter plots of lexical share against name frequency for three datasets"></figure>
+<p class="cap">Figure 2. Lexical share against name frequency (single-class, median of the detectors). Rare names (left) sit slightly above zero, common names mostly below. Motorcycle is missing for Poribohon because most detectors already beat the trained model there.</p>
+<figure><img src="../../figures/ap_gap_single.png" alt="AP per class with the local name, the best name-free prompt and a trained detector"></figure>
+<p class="cap">Figure 3. AP per class. For most local vehicles, the distance from the best name-free prompt (blue) to the trained detector (grey bar) is much larger than the step from the name (orange) to that prompt.</p>
+
+<h3>4.2 Example images work better than words for OWLv2</h3>
+<table>
+<tr><th>OWLv2, rare names, single-class</th><th class="n">Local name</th><th class="n">Description (P2)</th><th class="n">1 example</th><th class="n">5 examples</th><th class="n">5 examples beat the name</th></tr>
+<tr><td>RSUD20K</td><td class="n">2.90</td><td class="n">2.53</td><td class="n">15.47</td><td class="n">24.03</td><td class="n">5 of 5 classes</td></tr>
+<tr><td>BNVD</td><td class="n">0.95</td><td class="n">4.19</td><td class="n">9.62</td><td class="n">15.34</td><td class="n">7 of 8 classes</td></tr>
+<tr><td>Poribohon</td><td class="n">3.31</td><td class="n">8.25</td><td class="n">14.44</td><td class="n">18.31</td><td class="n">3 of 4 classes</td></tr>
+</table>
+<p class="cap">Table 3. Median AP over classes, averaged over three random draws of examples.</p>
+<p>For common names, five examples beat the name in only 7 of 20 classes. An example image shows the detector what the object looks like, so this gain is not purely about the word. This comparison was not planned in advance and covers one detector, so it is exploratory.</p>
+
+<h3>4.3 A common English name can help, but not reliably</h3>
+<p>With OWLv2 (single-class), "minivan" instead of "microbus" raised AP from 20.57 to 45.21 on RSUD20K and from 13.84 to 32.41 on BNVD. "Auto rickshaw" instead of "CNG" raised AP from 18.74 to 40.61 on RSUD20K, but lowered it from 24.96 to 17.93 on BNVD and from 31.26 to 25.88 on Poribohon. This comparison is also exploratory.</p>
+
+<h3>4.4 Controls: Bangla script and made-up words</h3>
+<ul>
+<li><b>Bangla script is near zero.</b> Median AP is 2.55 or lower for every detector, mode and dataset, which supports H3. The highest single result is 14.26.</li>
+<li><b>Grounding DINO partly ignores the word.</b> When "car" is replaced by a made-up word, OWLv2, YOLO-World and YOLOE fall to 0.44 AP or lower. Grounding DINO-B still reaches 37.38 on RSUD20K, against 51.82 with "car". Its scores therefore partly reflect finding any clear object, not understanding the prompt.</li>
+</ul>
+
+<h2>5. Discussion and limitations</h2>
+<p>The results suggest that most of the failure is not the word. Changing the text helps some classes, but a trained YOLO11m still does far better on most local vehicles. In practice, a few example images look more useful than careful wording, at least for OWLv2. The main limitations are:</p>
+<ul>
+<li><b>Name and appearance overlap.</b> Every rare-named class except microbus also looks unfamiliar, so the two causes cannot be fully separated with these classes.</li>
+<li><b>Development data only.</b> The final test split is still locked, and the CIs are not corrected for testing many combinations.</li>
+<li><b>Descriptions written by AI models.</b> With one group member, two AI models (Claude Opus and Claude Sonnet) wrote the P2 descriptions from anonymised training images. People might describe the vehicles differently.</li>
+<li><b>Small classes.</b> Some classes have only about 50 examples or fewer, so their intervals are wide.</li>
+<li><b>Example images were tested on one detector only.</b></li>
+</ul>
+
+<h2>6. Challenges</h2>
+<ul>
+<li><b>GPU budget.</b> The main experiment took 15.2 GPU-hours on free Kaggle GPUs. This was possible by using development subsets, half precision and fewer prompts for the slowest detector.</li>
+<li><b>Leaky splits.</b> In Poribohon-BD, 46% of the original test images had a near-copy in another split. The data was split again by groups of similar images.</li>
+<li><b>Text limit.</b> OWLv2 crashed on text longer than 16 tokens. Long prompts are now cut, marked in the results, and never counted as the best prompt.</li>
+</ul>
+
+<h2>7. Demo and code</h2>
+<p>The Gradio demo (<code>demo/app.py</code>) runs on a laptop. The user uploads a traffic photo and picks a vehicle, and sees side by side what a detector finds with the local name, the common English name, a description and an example image. The README explains how to install and run it.</p>
+
+<h2>8. Conclusion and future work</h2>
+<p>For Bangladeshi vehicles, the word matters, but it is a small part of the problem. Name-free prompts help rare-named vehicles in all three datasets, yet typically recover only 4&ndash;15% of the gap. The next steps are to repeat the study on Indian data, test example images with a second detector, measure how many labeled images are needed, and run the final numbers on the locked test split.</p>
+
+<h2>9. Team contribution</h2>
+<p>I am the only member of the group. I was responsible for the survey, data, experiments, demo and writing. An AI assistant (Claude Code) helped with the code, running the experiments and drafting this report.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>P. Kaul, W. Xie, A. Zisserman, "Multi-Modal Classifiers for Open-Vocabulary Object Detection", ICML 2023.</li>
+<li>S. Parashar et al., "The Neglected Tails in Vision-Language Models", CVPR 2024.</li>
+<li>RSUD20K: A Dataset for Road Scene Understanding in Autonomous Driving, arXiv:2401.07322.</li>
+<li>BMD-45, arXiv:2604.24419.</li>
+</ol>
+</body></html>
