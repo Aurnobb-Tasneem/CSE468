@@ -396,3 +396,21 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - **Exemplars are the strongest name-free prompt for OWLv2** in several rare classes (leguna, easybike, rickshaw van, shopping van), but only OWLv2 was run with exemplars, so this is one model.
 - **H3 first half and C1 replicate:** Bangla-script medians are 0.42 or lower (highest single cells: Grounding DINO Base 13.16 in full mode, YOLO-World 9.82 in single mode). Nonce word for car: 0.02 or lower for OWLv2, YOLO-World and YOLOE; Grounding DINO Base keeps 6.16 of 22.93 (single) and 32.49 of 41.33 (full).
 - **Caveats:** as for RSUD20K. Several classes have only 50–55 instances. BNVD's supervised detector reaches 74.54 on leguna against 37.54 on RSUD20K, so lexical shares are not directly comparable across datasets.
+
+### E1 + E2 on Poribohon-BD (dev subset, 400 images), and all three Bangladesh datasets together
+- **Done:** 11 jobs, 2.91 GPU-h, [results/e1-poribohon_20261225-0004_385c151/](results/e1-poribohon_20261225-0004_385c151/); E2 in [results/e2-poribohon_044b702/](results/e2-poribohon_044b702/). E1 total: 15.22 GPU-h (approved: about 20). All group numbers below are in each run's `summary.json`.
+- **Fix:** where zero-shot already matches the supervised detector there is no gap to divide by, so the share is undefined (7 Poribohon cells, all motorcycle). Those cells are now left out of the median share and counted; figures skip a class unless at least 3 of 5 detectors have a share. RSUD20K and BNVD numbers did not change.
+
+| Dataset (single-class / full-vocabulary) | Rare names: median gain | CI above 0 | CI below 0 | P2-only gain | Median share | Common names: median gain | CI above 0 | CI below 0 |
+|---|---|---|---|---|---|---|---|---|
+| RSUD20K | +5.01 / +7.26 | 15 / 22 of 25 | 2 / 2 | +0.69 / +0.40 | 0.11 / 0.12 | −9.16 / −7.48 | 2 / 6 of 35 | 23 / 19 |
+| BNVD | +2.34 / +4.13 | 23 / 31 of 40 | 3 / 1 | +1.34 / +1.31 | 0.04 / 0.06 | −3.95 / −5.08 | 7 / 5 of 40 | 22 / 21 |
+| Poribohon | +7.71 / +9.92 | 12 / 17 of 20 | 4 / 3 | +2.41 / +2.58 | 0.11 / 0.15 | −3.87 / −6.33 | 2 / 1 of 25 | 16 / 16 |
+
+- **H1 (dev, Bangladesh): direction supported, size not.** Without the name, rare-name classes gain and common-name classes lose, in all three datasets. But the median recovered share is 4–15%, not "a large share". Most of the gap remains under every prompt.
+- **Exploratory: exemplars, not words, are the best lever for OWLv2.** OWLv2 median AP on rare-name classes, single-class mode, P0 → P2 → five exemplars: RSUD20K 2.90 → 2.53 → 24.03; BNVD 0.95 → 4.19 → 15.34; Poribohon 3.31 → 8.25 → 18.31. Five exemplars beat the name in 15 of 17 rare-name classes (single) and 16 of 17 (full), but in only 7 of 20 common-name classes in each mode. An exemplar also carries appearance information, so this gain is not purely lexical. One model only.
+- **H3 first half holds:** Bangla-script median AP is 2.55 or lower for every model, mode and dataset (highest single cell 14.26, YOLO-World on Poribohon).
+- **C1 holds:** nonce word for car gives AP 0.44 or lower for OWLv2, YOLO-World and YOLOE in all datasets. Grounding DINO keeps a large part of its score in most cases.
+- **Threats:** dev only; intervals not corrected for multiple comparisons; "best of five" inflates the lexical gain; every rare-name class except microbus also looks unfamiliar, so name and appearance are confounded in this data and only C1 separates them; P2 written by AI models.
+- **For the user (protocol section 10):** the planned headline (large lexical recovery) is not supported. The best-supported story is "mostly not the word; example images help more than words". That makes exemplars for a second model (YOLOE visual prompts) and E2D the key next experiments. H2 (few-shot) and H4 (India) are untested.
+- **Next:** course final report.

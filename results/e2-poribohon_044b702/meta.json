@@ -1,0 +1,9 @@
+{
+ "e1": "results/e1-poribohon_20261225-0004_385c151",
+ "sup": "results/sup-poribohon_20261209-0450_fb396bb",
+ "out": "results/e2-poribohon_044b702",
+ "n_boot": 1000,
+ "workers": 6,
+ "n_images": 400,
+ "commit": "044b7028021dff409be182e074770a57ef4a4963"
+}

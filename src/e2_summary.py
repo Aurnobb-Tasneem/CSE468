@@ -6,7 +6,7 @@ Run: PYTHONPATH=src python src/e2_summary.py results/e2-rsud20k_x     Out: <run>
 import json
 import sys
 from pathlib import Path
-from statistics import median
+from statistics import mean, median
 
 from plots.e2_figures import familiarity, rows
 
@@ -24,10 +24,18 @@ def main(run):
                 s[k] = {"median": round(median(float(r[k]) for r in cells), 2),
                         "CI above 0": sum(float(r[k + "_lo"]) > 0 for r in cells),
                         "CI below 0": sum(float(r[k + "_hi"]) < 0 for r in cells)}
-            s["median lexical_share"] = round(median(float(r["lexical_share"]) for r in cells), 2)
+            # No share where zero-shot already matches the supervised detector (no gap to divide by).
+            shares = [float(r["lexical_share"]) for r in cells if r["lexical_share"] != "nan"]
+            s["median lexical_share"] = round(median(shares), 2)
+            s["cells without a gap"] = len(cells) - len(shares)
             p1 = [ap[mode, r["model"], "P1", r["class"]] - float(r["AP_P0"]) for r in cells
                   if (mode, r["model"], "P1", r["class"]) in ap]
             s["exploratory: median P1 - P0"] = round(median(p1), 2) if p1 else None
+            owl = {r["class"] for r in cells if r["model"] == "owlv2"}
+            ap7 = {(p, c): mean(v for k, v in ap.items() if k[:2] == (mode, "owlv2") and k[2].startswith(p) and k[3] == c)
+                   for p in ("P0", "P2", "P7.k1", "P7.k5") for c in owl}
+            s["exploratory: OWLv2 median AP"] = {p: round(median(ap7[p, c] for c in owl), 2) for p in ("P0", "P2", "P7.k1", "P7.k5")}
+            s["exploratory: OWLv2 classes with P7.k5 > P0"] = f"{sum(ap7['P7.k5', c] > ap7['P0', c] for c in owl)} of {len(owl)}"
             out[f"{mode} / {group}"] = s
         p5 = {m: [v for k, v in ap.items() if k[0] == mode and k[2] == "P5" and k[1] == m and k[3] != "person"]
               for m in sorted({k[1] for k in ap})}

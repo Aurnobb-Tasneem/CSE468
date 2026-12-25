@@ -1,0 +1,20 @@
+{
+ "dataset": "poribohon",
+ "split": "train,valid,test",
+ "split_file": "splits/poribohon/dev_subset.txt",
+ "pool_split": "train,valid,test",
+ "pool_file": "splits/poribohon/fewshot_pool.txt",
+ "out": "results/e1-poribohon_20261225-0004_385c151/owlv2_p7",
+ "max_images": 0,
+ "n_boot": 0,
+ "data_base": "/kaggle/input",
+ "fp16": true,
+ "n_images": 400,
+ "checkpoint": [
+  "google/owlv2-base-patch16-ensemble",
+  "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+ ],
+ "label_map_status": "Bangladesh blocks (rsud20k, bangladeshi-native, poribohon) FROZEN 2026-12-25 with the taxonomy, approved by the user. bmd45 block is still a DRAFT (entries marked ?).",
+ "seconds": 424,
+ "commit": "385c1516619c41ae8367e4877fcce35c6940c9a7"
+}

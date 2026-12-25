@@ -42,7 +42,8 @@ def per_class(path, mode, col):
     for r in rows(Path(path) / "decomposition.csv"):
         if r["mode"] == mode and r["class"] != "person" and r[col] not in ("", "nan"):
             vals.setdefault(r["class"], []).append(float(r[col]))
-    return {c: median(v) for c, v in vals.items()}
+    # A share is undefined where zero-shot beats the supervised detector; skip classes defined for under 3 of 5 detectors.
+    return {c: median(v) for c, v in vals.items() if len(v) >= 3}
 
 
 def save(fig, out, name):

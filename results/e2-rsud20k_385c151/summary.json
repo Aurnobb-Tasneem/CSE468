@@ -21,7 +21,15 @@
    "CI below 0": 32
   },
   "median lexical_share": -0.36,
-  "exploratory: median P1 - P0": 0.0
+  "cells without a gap": 0,
+  "exploratory: median P1 - P0": 0.0,
+  "exploratory: OWLv2 median AP": {
+   "P0": 37.14,
+   "P2": 9.67,
+   "P7.k1": 25.65,
+   "P7.k5": 27.39
+  },
+  "exploratory: OWLv2 classes with P7.k5 > P0": "3 of 7"
  },
  "single / unfamiliar name": {
   "classes": [
@@ -43,7 +51,15 @@
    "CI below 0": 6
   },
   "median lexical_share": 0.11,
-  "exploratory: median P1 - P0": 3.79
+  "cells without a gap": 0,
+  "exploratory: median P1 - P0": 3.79,
+  "exploratory: OWLv2 median AP": {
+   "P0": 2.9,
+   "P2": 2.53,
+   "P7.k1": 15.47,
+   "P7.k5": 24.03
+  },
+  "exploratory: OWLv2 classes with P7.k5 > P0": "5 of 5"
  },
  "single / P5 Bangla script AP": {
   "gdino-base": {
@@ -111,7 +127,15 @@
    "CI below 0": 26
   },
   "median lexical_share": -0.19,
-  "exploratory: median P1 - P0": -0.14
+  "cells without a gap": 0,
+  "exploratory: median P1 - P0": -0.14,
+  "exploratory: OWLv2 median AP": {
+   "P0": 36.28,
+   "P2": 3.79,
+   "P7.k1": 16.6,
+   "P7.k5": 19.84
+  },
+  "exploratory: OWLv2 classes with P7.k5 > P0": "2 of 7"
  },
  "full / unfamiliar name": {
   "classes": [
@@ -133,7 +157,15 @@
    "CI below 0": 3
   },
   "median lexical_share": 0.12,
-  "exploratory: median P1 - P0": 4.89
+  "cells without a gap": 0,
+  "exploratory: median P1 - P0": 4.89,
+  "exploratory: OWLv2 median AP": {
+   "P0": 0.1,
+   "P2": 2.12,
+   "P7.k1": 14.34,
+   "P7.k5": 6.0
+  },
+  "exploratory: OWLv2 classes with P7.k5 > P0": "5 of 5"
  },
  "full / P5 Bangla script AP": {
   "gdino-base": {

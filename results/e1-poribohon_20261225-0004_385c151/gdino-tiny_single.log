@@ -1,0 +1,12 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 248/978 [00:00<00:00, 2455.68it/s]Loading weights:  51%|█████     | 494/978 [00:00<00:00, 2179.69it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 3235.14it/s]
+/usr/local/lib/python3.13/dist-packages/transformers/models/grounding_dino/modeling_grounding_dino.py:2158: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /root/.cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1505.)
+  level_start_index = torch.cat((spatial_shapes.new_zeros((1,)), spatial_shapes.prod(1).cumsum(0)[:-1]))
+P0: done at 861s
+P2.opus: done at 1715s
+P2.sonnet: done at 2570s
+P5: done at 3423s
+C1: done at 3613s
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
