@@ -118,3 +118,9 @@ Familiar name = P0 occurs at least 100 times in CC3M (3.3M captions). The cut fa
 - **E1 GPU time approved:** up to about 20 session-hours for the three Bangladesh dev subsets. Estimate from the smoke timings: about 15 h.
 - Predictions keep the 100 best detections per image and class, which is all COCO scoring reads. They stay local and on Kaggle (gitignored: large); metrics are committed.
 - Not frozen: everything for India (E4).
+
+## 2026-12-25: P7 extended to YOLOE (user-approved)
+- CLAUDE.md section 6 lists YOLOE visual prompts under P7, but v1 ran OWLv2 only. The user approved adding YOLOE after seeing the v1 dev results. No prompt, class, split or exemplar changes: YOLOE gets the same exemplar boxes (same picks, k and seeds).
+- **Input differs by design:** OWLv2 embeds the crop; YOLOE needs the whole source image plus the box. For k = 5, YOLOE averages the five normalised embeddings, OWLv2 averages the logits.
+- **Reporting:** the first E2 tables (OWLv2-only P7) stay as they are. New E2 folders include YOLOE P7, which gives YOLOE more name-free prompts to pick the best from, so its lexical gain can only stay equal or rise.
+- `tests/test_yoloe_exemplars.py`: k = 1 equals Ultralytics' own reference-image prediction.

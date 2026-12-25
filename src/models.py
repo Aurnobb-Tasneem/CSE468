@@ -198,8 +198,30 @@ class Ultralytics:
             else:
                 self.model.set_classes(classes)
             self.classes = list(classes)
+        return self.detect(image)
+
+    def detect(self, image):
+        """Detect with whatever classes were set last."""
         r = self.model.predict(image, conf=0.001, max_det=MAX_DET, verbose=False, device=DEVICE)[0]
         return r.boxes.xyxy.cpu().numpy(), r.boxes.conf.cpu().numpy(), r.boxes.cls.cpu().numpy().astype(int)
+
+    def embed_exemplars(self, exemplars):
+        """YOLOE only. (1, k, dim) visual-prompt embeddings of k (whole image, xyxy box) pairs."""
+        from ultralytics.models.yolo.yoloe import YOLOEVPSegPredictor
+        p = YOLOEVPSegPredictor(overrides={**self.model.overrides, "task": "segment", "mode": "predict", "save": False,
+                                           "verbose": False, "batch": 1, "device": DEVICE})
+        embeds = []
+        for image, box in exemplars:
+            p.set_prompts({"bboxes": np.array([box], dtype=np.float32), "cls": np.array([0])})
+            p.setup_model(model=self.model.model, verbose=False)
+            embeds.append(p.get_vpe(image))
+        return torch.cat(embeds, 1)
+
+    def set_exemplars(self, class_embeds):
+        """YOLOE only. Prompt with exemplars: a class is the mean of its k normalised embeddings, as YOLOE does."""
+        pe = torch.cat([torch.nn.functional.normalize(e, dim=-1).mean(1, keepdim=True) for e in class_embeds], 1)
+        self.model.set_classes([f"object{i}" for i in range(len(class_embeds))], torch.nn.functional.normalize(pe, dim=-1))
+        self.classes = None  # the next text prompt must be encoded again
 
 
 def load(name):

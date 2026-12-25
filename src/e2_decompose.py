@@ -76,14 +76,14 @@ def write(path, rows):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--e1", required=True)
+    ap.add_argument("--e1", required=True, nargs="+", help="the E1 run, then any extra runs on the same images")
     ap.add_argument("--sup", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--n-boot", type=int, default=1000)
     ap.add_argument("--workers", type=int, default=6)
     args = ap.parse_args()
-    e1, out = Path(args.e1), Path(args.out)
-    runs = sorted(p.parent for p in e1.rglob("metrics.csv"))
+    e1, out = Path(args.e1[0]), Path(args.out)
+    runs = sorted(p.parent for d in args.e1 for p in Path(d).rglob("metrics.csv"))
     gt = read(runs[0] / "gt.json.gz")
     files = [i["file_name"] for i in gt["images"]]
     for r in runs:
