@@ -40,3 +40,4 @@
 | 2026-12-25 | aurnobb | cse468-e1-rsud20k / e1-rsud20k_20261224-1802_0f0bee0 | Kaggle GPU | 5.86 (kaggle.log) | e1-rsud20k | 0f0bee0 |
 | 2026-12-25 | aurnobb | cse468-e1-bnvd / e1-bnvd_20261224-1802_0f0bee0 | Kaggle GPU | 6.45 (kaggle.log) | e1-bnvd | 0f0bee0 |
 | 2026-12-25 | aurnobb | cse468-e1-poribohon / e1-poribohon_20261225-0004_385c151 | Kaggle GPU | 2.91 (kaggle.log) | e1-poribohon | 385c151 |
+| 2026-12-25 | aurnobb | cse468-p7-yoloe / p7-yoloe_20261225-0756_eaf2371 | Kaggle GPU | 1.98 (kaggle.log) | p7-yoloe | eaf2371 |

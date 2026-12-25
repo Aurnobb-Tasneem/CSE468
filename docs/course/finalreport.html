@@ -10,7 +10,7 @@
 <b>Tasneem Abdullah Aurnobb</b>, ID <b>2111752642</b> (single-member group)</p>
 
 <h2>Abstract</h2>
-<p>Open-vocabulary detectors find objects from a text prompt, but they do badly on Bangladeshi vehicles such as the CNG, leguna and easybike. This project asks why: does the detector not know the <i>word</i>, or has it not learned the <i>object</i>? Five zero-shot detectors were tested on three Bangladeshi datasets with local names, English names, name-free descriptions, Bangla script, made-up words and example images. Removing the name helps vehicles with rare names and hurts vehicles with common names, as predicted. The effect is small, however: for rare-named vehicles the best name-free prompt typically recovers only 4&ndash;15% of the gap to a trained detector. Descriptions alone add little. For OWLv2, five example images beat the name for 15 of 17 rare-named classes. On this evidence, the word is only a small part of the problem.</p>
+<p>Open-vocabulary detectors find objects from a text prompt, but they do badly on Bangladeshi vehicles such as the CNG, leguna and easybike. This project asks why: does the detector not know the <i>word</i>, or has it not learned the <i>object</i>? Five zero-shot detectors were tested on three Bangladeshi datasets with local names, English names, name-free descriptions, Bangla script, made-up words and example images. Removing the name helps vehicles with rare names and hurts vehicles with common names, as predicted. How much it helps depends on the prompt. Written descriptions add little. Example images, tested on two detectors, help more: with them included, the best name-free prompt recovers about 14&ndash;37% of the gap to a trained detector for rare-named vehicles, against 15% or less for the text-only detectors. Five example images beat the local name in 31 of 34 cases, but beat the common English name in only 23 of 34. Most of the gap remains under every prompt.</p>
 
 <h2>1. Introduction</h2>
 <p>A detector such as Grounding DINO or OWLv2 can be asked for any object by name, without new training. This is attractive for Bangladesh, where labeled data is limited. If it fails on "CNG", there are two possible reasons:</p>
@@ -41,7 +41,7 @@
 <tr><td>P2: name-free description, by two AI models separately</td><td>"compact green three-wheeled vehicle with enclosed cabin and rounded roof"</td></tr>
 <tr><td>P3: description by an AI model given only the name</td><td>"Small three-wheeled motorized taxi, typically yellow, carrying passengers"</td></tr>
 <tr><td>P5: Bangla script</td><td>&#x09B8;&#x09BF;&#x098F;&#x09A8;&#x099C;&#x09BF;</td></tr>
-<tr><td>P7: example images (OWLv2 only)</td><td>1 or 5 crops from the training pool, 3 random draws</td></tr>
+<tr><td>P7: example images (OWLv2 and YOLOE)</td><td>1 or 5 vehicles from the training pool, 3 random draws</td></tr>
 <tr><td>C1: made-up word, control</td><td>car &rarr; "blicket"</td></tr>
 </table>
 <p class="cap">Table 1. Main prompt types. Name + description (P4) and alternative local names (P6) were also run.</p>
@@ -56,33 +56,36 @@
 <p>A name is "common" if it appears at least 100 times in 3.3 million web image captions (CC3M). Car appears 53,744 times, CNG 3 times, and leguna and easybike never. Appearance familiarity was measured by comparing crops with COCO classes using DINOv2. The groups and prompts were frozen before the experiments ran.</p>
 
 <h2>4. Results</h2>
-<h3>4.1 Removing the name helps rare names and hurts common ones, but the effect is small</h3>
+<h3>4.1 Removing the name helps rare names and hurts common ones</h3>
 <table>
 <tr><th rowspan="2">Dataset</th><th colspan="4">Rare names</th><th colspan="3">Common names</th></tr>
 <tr><th class="n">Median gain</th><th class="n">CI above 0</th><th class="n">CI below 0</th><th class="n">Median share</th><th class="n">Median gain</th><th class="n">CI above 0</th><th class="n">CI below 0</th></tr>
-<tr><td>RSUD20K, single</td><td class="n">+5.01</td><td class="n">15 of 25</td><td class="n">2</td><td class="n">11%</td><td class="n">&minus;9.16</td><td class="n">2 of 35</td><td class="n">23</td></tr>
-<tr><td>RSUD20K, full</td><td class="n">+7.26</td><td class="n">22 of 25</td><td class="n">2</td><td class="n">12%</td><td class="n">&minus;7.48</td><td class="n">6 of 35</td><td class="n">19</td></tr>
-<tr><td>BNVD, single</td><td class="n">+2.34</td><td class="n">23 of 40</td><td class="n">3</td><td class="n">4%</td><td class="n">&minus;3.95</td><td class="n">7 of 40</td><td class="n">22</td></tr>
-<tr><td>BNVD, full</td><td class="n">+4.13</td><td class="n">31 of 40</td><td class="n">1</td><td class="n">6%</td><td class="n">&minus;5.08</td><td class="n">5 of 40</td><td class="n">21</td></tr>
-<tr><td>Poribohon, single</td><td class="n">+7.71</td><td class="n">12 of 20</td><td class="n">4</td><td class="n">11%</td><td class="n">&minus;3.87</td><td class="n">2 of 25</td><td class="n">16</td></tr>
-<tr><td>Poribohon, full</td><td class="n">+9.92</td><td class="n">17 of 20</td><td class="n">3</td><td class="n">15%</td><td class="n">&minus;6.33</td><td class="n">1 of 25</td><td class="n">16</td></tr>
+<tr><td>RSUD20K, single</td><td class="n">+6.34</td><td class="n">17 of 25</td><td class="n">1</td><td class="n">12%</td><td class="n">&minus;6.74</td><td class="n">2 of 35</td><td class="n">22</td></tr>
+<tr><td>RSUD20K, full</td><td class="n">+8.45</td><td class="n">22 of 25</td><td class="n">2</td><td class="n">14%</td><td class="n">&minus;7.48</td><td class="n">7 of 35</td><td class="n">19</td></tr>
+<tr><td>BNVD, single</td><td class="n">+4.66</td><td class="n">25 of 40</td><td class="n">3</td><td class="n">8%</td><td class="n">&minus;3.27</td><td class="n">7 of 40</td><td class="n">18</td></tr>
+<tr><td>BNVD, full</td><td class="n">+7.53</td><td class="n">33 of 40</td><td class="n">1</td><td class="n">12%</td><td class="n">&minus;4.76</td><td class="n">6 of 40</td><td class="n">20</td></tr>
+<tr><td>Poribohon, single</td><td class="n">+7.76</td><td class="n">12 of 20</td><td class="n">4</td><td class="n">11%</td><td class="n">&minus;3.68</td><td class="n">2 of 25</td><td class="n">15</td></tr>
+<tr><td>Poribohon, full</td><td class="n">+10.55</td><td class="n">17 of 20</td><td class="n">3</td><td class="n">15%</td><td class="n">&minus;6.33</td><td class="n">1 of 25</td><td class="n">16</td></tr>
 </table>
 <p class="cap">Table 2. Lexical gain in AP points. Counts are class &times; detector pairs.</p>
-<p>The direction matches H1 in every dataset and mode. The size does not: a median share of 4&ndash;15% is not a large share. Even this is optimistic, because the gain uses the best of up to five name-free prompts. With the P2 descriptions alone, the median gain for rare names is only 0.40 to 2.58 AP.</p>
+<p>The direction matches H1 in every dataset and mode. The size does not: a median share of 8&ndash;15% is not a large share. This median mixes two kinds of detector. OWLv2 and YOLOE, which also accept example images, have median shares of 14&ndash;37%, while Grounding DINO and YOLO-World, which accept only text, stay between &minus;3% and 15%. All shares are optimistic, because the gain uses the best of up to five name-free prompts. With the P2 descriptions alone, the median gain for rare names is only 0.40 to 2.58 AP.</p>
 <figure><img src="../../figures/lexical_share_single.png" alt="Scatter plots of lexical share against name frequency for three datasets"></figure>
 <p class="cap">Figure 2. Lexical share against name frequency (single-class, median of the detectors). Rare names (left) sit slightly above zero, common names mostly below. Motorcycle is missing for Poribohon because most detectors already beat the trained model there.</p>
 <figure><img src="../../figures/ap_gap_single.png" alt="AP per class with the local name, the best name-free prompt and a trained detector"></figure>
 <p class="cap">Figure 3. AP per class. For most local vehicles, the distance from the best name-free prompt (blue) to the trained detector (grey bar) is much larger than the step from the name (orange) to that prompt.</p>
 
-<h3>4.2 Example images work better than words for OWLv2</h3>
+<h3>4.2 Example images beat the local name, but not always the English name</h3>
 <table>
-<tr><th>OWLv2, rare names, single-class</th><th class="n">Local name</th><th class="n">Description (P2)</th><th class="n">1 example</th><th class="n">5 examples</th><th class="n">5 examples beat the name</th></tr>
-<tr><td>RSUD20K</td><td class="n">2.90</td><td class="n">2.53</td><td class="n">15.47</td><td class="n">24.03</td><td class="n">5 of 5 classes</td></tr>
-<tr><td>BNVD</td><td class="n">0.95</td><td class="n">4.19</td><td class="n">9.62</td><td class="n">15.34</td><td class="n">7 of 8 classes</td></tr>
-<tr><td>Poribohon</td><td class="n">3.31</td><td class="n">8.25</td><td class="n">14.44</td><td class="n">18.31</td><td class="n">3 of 4 classes</td></tr>
+<tr><th>Detector, dataset</th><th class="n">Local name</th><th class="n">English name</th><th class="n">Description</th><th class="n">5 examples</th><th class="n">Beat local</th><th class="n">Beat English</th></tr>
+<tr><td>OWLv2, RSUD20K</td><td class="n">2.90</td><td class="n">31.32</td><td class="n">2.53</td><td class="n">24.03</td><td class="n">5 of 5</td><td class="n">2 of 5</td></tr>
+<tr><td>OWLv2, BNVD</td><td class="n">0.95</td><td class="n">14.26</td><td class="n">4.19</td><td class="n">15.34</td><td class="n">7 of 8</td><td class="n">6 of 8</td></tr>
+<tr><td>OWLv2, Poribohon</td><td class="n">3.31</td><td class="n">17.88</td><td class="n">8.25</td><td class="n">18.31</td><td class="n">3 of 4</td><td class="n">2 of 4</td></tr>
+<tr><td>YOLOE, RSUD20K</td><td class="n">7.03</td><td class="n">14.33</td><td class="n">17.37</td><td class="n">29.40</td><td class="n">5 of 5</td><td class="n">4 of 5</td></tr>
+<tr><td>YOLOE, BNVD</td><td class="n">4.52</td><td class="n">12.15</td><td class="n">7.46</td><td class="n">27.21</td><td class="n">7 of 8</td><td class="n">6 of 8</td></tr>
+<tr><td>YOLOE, Poribohon</td><td class="n">5.69</td><td class="n">14.32</td><td class="n">18.72</td><td class="n">30.90</td><td class="n">4 of 4</td><td class="n">3 of 4</td></tr>
 </table>
-<p class="cap">Table 3. Median AP over classes, averaged over three random draws of examples.</p>
-<p>For common names, five examples beat the name in only 7 of 20 classes. An example image shows the detector what the object looks like, so this gain is not purely about the word. This comparison was not planned in advance and covers one detector, so it is exploratory.</p>
+<p class="cap">Table 3. Rare names, single-class: median AP, and the number of classes where 5 examples (mean of 3 draws) score higher.</p>
+<p>Five examples beat the local name for 16 of 17 rare-named classes with YOLOE and 15 of 17 with OWLv2. Against the common English name the lead is smaller: 13 of 17 with YOLOE and 10 of 17 with OWLv2. For common names, examples usually lose to the name (they win in 5 of 20 classes with YOLOE and 7 of 20 with OWLv2). An example image also shows what the object looks like, so this gain is not purely about the word. This comparison was not planned in advance, so it is exploratory, and the class counts are not significance tests.</p>
 
 <h3>4.3 A common English name can help, but not reliably</h3>
 <p>With OWLv2 (single-class), "minivan" instead of "microbus" raised AP from 20.57 to 45.21 on RSUD20K and from 13.84 to 32.41 on BNVD. "Auto rickshaw" instead of "CNG" raised AP from 18.74 to 40.61 on RSUD20K, but lowered it from 24.96 to 17.93 on BNVD and from 31.26 to 25.88 on Poribohon. This comparison is also exploratory.</p>
@@ -94,18 +97,18 @@
 </ul>
 
 <h2>5. Discussion and limitations</h2>
-<p>The results suggest that most of the failure is not the word. Changing the text helps some classes, but a trained YOLO11m still does far better on most local vehicles. In practice, a few example images look more useful than careful wording, at least for OWLv2. The main limitations are:</p>
+<p>The results suggest that most of the failure is not the word. Changing the text helps some classes, but a trained YOLO11m still does far better on most local vehicles. In practice, a few example images are the better choice for YOLOE. For OWLv2, a common English name can work as well. The main limitations are:</p>
 <ul>
 <li><b>Name and appearance overlap.</b> Every rare-named class except microbus also looks unfamiliar, so the two causes cannot be fully separated with these classes.</li>
 <li><b>Development data only.</b> The final test split is still locked, and the CIs are not corrected for testing many combinations.</li>
 <li><b>Descriptions written by AI models.</b> With one group member, two AI models (Claude Opus and Claude Sonnet) wrote the P2 descriptions from anonymised training images. People might describe the vehicles differently.</li>
 <li><b>Small classes.</b> Some classes have only about 50 examples or fewer, so their intervals are wide.</li>
-<li><b>Example images were tested on one detector only.</b></li>
+<li><b>Example images were tested on two detectors only.</b> The other three were run with text only. OWLv2 receives a cropped vehicle and YOLOE the whole photo with a box, as each model requires.</li>
 </ul>
 
 <h2>6. Challenges</h2>
 <ul>
-<li><b>GPU budget.</b> The main experiment took 15.2 GPU-hours on free Kaggle GPUs. This was possible by using development subsets, half precision and fewer prompts for the slowest detector.</li>
+<li><b>GPU budget.</b> The main experiment took 15.2 GPU-hours, and example images with YOLOE another 2.0, on free Kaggle GPUs. This was possible by using development subsets, half precision and fewer prompts for the slowest detector.</li>
 <li><b>Leaky splits.</b> In Poribohon-BD, 46% of the original test images had a near-copy in another split. The data was split again by groups of similar images.</li>
 <li><b>Text limit.</b> OWLv2 crashed on text longer than 16 tokens. Long prompts are now cut, marked in the results, and never counted as the best prompt.</li>
 </ul>
@@ -114,7 +117,7 @@
 <p>The Gradio demo (<code>demo/app.py</code>) runs on a laptop. The user uploads a traffic photo and picks a vehicle, and sees side by side what a detector finds with the local name, the common English name, a description and an example image. The README explains how to install and run it.</p>
 
 <h2>8. Conclusion and future work</h2>
-<p>For Bangladeshi vehicles, the word matters, but it is a small part of the problem. Name-free prompts help rare-named vehicles in all three datasets, yet typically recover only 4&ndash;15% of the gap. The next steps are to repeat the study on Indian data, test example images with a second detector, measure how many labeled images are needed, and run the final numbers on the locked test split.</p>
+<p>For Bangladeshi vehicles, the word matters, but fixing the prompt does not close the gap. Name-free prompts help rare-named vehicles in all three datasets. Text-only detectors typically recover 15% of the gap or less, and detectors that accept example images about 14&ndash;37%. The next steps are to repeat the study on Indian data, measure how many labeled images are needed, and run the final numbers on the locked test split.</p>
 
 <h2>9. Team contribution</h2>
 <p>I am the only member of the group. I was responsible for the survey, data, experiments, demo and writing. An AI assistant (Claude Code) helped with the code, running the experiments and drafting this report.</p>

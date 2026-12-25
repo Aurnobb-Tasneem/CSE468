@@ -1,0 +1,17 @@
+[{"stream_name":"stderr","time":22.791605478,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":22.791653079,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.791660119,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.791665276,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":2326.048357552,"data":"smoke/rsud20k: ok\n"}
+,{"stream_name":"stdout","time":2483.309253107,"data":"smoke/bangladeshi-native: ok\n"}
+,{"stream_name":"stdout","time":3084.897967338,"data":"smoke/poribohon: ok\n"}
+,{"stream_name":"stdout","time":5336.046061094,"data":"full/rsud20k: ok\n"}
+,{"stream_name":"stdout","time":5796.520670792,"data":"full/bangladeshi-native: ok\n"}
+,{"stream_name":"stdout","time":7117.05450887,"data":"full/poribohon: ok\n"}
+,{"stream_name":"stderr","time":7119.218373456,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7119.218403579,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7119.447290088,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7119.447318381,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7120.306035829,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7121.233344168,"data":"[NbConvertApp] Writing 661712 bytes to __results__.html\n"}
+]

@@ -415,3 +415,22 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - **For the user (protocol section 10):** the planned headline (large lexical recovery) is not supported. The best-supported story is "mostly not the word; example images help more than words". That makes exemplars for a second model (YOLOE visual prompts) and E2D the key next experiments. H2 (few-shot) and H4 (India) are untested.
 - **Next:** course final report.
 - **Course final report drafted:** `docs/course/finalreport.html/.pdf` (4 pages), numbers from the E2 `summary.json`, `ap.csv` files and the entries above. It discloses AI help with code, experiments and drafting. The user still has to review it.
+
+## 2026-12-26: P7 with YOLOE (all three Bangladesh dev subsets)
+- **Done:** [results/p7-yoloe_20261225-0756_eaf2371/](results/p7-yoloe_20261225-0756_eaf2371/), 1.98 GPU-h (approved: 2-3), all 6 jobs ok. New E2 folders including YOLOE exemplars: `results/e2-{rsud20k,bnvd,poribohon}-p7y_eaf2371/`. Compared with the first E2 tables only YOLOE rows changed and no gain fell. `figures/` now show the new tables; the first tables stay in place.
+- **Group results with YOLOE exemplars** (single-class / full-vocabulary):
+
+| Dataset | Rare names: median gain | CI above 0 | CI below 0 | Median share | Common names: median gain | CI above 0 | CI below 0 |
+|---|---|---|---|---|---|---|---|
+| RSUD20K | +6.34 / +8.45 | 17 / 22 of 25 | 1 / 2 | 0.12 / 0.14 | −6.74 / −7.48 | 2 / 7 of 35 | 22 / 19 |
+| BNVD | +4.66 / +7.53 | 25 / 33 of 40 | 3 / 1 | 0.08 / 0.12 | −3.27 / −4.76 | 7 / 6 of 40 | 18 / 20 |
+| Poribohon | +7.76 / +10.55 | 12 / 17 of 20 | 4 / 3 | 0.11 / 0.15 | −3.68 / −6.33 | 2 / 1 of 25 | 15 / 16 |
+
+- **The pooled share hides two groups of detectors.** Median share on rare names over the datasets and modes: OWLv2 0.14 to 0.37 and YOLOE 0.26 to 0.37 (exemplars available), against −0.03 to 0.15 for Grounding DINO and YOLO-World (text only). H1 as written allows exemplars, so its verdict depends on the detector: still well under half of the gap, but not "a few percent" for the exemplar models.
+- **Exemplars replicate on a second detector (exploratory).** Rare names, five exemplars against the local name: YOLOE 16 of 17 classes single, 17 of 17 full; OWLv2 15 and 16 of 17. Common names: YOLOE 5 of 20 single, 6 of 20 full; OWLv2 7 and 7 of 20.
+- **CORRECTION: "example images beat words" was too strong.** Earlier entries and the report draft compared exemplars with the local name and the descriptions only. Against the English name (P1), five exemplars win in 13 of 17 rare classes for YOLOE (both modes) but only 10 (single) and 9 (full) of 17 for OWLv2. On RSUD20K, OWLv2's median is higher with P1 (31.32) than with exemplars (24.03).
+- **P1 closes little of the gap too (exploratory):** median share on rare names 0.10 / 0.07, 0.10 / 0.04, 0.15 / 0.05 (RSUD20K, BNVD, Poribohon; Grounding DINO has no single-class P1).
+- **Caveats:** win counts compare point estimates (mean of 3 seeds), not significance tests; dev only; exemplars also carry appearance; the two detectors take exemplars in different forms (crop / whole image plus box).
+- **For E2D:** the baseline to beat is the better of P1 and the exemplars, not P0.
+- `src/e2_summary.py` now reports both exemplar detectors, the P1 comparison and the share per detector. Course report corrected (abstract, 4.1, 4.2, 5, 8).
+- **Next:** user reviews the report. Open: India (E4), few-shot (E3), E2D (E6). Weekly novelty check due 2026-12-28.

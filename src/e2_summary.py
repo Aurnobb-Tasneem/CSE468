@@ -28,14 +28,25 @@ def main(run):
             shares = [float(r["lexical_share"]) for r in cells if r["lexical_share"] != "nan"]
             s["median lexical_share"] = round(median(shares), 2)
             s["cells without a gap"] = len(cells) - len(shares)
+            by = {m: [float(r["lexical_share"]) for r in cells if r["model"] == m and r["lexical_share"] != "nan"]
+                  for m in sorted({r["model"] for r in cells})}
+            s["median lexical_share by model"] = {m: round(median(v), 2) for m, v in by.items() if v}
             p1 = [ap[mode, r["model"], "P1", r["class"]] - float(r["AP_P0"]) for r in cells
                   if (mode, r["model"], "P1", r["class"]) in ap]
             s["exploratory: median P1 - P0"] = round(median(p1), 2) if p1 else None
-            owl = {r["class"] for r in cells if r["model"] == "owlv2"}
-            ap7 = {(p, c): mean(v for k, v in ap.items() if k[:2] == (mode, "owlv2") and k[2].startswith(p) and k[3] == c)
-                   for p in ("P0", "P2", "P7.k1", "P7.k5") for c in owl}
-            s["exploratory: OWLv2 median AP"] = {p: round(median(ap7[p, c] for c in owl), 2) for p in ("P0", "P2", "P7.k1", "P7.k5")}
-            s["exploratory: OWLv2 classes with P7.k5 > P0"] = f"{sum(ap7['P7.k5', c] > ap7['P0', c] for c in owl)} of {len(owl)}"
+            p1s = [(ap[mode, r["model"], "P1", r["class"]] - float(r["AP_P0"])) / (float(r["AP_sup"]) - float(r["AP_P0"]))
+                   for r in cells if (mode, r["model"], "P1", r["class"]) in ap and float(r["AP_sup"]) > float(r["AP_P0"])]
+            s["exploratory: median share of the gap closed by P1"] = round(median(p1s), 2) if p1s else None
+            for m in ("owlv2", "yoloe"):  # the detectors that accept image exemplars
+                if (mode, m, "P7.k5.s0", s["classes"][0]) not in ap:
+                    continue
+                ps = ("P0", "P1", "P2", "P7.k1", "P7.k5")  # P2 = mean of 2 writers, P7 = mean of 3 seeds
+                cls = s["classes"]
+                a = {(p, c): mean(v for k, v in ap.items() if k[:2] == (mode, m) and k[2].startswith(p) and k[3] == c)
+                     for p in ps for c in cls}
+                s[f"exploratory: {m} median AP"] = {p: round(median(a[p, c] for c in cls), 2) for p in ps}
+                for p in ("P0", "P1", "P2"):
+                    s[f"exploratory: {m} classes with P7.k5 > {p}"] = f"{sum(a['P7.k5', c] > a[p, c] for c in cls)} of {len(cls)}"
             out[f"{mode} / {group}"] = s
         p5 = {m: [v for k, v in ap.items() if k[0] == mode and k[2] == "P5" and k[1] == m and k[3] != "person"]
               for m in sorted({k[1] for k in ap})}

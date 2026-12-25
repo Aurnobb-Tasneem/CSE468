@@ -1,0 +1,12 @@
+{
+ "e1": [
+  "results/e1-rsud20k_20261224-1802_0f0bee0",
+  "results/p7-yoloe_20261225-0756_eaf2371/full/rsud20k"
+ ],
+ "sup": "results/sup-rsud20k_20261209-0949_96da998",
+ "out": "results/e2-rsud20k-p7y_eaf2371",
+ "n_boot": 1000,
+ "workers": 6,
+ "n_images": 400,
+ "commit": "eaf23711bc0f62cab14248429e4ea3de14da53a6"
+}

@@ -1,0 +1,292 @@
+{
+ "single / familiar name": {
+  "classes": [
+   "bus",
+   "car",
+   "motorcycle",
+   "rickshaw",
+   "truck"
+  ],
+  "cells (class x model)": 25,
+  "lexical_gain": {
+   "median": -3.68,
+   "CI above 0": 2,
+   "CI below 0": 15
+  },
+  "p2_gain": {
+   "median": -20.98,
+   "CI above 0": 1,
+   "CI below 0": 21
+  },
+  "median lexical_share": -0.28,
+  "cells without a gap": 4,
+  "median lexical_share by model": {
+   "gdino-base": -0.8,
+   "gdino-tiny": -0.79,
+   "owlv2": -0.33,
+   "yolo-world": 0.05,
+   "yoloe": -0.15
+  },
+  "exploratory: median P1 - P0": 0.0,
+  "exploratory: median share of the gap closed by P1": 0.0,
+  "exploratory: owlv2 median AP": {
+   "P0": 54.51,
+   "P1": 54.51,
+   "P2": 5.47,
+   "P7.k1": 42.97,
+   "P7.k5": 52.01
+  },
+  "exploratory: owlv2 classes with P7.k5 > P0": "1 of 5",
+  "exploratory: owlv2 classes with P7.k5 > P1": "1 of 5",
+  "exploratory: owlv2 classes with P7.k5 > P2": "5 of 5",
+  "exploratory: yoloe median AP": {
+   "P0": 44.7,
+   "P1": 44.7,
+   "P2": 23.32,
+   "P7.k1": 31.79,
+   "P7.k5": 40.25
+  },
+  "exploratory: yoloe classes with P7.k5 > P0": "2 of 5",
+  "exploratory: yoloe classes with P7.k5 > P1": "2 of 5",
+  "exploratory: yoloe classes with P7.k5 > P2": "5 of 5"
+ },
+ "single / unfamiliar name": {
+  "classes": [
+   "CNG",
+   "easybike",
+   "leguna",
+   "rickshaw van"
+  ],
+  "cells (class x model)": 20,
+  "lexical_gain": {
+   "median": 7.76,
+   "CI above 0": 12,
+   "CI below 0": 4
+  },
+  "p2_gain": {
+   "median": 2.41,
+   "CI above 0": 11,
+   "CI below 0": 6
+  },
+  "median lexical_share": 0.11,
+  "cells without a gap": 0,
+  "median lexical_share by model": {
+   "gdino-base": 0.01,
+   "gdino-tiny": -0.03,
+   "owlv2": 0.25,
+   "yolo-world": 0.15,
+   "yoloe": 0.36
+  },
+  "exploratory: median P1 - P0": 9.9,
+  "exploratory: median share of the gap closed by P1": 0.15,
+  "exploratory: owlv2 median AP": {
+   "P0": 3.31,
+   "P1": 17.88,
+   "P2": 8.25,
+   "P7.k1": 14.44,
+   "P7.k5": 18.31
+  },
+  "exploratory: owlv2 classes with P7.k5 > P0": "3 of 4",
+  "exploratory: owlv2 classes with P7.k5 > P1": "2 of 4",
+  "exploratory: owlv2 classes with P7.k5 > P2": "3 of 4",
+  "exploratory: yoloe median AP": {
+   "P0": 5.69,
+   "P1": 14.32,
+   "P2": 18.72,
+   "P7.k1": 26.63,
+   "P7.k5": 30.9
+  },
+  "exploratory: yoloe classes with P7.k5 > P0": "4 of 4",
+  "exploratory: yoloe classes with P7.k5 > P1": "3 of 4",
+  "exploratory: yoloe classes with P7.k5 > P2": "3 of 4"
+ },
+ "single / P5 Bangla script AP": {
+  "gdino-base": {
+   "median": 2.55,
+   "max": 13.69
+  },
+  "gdino-tiny": {
+   "median": 1.73,
+   "max": 11.61
+  },
+  "owlv2": {
+   "median": 0.28,
+   "max": 1.92
+  },
+  "yolo-world": {
+   "median": 2.55,
+   "max": 14.26
+  },
+  "yoloe": {
+   "median": 0.31,
+   "max": 3.18
+  }
+ },
+ "single / C1 nonce vs P0 (car)": {
+  "gdino-base": [
+   29.05,
+   48.64
+  ],
+  "gdino-tiny": [
+   24.29,
+   49.03
+  ],
+  "owlv2": [
+   0.19,
+   39.26
+  ],
+  "yolo-world": [
+   0.44,
+   50.33
+  ],
+  "yoloe": [
+   0.0,
+   44.7
+  ]
+ },
+ "full / familiar name": {
+  "classes": [
+   "bus",
+   "car",
+   "motorcycle",
+   "rickshaw",
+   "truck"
+  ],
+  "cells (class x model)": 25,
+  "lexical_gain": {
+   "median": -6.33,
+   "CI above 0": 1,
+   "CI below 0": 16
+  },
+  "p2_gain": {
+   "median": -26.43,
+   "CI above 0": 1,
+   "CI below 0": 19
+  },
+  "median lexical_share": -0.74,
+  "cells without a gap": 3,
+  "median lexical_share by model": {
+   "gdino-base": -4.12,
+   "gdino-tiny": -1.01,
+   "owlv2": -0.05,
+   "yolo-world": -0.43,
+   "yoloe": -0.08
+  },
+  "exploratory: median P1 - P0": 0.22,
+  "exploratory: median share of the gap closed by P1": 0.0,
+  "exploratory: owlv2 median AP": {
+   "P0": 54.4,
+   "P1": 53.85,
+   "P2": 6.03,
+   "P7.k1": 42.31,
+   "P7.k5": 51.31
+  },
+  "exploratory: owlv2 classes with P7.k5 > P0": "2 of 5",
+  "exploratory: owlv2 classes with P7.k5 > P1": "2 of 5",
+  "exploratory: owlv2 classes with P7.k5 > P2": "5 of 5",
+  "exploratory: yoloe median AP": {
+   "P0": 43.2,
+   "P1": 41.82,
+   "P2": 26.11,
+   "P7.k1": 17.78,
+   "P7.k5": 34.84
+  },
+  "exploratory: yoloe classes with P7.k5 > P0": "1 of 5",
+  "exploratory: yoloe classes with P7.k5 > P1": "1 of 5",
+  "exploratory: yoloe classes with P7.k5 > P2": "4 of 5"
+ },
+ "full / unfamiliar name": {
+  "classes": [
+   "CNG",
+   "easybike",
+   "leguna",
+   "rickshaw van"
+  ],
+  "cells (class x model)": 20,
+  "lexical_gain": {
+   "median": 10.55,
+   "CI above 0": 17,
+   "CI below 0": 3
+  },
+  "p2_gain": {
+   "median": 2.58,
+   "CI above 0": 15,
+   "CI below 0": 3
+  },
+  "median lexical_share": 0.15,
+  "cells without a gap": 0,
+  "median lexical_share by model": {
+   "gdino-base": 0.09,
+   "gdino-tiny": 0.09,
+   "owlv2": 0.29,
+   "yolo-world": 0.11,
+   "yoloe": 0.34
+  },
+  "exploratory: median P1 - P0": 3.69,
+  "exploratory: median share of the gap closed by P1": 0.05,
+  "exploratory: owlv2 median AP": {
+   "P0": 0.12,
+   "P1": 6.87,
+   "P2": 3.33,
+   "P7.k1": 11.96,
+   "P7.k5": 15.39
+  },
+  "exploratory: owlv2 classes with P7.k5 > P0": "4 of 4",
+  "exploratory: owlv2 classes with P7.k5 > P1": "3 of 4",
+  "exploratory: owlv2 classes with P7.k5 > P2": "3 of 4",
+  "exploratory: yoloe median AP": {
+   "P0": 0.01,
+   "P1": 3.33,
+   "P2": 1.96,
+   "P7.k1": 18.92,
+   "P7.k5": 22.04
+  },
+  "exploratory: yoloe classes with P7.k5 > P0": "4 of 4",
+  "exploratory: yoloe classes with P7.k5 > P1": "3 of 4",
+  "exploratory: yoloe classes with P7.k5 > P2": "4 of 4"
+ },
+ "full / P5 Bangla script AP": {
+  "gdino-base": {
+   "median": 0.65,
+   "max": 12.71
+  },
+  "gdino-tiny": {
+   "median": 0.22,
+   "max": 2.68
+  },
+  "owlv2": {
+   "median": 0.01,
+   "max": 0.17
+  },
+  "yolo-world": {
+   "median": 0.0,
+   "max": 8.27
+  },
+  "yoloe": {
+   "median": 0.0,
+   "max": 0.18
+  }
+ },
+ "full / C1 nonce vs P0 (car)": {
+  "gdino-base": [
+   27.61,
+   61.04
+  ],
+  "gdino-tiny": [
+   34.38,
+   49.47
+  ],
+  "owlv2": [
+   0.0,
+   37.46
+  ],
+  "yolo-world": [
+   0.0,
+   51.14
+  ],
+  "yoloe": [
+   0.0,
+   43.2
+  ]
+ }
+}

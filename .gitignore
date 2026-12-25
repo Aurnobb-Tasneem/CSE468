@@ -28,4 +28,6 @@ p2_site/.next/
 # E1 raw predictions: large, kept locally and on Kaggle
 results/e1-*/**/predictions_*.json.gz
 results/e1-*/**/gt*.json.gz
+results/p7-*/**/predictions_*.json.gz
+results/p7-*/**/gt*.json.gz
 /mobileclip_blt.ts

@@ -33,7 +33,7 @@ Heavy runs go to Kaggle GPUs via `kaggle/push.py`. It bundles `src/` with the co
 
 | Path | What |
 |---|---|
-| `src/models.py` | One interface for all detectors (text prompts; OWLv2 exemplar prompts) |
+| `src/models.py` | One interface for all detectors (text prompts; OWLv2 and YOLOE exemplar prompts) |
 | `src/e0_coco.py` | E0 sanity check on COCO (passed, see `docs/e0_reference.md`) |
 | `src/yolo_data.py`, `src/audit.py` | Dataset loading (RSUD20K, BNVD, Poribohon-BD) and the data audit |
 | `src/tokenizer_check.py`, `src/name_freq.py`, `src/appearance_sim.py` | Familiarity proxies |
