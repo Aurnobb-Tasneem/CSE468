@@ -1,0 +1,1245 @@
+model,mode,condition,class,n_gt,AP,ci_lo,ci_hi,truncated,prompt
+gdino-base,full,C1,bicycle,62,0.03,0.01,0.07,0,wug
+gdino-base,full,C1,car,541,46.44,43.39,49.89,0,blicket
+gdino-base,full,C1,motorcycle,335,1.06,0.9,1.28,0,dax
+gdino-base,full,C1,person,822,0.06,0.02,0.11,0,fep
+gdino-base,full,P0,CNG,245,1.39,1.01,2.14,0,CNG
+gdino-base,full,P0,bicycle,62,26.74,19.75,36.07,0,bicycle
+gdino-base,full,P0,bus,72,51.38,43.21,60.14,0,bus
+gdino-base,full,P0,car,541,57.65,54.65,60.7,0,car
+gdino-base,full,P0,covered van,40,4.41,2.58,7.38,0,covered van
+gdino-base,full,P0,leguna,23,0.0,0.0,0.0,0,leguna
+gdino-base,full,P0,microbus,87,1.15,0.63,1.88,0,microbus
+gdino-base,full,P0,motorcycle,335,45.27,42.3,48.34,0,motorcycle
+gdino-base,full,P0,person,822,28.19,25.51,31.02,0,person
+gdino-base,full,P0,pickup,50,13.66,5.4,22.69,0,pickup truck
+gdino-base,full,P0,rickshaw,636,32.35,28.83,36.14,0,rickshaw
+gdino-base,full,P0,rickshaw van,129,3.13,2.26,4.42,0,rickshaw van
+gdino-base,full,P0,truck,50,25.0,16.42,37.48,0,truck
+gdino-base,full,P1,CNG,245,6.28,5.09,7.99,0,auto rickshaw
+gdino-base,full,P1,bicycle,62,28.16,21.57,37.45,0,bicycle
+gdino-base,full,P1,bus,72,48.1,40.44,56.98,0,bus
+gdino-base,full,P1,car,541,57.53,54.44,60.82,0,car
+gdino-base,full,P1,covered van,40,36.38,23.48,50.36,0,box truck
+gdino-base,full,P1,leguna,23,1.87,0.9,4.11,0,shared minibus
+gdino-base,full,P1,microbus,87,29.81,23.14,38.95,0,minivan
+gdino-base,full,P1,motorcycle,335,44.76,41.74,48.04,0,motorcycle
+gdino-base,full,P1,person,822,44.63,41.88,47.33,0,pedestrian
+gdino-base,full,P1,pickup,50,17.04,8.12,27.77,0,pickup truck
+gdino-base,full,P1,rickshaw,636,28.49,24.98,32.27,0,cycle rickshaw
+gdino-base,full,P1,rickshaw van,129,4.16,3.11,5.69,0,cargo tricycle
+gdino-base,full,P1,truck,50,23.32,15.95,35.3,0,truck
+gdino-base,full,P2.opus,CNG,245,26.25,21.84,30.78,0,compact green three-wheeled vehicle with enclosed cabin and rounded roof
+gdino-base,full,P2.opus,bicycle,62,13.61,6.87,23.94,0,slim two-wheeled pedal vehicle with thin frame and spoked wheels
+gdino-base,full,P2.opus,bus,72,35.0,26.49,44.96,0,very large long passenger vehicle with rows of side windows
+gdino-base,full,P2.opus,car,541,38.0,34.6,42.17,0,low four-wheeled passenger vehicle with smooth silver or white body
+gdino-base,full,P2.opus,covered van,40,1.82,0.58,5.29,0,medium four-wheeled vehicle with tall white closed cargo box
+gdino-base,full,P2.opus,leguna,23,0.27,0.16,0.52,0,small four-wheeled vehicle with roofed open rear passenger benches
+gdino-base,full,P2.opus,microbus,87,3.7,2.62,6.25,0,tall boxy enclosed passenger vehicle with large upright rear window
+gdino-base,full,P2.opus,motorcycle,335,13.25,11.06,15.87,0,two-wheeled motorised vehicle with thick tyres and red tail light
+gdino-base,full,P2.opus,person,822,31.92,29.4,34.72,0,upright human figure standing or walking on the street
+gdino-base,full,P2.opus,pickup,50,5.54,3.33,9.23,0,small blue four-wheeled vehicle with low open cargo bed
+gdino-base,full,P2.opus,rickshaw,636,24.47,21.47,28.03,0,three-wheeled pedal vehicle with colourful decorated rounded folding hood
+gdino-base,full,P2.opus,rickshaw van,129,1.35,0.93,2.17,0,flat bare wooden platform on three large thin spoked wheels
+gdino-base,full,P2.opus,truck,50,19.82,10.02,31.35,0,huge heavy vehicle with high yellow cabin and large cargo body
+gdino-base,full,P2.sonnet,CNG,245,12.57,9.37,16.3,0,small rounded green three-wheeled vehicle with front windscreen
+gdino-base,full,P2.sonnet,bicycle,62,6.0,2.75,12.0,0,thin two-wheeled frame with large spoked wheels and pedals
+gdino-base,full,P2.sonnet,bus,72,42.92,34.06,52.84,0,huge long colourful vehicle with many side passenger windows
+gdino-base,full,P2.sonnet,car,541,46.71,43.7,50.22,0,low sleek enclosed four-wheeled vehicle with sloping windows
+gdino-base,full,P2.sonnet,covered van,40,7.87,2.89,17.67,0,medium vehicle with tall closed white rectangular cargo box
+gdino-base,full,P2.sonnet,leguna,23,0.53,0.27,1.64,0,small vehicle with open-sided railed rear cabin for riders
+gdino-base,full,P2.sonnet,microbus,87,9.19,6.22,14.95,0,tall boxy enclosed four-wheeled vehicle with flat rear window
+gdino-base,full,P2.sonnet,motorcycle,335,23.01,20.38,25.97,0,narrow two-wheeled engine machine with rider seen from behind
+gdino-base,full,P2.sonnet,person,822,26.17,23.79,28.95,0,upright human figure with two legs walking or standing
+gdino-base,full,P2.sonnet,pickup,50,4.42,2.67,8.29,0,small blue four-wheeled vehicle with open slatted cargo bed
+gdino-base,full,P2.sonnet,rickshaw,636,21.58,18.81,24.91,0,pedal-driven three-wheeler with folding decorated hood over rear seat
+gdino-base,full,P2.sonnet,rickshaw van,129,1.69,1.17,2.6,0,bare flat wooden platform on three thin spoked wheels
+gdino-base,full,P2.sonnet,truck,50,5.01,1.43,10.55,0,large heavy vehicle with tall cab and big cargo body
+gdino-base,full,P3,CNG,245,4.32,3.35,5.65,0,"Small three-wheeled motorized taxi, typically yellow, carrying passengers"
+gdino-base,full,P3,bus,72,4.88,2.7,10.24,0,Large rectangular yellow coach carrying passengers
+gdino-base,full,P3,car,541,45.73,42.72,49.12,0,Medium-sized four-wheeled sedan carrying passengers
+gdino-base,full,P3,covered van,40,7.72,4.89,14.72,0,Large boxy cargo delivery truck
+gdino-base,full,P3,leguna,23,0.52,0.21,1.67,0,"Small boxy, four-wheel bus carries passengers"
+gdino-base,full,P3,microbus,87,4.67,2.73,8.78,0,"Compact van, four wheels, cabin, mostly red, carries passengers"
+gdino-base,full,P3,motorcycle,335,30.69,27.95,33.99,0,"Two-wheeled, metal body scooter, red, passenger"
+gdino-base,full,P3,pickup,50,0.39,0.22,0.73,0,Large boxy four-wheeled cargo carrier
+gdino-base,full,P3,rickshaw,636,12.22,10.56,14.65,0,Small open three-wheeled vehicle carries passengers
+gdino-base,full,P3,rickshaw van,129,2.17,1.57,3.16,0,Small three-wheeled open cargo vehicle
+gdino-base,full,P3,truck,50,0.2,0.11,0.37,0,Large boxy four-wheeled cargo carrier
+gdino-base,full,P4.opus,CNG,245,21.92,18.06,26.97,0,"CNG, compact green three-wheeled vehicle with enclosed cabin and rounded roof"
+gdino-base,full,P4.opus,bicycle,62,15.77,9.39,25.55,0,"bicycle, slim two-wheeled pedal vehicle with thin frame and spoked wheels"
+gdino-base,full,P4.opus,bus,72,43.86,35.17,53.92,0,"bus, very large long passenger vehicle with rows of side windows"
+gdino-base,full,P4.opus,car,541,49.91,46.47,53.62,0,"car, low four-wheeled passenger vehicle with smooth silver or white body"
+gdino-base,full,P4.opus,covered van,40,5.64,2.81,13.33,0,"covered van, medium four-wheeled vehicle with tall white closed cargo box"
+gdino-base,full,P4.opus,leguna,23,0.22,0.12,0.38,0,"leguna, small four-wheeled vehicle with roofed open rear passenger benches"
+gdino-base,full,P4.opus,microbus,87,9.02,5.49,14.9,0,"microbus, tall boxy enclosed passenger vehicle with large upright rear window"
+gdino-base,full,P4.opus,motorcycle,335,20.45,18.52,22.82,0,"motorcycle, two-wheeled motorised vehicle with thick tyres and red tail light"
+gdino-base,full,P4.opus,person,822,36.8,34.13,39.69,0,"person, upright human figure standing or walking on the street"
+gdino-base,full,P4.opus,pickup,50,9.16,5.87,14.21,0,"pickup truck, small blue four-wheeled vehicle with low open cargo bed"
+gdino-base,full,P4.opus,rickshaw,636,26.72,23.47,30.66,0,"rickshaw, three-wheeled pedal vehicle with colourful decorated rounded folding hood"
+gdino-base,full,P4.opus,rickshaw van,129,2.47,1.7,4.26,0,"rickshaw van, flat bare wooden platform on three large thin spoked wheels"
+gdino-base,full,P4.opus,truck,50,0.9,0.57,1.9,0,"truck, huge heavy vehicle with high yellow cabin and large cargo body"
+gdino-base,full,P4.sonnet,CNG,245,15.28,11.44,19.37,0,"CNG, small rounded green three-wheeled vehicle with front windscreen"
+gdino-base,full,P4.sonnet,bicycle,62,23.36,15.18,32.96,0,"bicycle, thin two-wheeled frame with large spoked wheels and pedals"
+gdino-base,full,P4.sonnet,bus,72,47.68,39.29,56.98,0,"bus, huge long colourful vehicle with many side passenger windows"
+gdino-base,full,P4.sonnet,car,541,54.24,51.16,57.6,0,"car, low sleek enclosed four-wheeled vehicle with sloping windows"
+gdino-base,full,P4.sonnet,covered van,40,6.31,3.23,13.55,0,"covered van, medium vehicle with tall closed white rectangular cargo box"
+gdino-base,full,P4.sonnet,leguna,23,0.4,0.24,0.8,0,"leguna, small vehicle with open-sided railed rear cabin for riders"
+gdino-base,full,P4.sonnet,microbus,87,5.95,3.46,10.62,0,"microbus, tall boxy enclosed four-wheeled vehicle with flat rear window"
+gdino-base,full,P4.sonnet,motorcycle,335,20.24,17.99,22.8,0,"motorcycle, narrow two-wheeled engine machine with rider seen from behind"
+gdino-base,full,P4.sonnet,person,822,26.67,24.28,29.29,0,"person, upright human figure with two legs walking or standing"
+gdino-base,full,P4.sonnet,pickup,50,3.8,2.45,6.03,0,"pickup truck, small blue four-wheeled vehicle with open slatted cargo bed"
+gdino-base,full,P4.sonnet,rickshaw,636,21.5,18.7,24.69,0,"rickshaw, pedal-driven three-wheeler with folding decorated hood over rear seat"
+gdino-base,full,P4.sonnet,rickshaw van,129,2.18,1.51,3.67,0,"rickshaw van, bare flat wooden platform on three thin spoked wheels"
+gdino-base,full,P4.sonnet,truck,50,0.39,0.28,0.57,0,"truck, large heavy vehicle with tall cab and big cargo body"
+gdino-base,full,P5,CNG,245,10.85,7.9,15.21,0,সিএনজি
+gdino-base,full,P5,bicycle,62,0.02,0.01,0.04,0,সাইকেল
+gdino-base,full,P5,bus,72,1.04,0.64,1.65,0,বাস
+gdino-base,full,P5,car,541,1.46,0.98,2.46,0,গাড়ি
+gdino-base,full,P5,covered van,40,0.39,0.16,0.99,0,কাভার্ড ভ্যান
+gdino-base,full,P5,leguna,23,0.08,0.04,0.2,0,লেগুনা
+gdino-base,full,P5,microbus,87,0.21,0.1,0.41,0,মাইক্রোবাস
+gdino-base,full,P5,motorcycle,335,0.9,0.62,1.59,0,মোটরসাইকেল
+gdino-base,full,P5,person,822,1.26,1.02,1.59,0,পথচারী
+gdino-base,full,P5,pickup,50,0.08,0.03,0.16,0,পিকআপ
+gdino-base,full,P5,rickshaw,636,0.71,0.55,0.91,0,রিকশা
+gdino-base,full,P5,rickshaw van,129,0.0,0.0,0.01,0,ভ্যান
+gdino-base,full,P5,truck,50,0.13,0.05,0.25,0,ট্রাক
+gdino-base,full,P6.0,CNG,245,10.08,8.32,13.05,0,CNG auto
+gdino-base,full,P6.0,bicycle,62,26.44,19.28,35.32,0,cycle
+gdino-base,full,P6.0,car,541,62.71,60.05,65.59,0,private car
+gdino-base,full,P6.0,covered van,40,15.86,9.07,27.14,0,covered van truck
+gdino-base,full,P6.0,leguna,23,0.0,0.0,0.01,0,human hauler
+gdino-base,full,P6.0,microbus,87,0.85,0.57,1.33,0,micro bus
+gdino-base,full,P6.0,motorcycle,335,44.98,41.89,48.06,0,motorbike
+gdino-base,full,P6.0,pickup,50,5.96,2.69,12.77,0,pickup van
+gdino-base,full,P6.0,rickshaw,636,0.01,0.0,0.02,0,riksha
+gdino-base,full,P6.0,rickshaw van,129,0.12,0.07,0.19,0,van gari
+gdino-base,full,P6.0,truck,50,0.5,0.28,0.75,0,lorry
+gdino-base,full,P6.1,CNG,245,5.38,4.22,7.03,0,baby taxi
+gdino-base,full,P6.1,leguna,23,0.16,0.0,1.1,0,tempo
+gdino-base,full,P6.1,microbus,87,1.2,0.88,1.78,0,hiace
+gdino-base,full,P6.1,motorcycle,335,22.52,19.31,26.37,0,bike
+gdino-base,full,P6.1,rickshaw van,129,0.6,0.43,0.86,0,pedal van
+gdino-base,single,C1,bicycle,62,0.35,0.24,0.56,0,wug
+gdino-base,single,C1,car,541,37.38,33.84,41.56,0,blicket
+gdino-base,single,C1,motorcycle,335,1.93,1.67,2.29,0,dax
+gdino-base,single,C1,person,822,4.22,3.64,4.98,0,fep
+gdino-base,single,P0,CNG,245,7.97,6.54,10.56,0,CNG
+gdino-base,single,P0,bicycle,62,15.03,9.71,23.12,0,bicycle
+gdino-base,single,P0,bus,72,45.08,36.48,53.53,0,bus
+gdino-base,single,P0,car,541,51.82,48.92,54.94,0,car
+gdino-base,single,P0,covered van,40,2.37,1.35,4.55,0,covered van
+gdino-base,single,P0,leguna,23,1.14,0.59,3.0,0,leguna
+gdino-base,single,P0,microbus,87,15.42,9.77,25.51,0,microbus
+gdino-base,single,P0,motorcycle,335,39.18,36.44,42.19,0,motorcycle
+gdino-base,single,P0,person,822,26.34,23.96,28.99,0,person
+gdino-base,single,P0,pickup,50,11.54,5.94,19.14,0,pickup truck
+gdino-base,single,P0,rickshaw,636,28.36,24.92,31.78,0,rickshaw
+gdino-base,single,P0,rickshaw van,129,1.62,1.24,2.2,0,rickshaw van
+gdino-base,single,P0,truck,50,23.18,14.82,35.13,0,truck
+gdino-base,single,P2.opus,CNG,245,15.81,12.77,20.79,0,compact green three-wheeled vehicle with enclosed cabin and rounded roof
+gdino-base,single,P2.opus,bicycle,62,0.51,0.3,0.98,0,slim two-wheeled pedal vehicle with thin frame and spoked wheels
+gdino-base,single,P2.opus,bus,72,5.32,3.44,9.4,0,very large long passenger vehicle with rows of side windows
+gdino-base,single,P2.opus,car,541,24.0,21.04,27.69,0,low four-wheeled passenger vehicle with smooth silver or white body
+gdino-base,single,P2.opus,covered van,40,2.07,1.14,4.12,0,medium four-wheeled vehicle with tall white closed cargo box
+gdino-base,single,P2.opus,leguna,23,1.46,0.7,3.3,0,small four-wheeled vehicle with roofed open rear passenger benches
+gdino-base,single,P2.opus,microbus,87,13.05,7.29,21.99,0,tall boxy enclosed passenger vehicle with large upright rear window
+gdino-base,single,P2.opus,motorcycle,335,2.11,1.7,2.73,0,two-wheeled motorised vehicle with thick tyres and red tail light
+gdino-base,single,P2.opus,person,822,19.42,17.48,21.62,0,upright human figure standing or walking on the street
+gdino-base,single,P2.opus,pickup,50,4.48,2.83,8.08,0,small blue four-wheeled vehicle with low open cargo bed
+gdino-base,single,P2.opus,rickshaw,636,11.03,9.28,13.78,0,three-wheeled pedal vehicle with colourful decorated rounded folding hood
+gdino-base,single,P2.opus,rickshaw van,129,2.04,1.25,3.8,0,flat bare wooden platform on three large thin spoked wheels
+gdino-base,single,P2.opus,truck,50,8.41,3.84,14.8,0,huge heavy vehicle with high yellow cabin and large cargo body
+gdino-base,single,P2.sonnet,CNG,245,15.37,12.64,19.55,0,small rounded green three-wheeled vehicle with front windscreen
+gdino-base,single,P2.sonnet,bicycle,62,1.16,0.57,2.92,0,thin two-wheeled frame with large spoked wheels and pedals
+gdino-base,single,P2.sonnet,bus,72,6.3,3.1,10.55,0,huge long colourful vehicle with many side passenger windows
+gdino-base,single,P2.sonnet,car,541,18.1,15.42,21.81,0,low sleek enclosed four-wheeled vehicle with sloping windows
+gdino-base,single,P2.sonnet,covered van,40,8.71,3.47,18.16,0,medium vehicle with tall closed white rectangular cargo box
+gdino-base,single,P2.sonnet,leguna,23,1.94,0.89,3.88,0,small vehicle with open-sided railed rear cabin for riders
+gdino-base,single,P2.sonnet,microbus,87,12.91,7.03,21.7,0,tall boxy enclosed four-wheeled vehicle with flat rear window
+gdino-base,single,P2.sonnet,motorcycle,335,6.23,5.1,7.88,0,narrow two-wheeled engine machine with rider seen from behind
+gdino-base,single,P2.sonnet,person,822,15.52,13.73,17.48,0,upright human figure with two legs walking or standing
+gdino-base,single,P2.sonnet,pickup,50,4.82,2.79,9.64,0,small blue four-wheeled vehicle with open slatted cargo bed
+gdino-base,single,P2.sonnet,rickshaw,636,19.44,16.78,22.61,0,pedal-driven three-wheeler with folding decorated hood over rear seat
+gdino-base,single,P2.sonnet,rickshaw van,129,2.45,1.55,4.26,0,bare flat wooden platform on three thin spoked wheels
+gdino-base,single,P2.sonnet,truck,50,5.3,2.69,11.22,0,large heavy vehicle with tall cab and big cargo body
+gdino-base,single,P5,CNG,245,11.01,8.01,15.37,0,সিএনজি
+gdino-base,single,P5,bicycle,62,0.08,0.05,0.13,0,সাইকেল
+gdino-base,single,P5,bus,72,3.99,1.41,7.78,0,বাস
+gdino-base,single,P5,car,541,5.3,4.36,6.89,0,গাড়ি
+gdino-base,single,P5,covered van,40,3.43,0.61,10.92,0,কাভার্ড ভ্যান
+gdino-base,single,P5,leguna,23,0.13,0.07,0.34,0,লেগুনা
+gdino-base,single,P5,microbus,87,1.08,0.51,2.05,0,মাইক্রোবাস
+gdino-base,single,P5,motorcycle,335,1.07,0.86,1.43,0,মোটরসাইকেল
+gdino-base,single,P5,person,822,4.18,3.63,4.99,0,পথচারী
+gdino-base,single,P5,pickup,50,0.12,0.07,0.23,0,পিকআপ
+gdino-base,single,P5,rickshaw,636,2.08,1.8,2.52,0,রিকশা
+gdino-base,single,P5,rickshaw van,129,0.12,0.08,0.18,0,ভ্যান
+gdino-base,single,P5,truck,50,0.54,0.34,0.93,0,ট্রাক
+gdino-tiny,full,C1,bicycle,62,0.02,0.01,0.05,0,wug
+gdino-tiny,full,C1,car,541,26.8,23.69,30.67,0,blicket
+gdino-tiny,full,C1,motorcycle,335,0.14,0.08,0.21,0,dax
+gdino-tiny,full,C1,person,822,2.08,1.68,2.62,0,fep
+gdino-tiny,full,P0,CNG,245,0.29,0.17,0.51,0,CNG
+gdino-tiny,full,P0,bicycle,62,30.14,22.78,38.35,0,bicycle
+gdino-tiny,full,P0,bus,72,38.55,29.47,47.6,0,bus
+gdino-tiny,full,P0,car,541,46.56,43.46,50.03,0,car
+gdino-tiny,full,P0,covered van,40,2.63,1.16,5.93,0,covered van
+gdino-tiny,full,P0,leguna,23,0.0,0.0,0.02,0,leguna
+gdino-tiny,full,P0,microbus,87,1.39,1.01,1.89,0,microbus
+gdino-tiny,full,P0,motorcycle,335,45.36,42.41,48.41,0,motorcycle
+gdino-tiny,full,P0,person,822,26.03,23.63,28.81,0,person
+gdino-tiny,full,P0,pickup,50,5.27,1.48,12.35,0,pickup truck
+gdino-tiny,full,P0,rickshaw,636,29.42,25.65,33.65,0,rickshaw
+gdino-tiny,full,P0,rickshaw van,129,3.3,2.34,4.68,0,rickshaw van
+gdino-tiny,full,P0,truck,50,19.54,11.94,31.83,0,truck
+gdino-tiny,full,P1,CNG,245,12.67,10.39,16.34,0,auto rickshaw
+gdino-tiny,full,P1,bicycle,62,29.46,22.0,38.25,0,bicycle
+gdino-tiny,full,P1,bus,72,41.83,32.47,50.94,0,bus
+gdino-tiny,full,P1,car,541,38.46,35.55,41.71,0,car
+gdino-tiny,full,P1,covered van,40,24.61,14.39,38.99,0,box truck
+gdino-tiny,full,P1,leguna,23,1.08,0.47,2.81,0,shared minibus
+gdino-tiny,full,P1,microbus,87,21.88,16.13,30.82,0,minivan
+gdino-tiny,full,P1,motorcycle,335,43.36,40.47,46.66,0,motorcycle
+gdino-tiny,full,P1,person,822,31.86,29.18,34.62,0,pedestrian
+gdino-tiny,full,P1,pickup,50,2.27,1.27,4.51,0,pickup truck
+gdino-tiny,full,P1,rickshaw,636,21.89,19.01,25.22,0,cycle rickshaw
+gdino-tiny,full,P1,rickshaw van,129,3.85,2.8,5.73,0,cargo tricycle
+gdino-tiny,full,P1,truck,50,20.32,11.09,32.16,0,truck
+gdino-tiny,full,P2.opus,CNG,245,9.93,8.08,12.57,0,compact green three-wheeled vehicle with enclosed cabin and rounded roof
+gdino-tiny,full,P2.opus,bicycle,62,4.68,1.52,9.64,0,slim two-wheeled pedal vehicle with thin frame and spoked wheels
+gdino-tiny,full,P2.opus,bus,72,29.35,21.32,38.13,0,very large long passenger vehicle with rows of side windows
+gdino-tiny,full,P2.opus,car,541,32.6,29.55,36.65,0,low four-wheeled passenger vehicle with smooth silver or white body
+gdino-tiny,full,P2.opus,covered van,40,1.83,0.87,4.63,0,medium four-wheeled vehicle with tall white closed cargo box
+gdino-tiny,full,P2.opus,leguna,23,0.19,0.1,0.38,0,small four-wheeled vehicle with roofed open rear passenger benches
+gdino-tiny,full,P2.opus,microbus,87,6.72,3.38,10.39,0,tall boxy enclosed passenger vehicle with large upright rear window
+gdino-tiny,full,P2.opus,motorcycle,335,8.29,6.97,10.46,0,two-wheeled motorised vehicle with thick tyres and red tail light
+gdino-tiny,full,P2.opus,person,822,30.71,28.17,33.51,0,upright human figure standing or walking on the street
+gdino-tiny,full,P2.opus,pickup,50,4.89,2.98,9.23,0,small blue four-wheeled vehicle with low open cargo bed
+gdino-tiny,full,P2.opus,rickshaw,636,21.94,18.82,25.32,0,three-wheeled pedal vehicle with colourful decorated rounded folding hood
+gdino-tiny,full,P2.opus,rickshaw van,129,0.35,0.23,0.57,0,flat bare wooden platform on three large thin spoked wheels
+gdino-tiny,full,P2.opus,truck,50,19.66,10.1,30.77,0,huge heavy vehicle with high yellow cabin and large cargo body
+gdino-tiny,full,P2.sonnet,CNG,245,10.85,8.12,14.26,0,small rounded green three-wheeled vehicle with front windscreen
+gdino-tiny,full,P2.sonnet,bicycle,62,12.4,6.23,20.16,0,thin two-wheeled frame with large spoked wheels and pedals
+gdino-tiny,full,P2.sonnet,bus,72,40.32,32.06,49.77,0,huge long colourful vehicle with many side passenger windows
+gdino-tiny,full,P2.sonnet,car,541,29.1,26.25,32.63,0,low sleek enclosed four-wheeled vehicle with sloping windows
+gdino-tiny,full,P2.sonnet,covered van,40,2.4,1.16,5.53,0,medium vehicle with tall closed white rectangular cargo box
+gdino-tiny,full,P2.sonnet,leguna,23,0.45,0.25,1.08,0,small vehicle with open-sided railed rear cabin for riders
+gdino-tiny,full,P2.sonnet,microbus,87,11.81,7.69,18.24,0,tall boxy enclosed four-wheeled vehicle with flat rear window
+gdino-tiny,full,P2.sonnet,motorcycle,335,5.39,4.54,6.75,0,narrow two-wheeled engine machine with rider seen from behind
+gdino-tiny,full,P2.sonnet,person,822,23.68,21.25,26.17,0,upright human figure with two legs walking or standing
+gdino-tiny,full,P2.sonnet,pickup,50,4.8,3.03,9.85,0,small blue four-wheeled vehicle with open slatted cargo bed
+gdino-tiny,full,P2.sonnet,rickshaw,636,18.55,16.34,21.67,0,pedal-driven three-wheeler with folding decorated hood over rear seat
+gdino-tiny,full,P2.sonnet,rickshaw van,129,0.47,0.32,0.73,0,bare flat wooden platform on three thin spoked wheels
+gdino-tiny,full,P2.sonnet,truck,50,2.28,1.58,3.52,0,large heavy vehicle with tall cab and big cargo body
+gdino-tiny,full,P3,CNG,245,3.25,2.7,4.22,0,"Small three-wheeled motorized taxi, typically yellow, carrying passengers"
+gdino-tiny,full,P3,bus,72,1.79,0.9,3.86,0,Large rectangular yellow coach carrying passengers
+gdino-tiny,full,P3,car,541,54.95,52.15,58.02,0,Medium-sized four-wheeled sedan carrying passengers
+gdino-tiny,full,P3,covered van,40,14.84,9.22,25.35,0,Large boxy cargo delivery truck
+gdino-tiny,full,P3,leguna,23,1.25,0.68,2.88,0,"Small boxy, four-wheel bus carries passengers"
+gdino-tiny,full,P3,microbus,87,16.94,10.78,24.37,0,"Compact van, four wheels, cabin, mostly red, carries passengers"
+gdino-tiny,full,P3,motorcycle,335,28.17,25.3,31.72,0,"Two-wheeled, metal body scooter, red, passenger"
+gdino-tiny,full,P3,pickup,50,0.67,0.39,1.29,0,Large boxy four-wheeled cargo carrier
+gdino-tiny,full,P3,rickshaw,636,14.96,12.61,17.61,0,Small open three-wheeled vehicle carries passengers
+gdino-tiny,full,P3,rickshaw van,129,2.28,1.59,3.7,0,Small three-wheeled open cargo vehicle
+gdino-tiny,full,P3,truck,50,0.36,0.23,0.69,0,Large boxy four-wheeled cargo carrier
+gdino-tiny,full,P4.opus,CNG,245,10.4,8.47,13.91,0,"CNG, compact green three-wheeled vehicle with enclosed cabin and rounded roof"
+gdino-tiny,full,P4.opus,bicycle,62,8.83,4.27,16.78,0,"bicycle, slim two-wheeled pedal vehicle with thin frame and spoked wheels"
+gdino-tiny,full,P4.opus,bus,72,43.44,35.75,51.73,0,"bus, very large long passenger vehicle with rows of side windows"
+gdino-tiny,full,P4.opus,car,541,53.61,50.68,56.93,0,"car, low four-wheeled passenger vehicle with smooth silver or white body"
+gdino-tiny,full,P4.opus,covered van,40,3.31,2.29,6.03,0,"covered van, medium four-wheeled vehicle with tall white closed cargo box"
+gdino-tiny,full,P4.opus,leguna,23,0.1,0.04,0.2,0,"leguna, small four-wheeled vehicle with roofed open rear passenger benches"
+gdino-tiny,full,P4.opus,microbus,87,7.11,4.0,12.36,0,"microbus, tall boxy enclosed passenger vehicle with large upright rear window"
+gdino-tiny,full,P4.opus,motorcycle,335,18.14,16.23,20.53,0,"motorcycle, two-wheeled motorised vehicle with thick tyres and red tail light"
+gdino-tiny,full,P4.opus,person,822,33.13,30.69,36.12,0,"person, upright human figure standing or walking on the street"
+gdino-tiny,full,P4.opus,pickup,50,2.19,1.39,3.82,0,"pickup truck, small blue four-wheeled vehicle with low open cargo bed"
+gdino-tiny,full,P4.opus,rickshaw,636,16.85,14.33,19.92,0,"rickshaw, three-wheeled pedal vehicle with colourful decorated rounded folding hood"
+gdino-tiny,full,P4.opus,rickshaw van,129,0.54,0.3,1.2,0,"rickshaw van, flat bare wooden platform on three large thin spoked wheels"
+gdino-tiny,full,P4.opus,truck,50,1.96,1.36,3.01,0,"truck, huge heavy vehicle with high yellow cabin and large cargo body"
+gdino-tiny,full,P4.sonnet,CNG,245,11.07,8.57,14.64,0,"CNG, small rounded green three-wheeled vehicle with front windscreen"
+gdino-tiny,full,P4.sonnet,bicycle,62,18.32,10.79,27.66,0,"bicycle, thin two-wheeled frame with large spoked wheels and pedals"
+gdino-tiny,full,P4.sonnet,bus,72,44.3,36.07,52.93,0,"bus, huge long colourful vehicle with many side passenger windows"
+gdino-tiny,full,P4.sonnet,car,541,45.22,42.2,48.87,0,"car, low sleek enclosed four-wheeled vehicle with sloping windows"
+gdino-tiny,full,P4.sonnet,covered van,40,4.99,2.75,9.68,0,"covered van, medium vehicle with tall closed white rectangular cargo box"
+gdino-tiny,full,P4.sonnet,leguna,23,0.45,0.26,0.83,0,"leguna, small vehicle with open-sided railed rear cabin for riders"
+gdino-tiny,full,P4.sonnet,microbus,87,7.24,3.84,14.13,0,"microbus, tall boxy enclosed four-wheeled vehicle with flat rear window"
+gdino-tiny,full,P4.sonnet,motorcycle,335,10.91,9.12,13.02,0,"motorcycle, narrow two-wheeled engine machine with rider seen from behind"
+gdino-tiny,full,P4.sonnet,person,822,22.64,20.37,25.31,0,"person, upright human figure with two legs walking or standing"
+gdino-tiny,full,P4.sonnet,pickup,50,2.69,1.7,4.72,0,"pickup truck, small blue four-wheeled vehicle with open slatted cargo bed"
+gdino-tiny,full,P4.sonnet,rickshaw,636,10.7,9.02,13.08,0,"rickshaw, pedal-driven three-wheeler with folding decorated hood over rear seat"
+gdino-tiny,full,P4.sonnet,rickshaw van,129,0.66,0.41,1.32,0,"rickshaw van, bare flat wooden platform on three thin spoked wheels"
+gdino-tiny,full,P4.sonnet,truck,50,0.5,0.36,0.74,0,"truck, large heavy vehicle with tall cab and big cargo body"
+gdino-tiny,full,P5,CNG,245,1.7,1.35,2.28,0,সিএনজি
+gdino-tiny,full,P5,bicycle,62,0.07,0.04,0.13,0,সাইকেল
+gdino-tiny,full,P5,bus,72,0.02,0.0,0.08,0,বাস
+gdino-tiny,full,P5,car,541,0.05,0.02,0.09,0,গাড়ি
+gdino-tiny,full,P5,covered van,40,0.05,0.02,0.12,0,কাভার্ড ভ্যান
+gdino-tiny,full,P5,leguna,23,0.0,0.0,0.02,0,লেগুনা
+gdino-tiny,full,P5,microbus,87,0.08,0.03,0.15,0,মাইক্রোবাস
+gdino-tiny,full,P5,motorcycle,335,1.01,0.83,1.38,0,মোটরসাইকেল
+gdino-tiny,full,P5,person,822,2.62,2.14,3.17,0,পথচারী
+gdino-tiny,full,P5,pickup,50,0.01,0.0,0.02,0,পিকআপ
+gdino-tiny,full,P5,rickshaw,636,0.45,0.35,0.63,0,রিকশা
+gdino-tiny,full,P5,rickshaw van,129,0.0,0.0,0.0,0,ভ্যান
+gdino-tiny,full,P5,truck,50,0.0,0.0,0.0,0,ট্রাক
+gdino-tiny,full,P6.0,CNG,245,4.18,2.99,5.4,0,CNG auto
+gdino-tiny,full,P6.0,bicycle,62,31.18,23.54,39.84,0,cycle
+gdino-tiny,full,P6.0,car,541,57.1,54.21,60.31,0,private car
+gdino-tiny,full,P6.0,covered van,40,22.55,13.66,36.37,0,covered van truck
+gdino-tiny,full,P6.0,leguna,23,0.01,0.0,0.03,0,human hauler
+gdino-tiny,full,P6.0,microbus,87,1.26,0.8,2.15,0,micro bus
+gdino-tiny,full,P6.0,motorcycle,335,41.42,38.49,44.5,0,motorbike
+gdino-tiny,full,P6.0,pickup,50,0.58,0.38,1.05,0,pickup van
+gdino-tiny,full,P6.0,rickshaw,636,0.05,0.03,0.1,0,riksha
+gdino-tiny,full,P6.0,rickshaw van,129,0.2,0.12,0.32,0,van gari
+gdino-tiny,full,P6.0,truck,50,1.39,0.86,2.26,0,lorry
+gdino-tiny,full,P6.1,CNG,245,7.75,6.22,9.71,0,baby taxi
+gdino-tiny,full,P6.1,leguna,23,0.02,0.0,0.16,0,tempo
+gdino-tiny,full,P6.1,microbus,87,0.01,0.0,0.02,0,hiace
+gdino-tiny,full,P6.1,motorcycle,335,17.51,15.0,20.76,0,bike
+gdino-tiny,full,P6.1,rickshaw van,129,0.33,0.22,0.54,0,pedal van
+gdino-tiny,single,C1,bicycle,62,0.28,0.18,0.43,0,wug
+gdino-tiny,single,C1,car,541,21.32,18.8,24.76,0,blicket
+gdino-tiny,single,C1,motorcycle,335,1.77,1.52,2.12,0,dax
+gdino-tiny,single,C1,person,822,3.47,3.03,3.98,0,fep
+gdino-tiny,single,P0,CNG,245,12.18,9.6,16.64,0,CNG
+gdino-tiny,single,P0,bicycle,62,21.13,14.79,29.17,0,bicycle
+gdino-tiny,single,P0,bus,72,46.76,37.65,56.08,0,bus
+gdino-tiny,single,P0,car,541,54.76,51.88,58.03,0,car
+gdino-tiny,single,P0,covered van,40,2.85,1.77,5.23,0,covered van
+gdino-tiny,single,P0,leguna,23,0.99,0.55,2.2,0,leguna
+gdino-tiny,single,P0,microbus,87,14.38,8.51,22.8,0,microbus
+gdino-tiny,single,P0,motorcycle,335,37.86,35.11,41.07,0,motorcycle
+gdino-tiny,single,P0,person,822,26.42,24.0,29.3,0,person
+gdino-tiny,single,P0,pickup,50,16.45,9.32,27.5,0,pickup truck
+gdino-tiny,single,P0,rickshaw,636,31.46,27.62,35.36,0,rickshaw
+gdino-tiny,single,P0,rickshaw van,129,1.96,1.48,2.67,0,rickshaw van
+gdino-tiny,single,P0,truck,50,25.39,16.08,38.48,0,truck
+gdino-tiny,single,P2.opus,CNG,245,10.41,8.15,13.78,0,compact green three-wheeled vehicle with enclosed cabin and rounded roof
+gdino-tiny,single,P2.opus,bicycle,62,0.27,0.16,0.64,0,slim two-wheeled pedal vehicle with thin frame and spoked wheels
+gdino-tiny,single,P2.opus,bus,72,3.44,2.3,6.03,0,very large long passenger vehicle with rows of side windows
+gdino-tiny,single,P2.opus,car,541,14.85,12.45,18.02,0,low four-wheeled passenger vehicle with smooth silver or white body
+gdino-tiny,single,P2.opus,covered van,40,1.84,1.06,3.07,0,medium four-wheeled vehicle with tall white closed cargo box
+gdino-tiny,single,P2.opus,leguna,23,2.09,0.8,5.04,0,small four-wheeled vehicle with roofed open rear passenger benches
+gdino-tiny,single,P2.opus,microbus,87,10.02,5.31,17.64,0,tall boxy enclosed passenger vehicle with large upright rear window
+gdino-tiny,single,P2.opus,motorcycle,335,0.82,0.68,1.09,0,two-wheeled motorised vehicle with thick tyres and red tail light
+gdino-tiny,single,P2.opus,person,822,11.67,10.08,13.44,0,upright human figure standing or walking on the street
+gdino-tiny,single,P2.opus,pickup,50,3.73,2.35,7.04,0,small blue four-wheeled vehicle with low open cargo bed
+gdino-tiny,single,P2.opus,rickshaw,636,10.75,8.85,13.25,0,three-wheeled pedal vehicle with colourful decorated rounded folding hood
+gdino-tiny,single,P2.opus,rickshaw van,129,0.48,0.34,0.74,0,flat bare wooden platform on three large thin spoked wheels
+gdino-tiny,single,P2.opus,truck,50,4.85,3.08,8.35,0,huge heavy vehicle with high yellow cabin and large cargo body
+gdino-tiny,single,P2.sonnet,CNG,245,13.55,11.25,16.63,0,small rounded green three-wheeled vehicle with front windscreen
+gdino-tiny,single,P2.sonnet,bicycle,62,1.4,0.56,4.27,0,thin two-wheeled frame with large spoked wheels and pedals
+gdino-tiny,single,P2.sonnet,bus,72,2.81,1.69,5.26,0,huge long colourful vehicle with many side passenger windows
+gdino-tiny,single,P2.sonnet,car,541,9.47,7.69,12.11,0,low sleek enclosed four-wheeled vehicle with sloping windows
+gdino-tiny,single,P2.sonnet,covered van,40,2.19,1.23,3.76,0,medium vehicle with tall closed white rectangular cargo box
+gdino-tiny,single,P2.sonnet,leguna,23,2.35,1.0,4.81,0,small vehicle with open-sided railed rear cabin for riders
+gdino-tiny,single,P2.sonnet,microbus,87,10.58,5.66,19.5,0,tall boxy enclosed four-wheeled vehicle with flat rear window
+gdino-tiny,single,P2.sonnet,motorcycle,335,4.68,3.9,5.97,0,narrow two-wheeled engine machine with rider seen from behind
+gdino-tiny,single,P2.sonnet,person,822,10.69,9.08,12.55,0,upright human figure with two legs walking or standing
+gdino-tiny,single,P2.sonnet,pickup,50,3.47,2.1,6.53,0,small blue four-wheeled vehicle with open slatted cargo bed
+gdino-tiny,single,P2.sonnet,rickshaw,636,14.8,12.71,17.71,0,pedal-driven three-wheeler with folding decorated hood over rear seat
+gdino-tiny,single,P2.sonnet,rickshaw van,129,0.5,0.35,0.83,0,bare flat wooden platform on three thin spoked wheels
+gdino-tiny,single,P2.sonnet,truck,50,3.02,1.87,5.15,0,large heavy vehicle with tall cab and big cargo body
+gdino-tiny,single,P5,CNG,245,1.77,1.46,2.34,0,সিএনজি
+gdino-tiny,single,P5,bicycle,62,0.1,0.06,0.21,0,সাইকেল
+gdino-tiny,single,P5,bus,72,1.1,0.78,1.7,0,বাস
+gdino-tiny,single,P5,car,541,4.13,3.49,5.02,0,গাড়ি
+gdino-tiny,single,P5,covered van,40,0.57,0.3,1.26,0,কাভার্ড ভ্যান
+gdino-tiny,single,P5,leguna,23,0.08,0.05,0.17,0,লেগুনা
+gdino-tiny,single,P5,microbus,87,0.78,0.4,1.44,0,মাইক্রোবাস
+gdino-tiny,single,P5,motorcycle,335,1.44,1.18,1.96,0,মোটরসাইকেল
+gdino-tiny,single,P5,person,822,14.74,12.69,16.77,0,পথচারী
+gdino-tiny,single,P5,pickup,50,0.08,0.05,0.12,0,পিকআপ
+gdino-tiny,single,P5,rickshaw,636,1.77,1.56,2.12,0,রিকশা
+gdino-tiny,single,P5,rickshaw van,129,0.05,0.03,0.08,0,ভ্যান
+gdino-tiny,single,P5,truck,50,0.53,0.34,0.79,0,ট্রাক
+owlv2,full,C1,bicycle,62,0.0,0.0,0.0,0,wug
+owlv2,full,C1,car,541,0.0,0.0,0.0,0,blicket
+owlv2,full,C1,motorcycle,335,0.0,0.0,0.0,0,dax
+owlv2,full,C1,person,822,0.13,0.08,0.21,0,fep
+owlv2,full,P0,CNG,245,5.67,3.48,8.67,0,CNG
+owlv2,full,P0,bicycle,62,19.23,13.51,26.97,0,bicycle
+owlv2,full,P0,bus,72,40.45,32.3,49.39,0,bus
+owlv2,full,P0,car,541,42.42,39.75,45.86,0,car
+owlv2,full,P0,covered van,40,0.1,0.0,0.67,0,covered van
+owlv2,full,P0,leguna,23,0.0,0.0,0.0,0,leguna
+owlv2,full,P0,microbus,87,6.8,2.62,11.99,0,microbus
+owlv2,full,P0,motorcycle,335,36.28,33.28,39.53,0,motorcycle
+owlv2,full,P0,person,822,15.29,13.72,17.27,0,person
+owlv2,full,P0,pickup,50,6.44,1.62,12.16,0,pickup truck
+owlv2,full,P0,rickshaw,636,20.25,17.26,23.61,0,rickshaw
+owlv2,full,P0,rickshaw van,129,0.02,0.01,0.06,0,rickshaw van
+owlv2,full,P0,truck,50,41.81,29.87,53.56,0,truck
+owlv2,full,P1,CNG,245,31.29,26.25,36.62,0,auto rickshaw
+owlv2,full,P1,bicycle,62,19.09,13.34,26.87,0,bicycle
+owlv2,full,P1,bus,72,38.83,30.4,47.81,0,bus
+owlv2,full,P1,car,541,38.72,36.05,42.18,0,car
+owlv2,full,P1,covered van,40,3.53,0.19,9.76,0,box truck
+owlv2,full,P1,leguna,23,1.73,0.09,8.84,0,shared minibus
+owlv2,full,P1,microbus,87,44.73,36.33,53.93,0,minivan
+owlv2,full,P1,motorcycle,335,36.13,33.19,39.33,0,motorcycle
+owlv2,full,P1,person,822,18.88,16.99,21.1,0,pedestrian
+owlv2,full,P1,pickup,50,6.3,1.32,12.0,0,pickup truck
+owlv2,full,P1,rickshaw,636,20.52,17.76,23.45,0,cycle rickshaw
+owlv2,full,P1,rickshaw van,129,0.03,0.0,0.23,0,cargo tricycle
+owlv2,full,P1,truck,50,42.25,30.17,54.31,0,truck
+owlv2,full,P2.opus,CNG,245,4.71,2.47,7.86,0,compact green three-wheeled vehicle with enclosed cabin and rounded roof
+owlv2,full,P2.opus,bicycle,62,2.64,0.89,5.47,0,slim two-wheeled pedal vehicle with thin frame and spoked wheels
+owlv2,full,P2.opus,bus,72,4.86,3.31,8.65,0,very large long passenger vehicle with rows of side windows
+owlv2,full,P2.opus,car,541,19.7,17.93,21.9,0,low four-wheeled passenger vehicle with smooth silver or white body
+owlv2,full,P2.opus,covered van,40,14.93,9.26,22.03,0,medium four-wheeled vehicle with tall white closed cargo box
+owlv2,full,P2.opus,leguna,23,0.08,0.0,0.41,0,small four-wheeled vehicle with roofed open rear passenger benches
+owlv2,full,P2.opus,microbus,87,1.06,0.74,1.6,0,tall boxy enclosed passenger vehicle with large upright rear window
+owlv2,full,P2.opus,motorcycle,335,1.38,1.11,1.75,0,two-wheeled motorised vehicle with thick tyres and red tail light
+owlv2,full,P2.opus,person,822,18.13,16.4,20.25,0,upright human figure standing or walking on the street
+owlv2,full,P2.opus,pickup,50,6.68,3.03,13.63,0,small blue four-wheeled vehicle with low open cargo bed
+owlv2,full,P2.opus,rickshaw,636,4.7,3.8,6.03,0,three-wheeled pedal vehicle with colourful decorated rounded folding hood
+owlv2,full,P2.opus,rickshaw van,129,0.39,0.25,0.66,0,flat bare wooden platform on three large thin spoked wheels
+owlv2,full,P2.opus,truck,50,28.06,17.19,39.04,0,huge heavy vehicle with high yellow cabin and large cargo body
+owlv2,full,P2.sonnet,CNG,245,10.06,6.73,14.03,0,small rounded green three-wheeled vehicle with front windscreen
+owlv2,full,P2.sonnet,bicycle,62,3.18,1.61,7.39,0,thin two-wheeled frame with large spoked wheels and pedals
+owlv2,full,P2.sonnet,bus,72,2.73,1.7,5.14,0,huge long colourful vehicle with many side passenger windows
+owlv2,full,P2.sonnet,car,541,5.11,4.23,6.3,0,low sleek enclosed four-wheeled vehicle with sloping windows
+owlv2,full,P2.sonnet,covered van,40,7.66,2.9,12.88,0,medium vehicle with tall closed white rectangular cargo box
+owlv2,full,P2.sonnet,leguna,23,0.79,0.3,2.5,0,small vehicle with open-sided railed rear cabin for riders
+owlv2,full,P2.sonnet,microbus,87,3.19,1.78,5.44,0,tall boxy enclosed four-wheeled vehicle with flat rear window
+owlv2,full,P2.sonnet,motorcycle,335,21.37,18.93,24.45,0,narrow two-wheeled engine machine with rider seen from behind
+owlv2,full,P2.sonnet,person,822,12.92,11.68,14.68,0,upright human figure with two legs walking or standing
+owlv2,full,P2.sonnet,pickup,50,0.4,0.03,1.78,0,small blue four-wheeled vehicle with open slatted cargo bed
+owlv2,full,P2.sonnet,rickshaw,636,0.24,0.09,0.72,0,pedal-driven three-wheeler with folding decorated hood over rear seat
+owlv2,full,P2.sonnet,rickshaw van,129,0.19,0.11,0.33,0,bare flat wooden platform on three thin spoked wheels
+owlv2,full,P2.sonnet,truck,50,33.59,20.85,47.0,0,large heavy vehicle with tall cab and big cargo body
+owlv2,full,P3,CNG,245,1.56,0.48,3.19,0,"Small three-wheeled motorized taxi, typically yellow, carrying passengers"
+owlv2,full,P3,bus,72,4.47,0.75,10.03,0,Large rectangular yellow coach carrying passengers
+owlv2,full,P3,car,541,20.76,19.21,22.82,0,Medium-sized four-wheeled sedan carrying passengers
+owlv2,full,P3,covered van,40,2.42,0.35,6.98,0,Large boxy cargo delivery truck
+owlv2,full,P3,leguna,23,2.61,0.04,12.93,0,"Small boxy, four-wheel bus carries passengers"
+owlv2,full,P3,microbus,87,0.02,0.0,0.15,0,"Compact van, four wheels, cabin, mostly red, carries passengers"
+owlv2,full,P3,motorcycle,335,19.34,16.56,22.43,0,"Two-wheeled, metal body scooter, red, passenger"
+owlv2,full,P3,pickup,50,0.02,0.0,0.13,0,Large boxy four-wheeled cargo carrier
+owlv2,full,P3,rickshaw,636,18.03,15.5,20.83,0,Small open three-wheeled vehicle carries passengers
+owlv2,full,P3,rickshaw van,129,0.01,0.0,0.04,0,Small three-wheeled open cargo vehicle
+owlv2,full,P3,truck,50,0.0,0.0,0.0,0,Large boxy four-wheeled cargo carrier
+owlv2,full,P4.opus,CNG,245,29.04,24.05,34.18,1,"CNG, compact green three-wheeled vehicle with enclosed cabin and rounded roof"
+owlv2,full,P4.opus,bicycle,62,4.11,2.19,8.2,1,"bicycle, slim two-wheeled pedal vehicle with thin frame and spoked wheels"
+owlv2,full,P4.opus,bus,72,5.76,3.89,9.73,0,"bus, very large long passenger vehicle with rows of side windows"
+owlv2,full,P4.opus,car,541,34.38,31.72,37.88,1,"car, low four-wheeled passenger vehicle with smooth silver or white body"
+owlv2,full,P4.opus,covered van,40,23.12,12.55,35.88,1,"covered van, medium four-wheeled vehicle with tall white closed cargo box"
+owlv2,full,P4.opus,leguna,23,0.47,0.14,2.15,1,"leguna, small four-wheeled vehicle with roofed open rear passenger benches"
+owlv2,full,P4.opus,microbus,87,0.73,0.47,1.19,0,"microbus, tall boxy enclosed passenger vehicle with large upright rear window"
+owlv2,full,P4.opus,motorcycle,335,21.17,18.72,24.29,1,"motorcycle, two-wheeled motorised vehicle with thick tyres and red tail light"
+owlv2,full,P4.opus,person,822,15.21,13.63,17.15,0,"person, upright human figure standing or walking on the street"
+owlv2,full,P4.opus,pickup,50,23.14,14.12,34.45,1,"pickup truck, small blue four-wheeled vehicle with low open cargo bed"
+owlv2,full,P4.opus,rickshaw,636,27.34,24.57,30.95,1,"rickshaw, three-wheeled pedal vehicle with colourful decorated rounded folding hood"
+owlv2,full,P4.opus,rickshaw van,129,10.37,7.82,15.02,1,"rickshaw van, flat bare wooden platform on three large thin spoked wheels"
+owlv2,full,P4.opus,truck,50,17.5,9.57,25.59,0,"truck, huge heavy vehicle with high yellow cabin and large cargo body"
+owlv2,full,P4.sonnet,CNG,245,22.96,18.35,27.73,0,"CNG, small rounded green three-wheeled vehicle with front windscreen"
+owlv2,full,P4.sonnet,bicycle,62,8.37,4.61,14.06,1,"bicycle, thin two-wheeled frame with large spoked wheels and pedals"
+owlv2,full,P4.sonnet,bus,72,3.05,2.2,4.95,0,"bus, huge long colourful vehicle with many side passenger windows"
+owlv2,full,P4.sonnet,car,541,17.67,16.31,19.78,0,"car, low sleek enclosed four-wheeled vehicle with sloping windows"
+owlv2,full,P4.sonnet,covered van,40,11.38,5.87,18.53,0,"covered van, medium vehicle with tall closed white rectangular cargo box"
+owlv2,full,P4.sonnet,leguna,23,0.25,0.03,0.82,1,"leguna, small vehicle with open-sided railed rear cabin for riders"
+owlv2,full,P4.sonnet,microbus,87,1.75,0.81,3.98,1,"microbus, tall boxy enclosed four-wheeled vehicle with flat rear window"
+owlv2,full,P4.sonnet,motorcycle,335,27.46,25.1,30.32,0,"motorcycle, narrow two-wheeled engine machine with rider seen from behind"
+owlv2,full,P4.sonnet,person,822,18.56,16.93,20.85,0,"person, upright human figure with two legs walking or standing"
+owlv2,full,P4.sonnet,pickup,50,15.89,8.02,24.44,1,"pickup truck, small blue four-wheeled vehicle with open slatted cargo bed"
+owlv2,full,P4.sonnet,rickshaw,636,25.0,22.29,28.35,1,"rickshaw, pedal-driven three-wheeler with folding decorated hood over rear seat"
+owlv2,full,P4.sonnet,rickshaw van,129,12.36,9.25,17.11,0,"rickshaw van, bare flat wooden platform on three thin spoked wheels"
+owlv2,full,P4.sonnet,truck,50,40.76,27.09,53.22,0,"truck, large heavy vehicle with tall cab and big cargo body"
+owlv2,full,P5,CNG,245,0.0,0.0,0.0,0,সিএনজি
+owlv2,full,P5,bicycle,62,0.05,0.0,0.26,0,সাইকেল
+owlv2,full,P5,bus,72,0.17,0.12,0.24,0,বাস
+owlv2,full,P5,car,541,0.0,0.0,0.0,0,গাড়ি
+owlv2,full,P5,covered van,40,0.0,0.0,0.02,1,কাভার্ড ভ্যান
+owlv2,full,P5,leguna,23,0.0,0.0,0.01,0,লেগুনা
+owlv2,full,P5,microbus,87,0.01,0.0,0.02,1,মাইক্রোবাস
+owlv2,full,P5,motorcycle,335,0.0,0.0,0.0,1,মোটরসাইকেল
+owlv2,full,P5,person,822,0.78,0.48,1.31,0,পথচারী
+owlv2,full,P5,pickup,50,0.0,0.0,0.0,0,পিকআপ
+owlv2,full,P5,rickshaw,636,0.07,0.0,0.26,0,রিকশা
+owlv2,full,P5,rickshaw van,129,0.0,0.0,0.0,0,ভ্যান
+owlv2,full,P5,truck,50,0.1,0.05,0.17,0,ট্রাক
+owlv2,full,P6.0,CNG,245,0.04,0.0,0.24,0,CNG auto
+owlv2,full,P6.0,bicycle,62,14.13,9.8,21.55,0,cycle
+owlv2,full,P6.0,car,541,32.87,30.35,36.8,0,private car
+owlv2,full,P6.0,covered van,40,0.01,0.0,0.13,0,covered van truck
+owlv2,full,P6.0,leguna,23,0.0,0.0,0.02,0,human hauler
+owlv2,full,P6.0,microbus,87,0.0,0.0,0.0,0,micro bus
+owlv2,full,P6.0,motorcycle,335,35.89,32.83,39.15,0,motorbike
+owlv2,full,P6.0,pickup,50,0.89,0.05,3.11,0,pickup van
+owlv2,full,P6.0,rickshaw,636,18.28,15.38,21.46,0,riksha
+owlv2,full,P6.0,rickshaw van,129,0.01,0.01,0.03,0,van gari
+owlv2,full,P6.0,truck,50,43.48,30.93,55.54,0,lorry
+owlv2,full,P6.1,CNG,245,0.58,0.0,1.98,0,baby taxi
+owlv2,full,P6.1,leguna,23,0.0,0.0,0.02,0,tempo
+owlv2,full,P6.1,microbus,87,28.91,20.56,38.13,0,hiace
+owlv2,full,P6.1,motorcycle,335,12.74,11.07,15.21,0,bike
+owlv2,full,P6.1,rickshaw van,129,0.0,0.0,0.0,0,pedal van
+owlv2,full,P7.k1.s0,CNG,245,0.0,0.0,0.0,0,1 exemplar(s)
+owlv2,full,P7.k1.s0,bicycle,62,23.54,16.92,32.11,0,1 exemplar(s)
+owlv2,full,P7.k1.s0,bus,72,23.04,15.64,30.74,0,1 exemplar(s)
+owlv2,full,P7.k1.s0,car,541,0.0,0.0,0.01,0,1 exemplar(s)
+owlv2,full,P7.k1.s0,covered van,40,26.62,16.95,40.51,0,1 exemplar(s)
+owlv2,full,P7.k1.s0,leguna,23,1.89,0.21,7.0,0,1 exemplar(s)
+owlv2,full,P7.k1.s0,microbus,87,24.95,16.71,34.02,0,1 exemplar(s)
+owlv2,full,P7.k1.s0,motorcycle,335,37.0,34.17,40.3,0,1 exemplar(s)
+owlv2,full,P7.k1.s0,person,822,0.14,0.1,0.19,0,1 exemplar(s)
+owlv2,full,P7.k1.s0,pickup,50,13.98,8.1,23.72,0,1 exemplar(s)
+owlv2,full,P7.k1.s0,rickshaw,636,31.74,28.34,35.01,0,1 exemplar(s)
+owlv2,full,P7.k1.s0,rickshaw van,129,0.0,0.0,0.0,0,1 exemplar(s)
+owlv2,full,P7.k1.s0,truck,50,6.39,1.31,14.91,0,1 exemplar(s)
+owlv2,full,P7.k1.s1,CNG,245,8.72,5.52,12.5,0,1 exemplar(s)
+owlv2,full,P7.k1.s1,bicycle,62,0.0,0.0,0.0,0,1 exemplar(s)
+owlv2,full,P7.k1.s1,bus,72,1.79,0.0,4.49,0,1 exemplar(s)
+owlv2,full,P7.k1.s1,car,541,50.75,48.05,54.05,0,1 exemplar(s)
+owlv2,full,P7.k1.s1,covered van,40,14.69,6.6,25.93,0,1 exemplar(s)
+owlv2,full,P7.k1.s1,leguna,23,0.0,0.0,0.0,0,1 exemplar(s)
+owlv2,full,P7.k1.s1,microbus,87,26.06,18.05,35.58,0,1 exemplar(s)
+owlv2,full,P7.k1.s1,motorcycle,335,1.26,0.49,2.61,0,1 exemplar(s)
+owlv2,full,P7.k1.s1,person,822,0.0,0.0,0.0,0,1 exemplar(s)
+owlv2,full,P7.k1.s1,pickup,50,0.85,0.15,2.95,0,1 exemplar(s)
+owlv2,full,P7.k1.s1,rickshaw,636,4.08,3.2,5.1,0,1 exemplar(s)
+owlv2,full,P7.k1.s1,rickshaw van,129,18.1,13.57,24.03,0,1 exemplar(s)
+owlv2,full,P7.k1.s1,truck,50,0.0,0.0,0.0,0,1 exemplar(s)
+owlv2,full,P7.k1.s2,CNG,245,0.35,0.0,1.11,0,1 exemplar(s)
+owlv2,full,P7.k1.s2,bicycle,62,26.27,19.38,34.86,0,1 exemplar(s)
+owlv2,full,P7.k1.s2,bus,72,1.59,0.0,3.99,0,1 exemplar(s)
+owlv2,full,P7.k1.s2,car,541,46.27,43.07,50.15,0,1 exemplar(s)
+owlv2,full,P7.k1.s2,covered van,40,10.1,1.74,19.02,0,1 exemplar(s)
+owlv2,full,P7.k1.s2,leguna,23,2.94,1.15,6.81,0,1 exemplar(s)
+owlv2,full,P7.k1.s2,microbus,87,1.22,0.71,2.17,0,1 exemplar(s)
+owlv2,full,P7.k1.s2,motorcycle,335,37.3,34.44,40.5,0,1 exemplar(s)
+owlv2,full,P7.k1.s2,person,822,0.07,0.05,0.09,0,1 exemplar(s)
+owlv2,full,P7.k1.s2,pickup,50,22.72,13.78,33.0,0,1 exemplar(s)
+owlv2,full,P7.k1.s2,rickshaw,636,31.87,28.28,35.44,0,1 exemplar(s)
+owlv2,full,P7.k1.s2,rickshaw van,129,24.93,20.05,30.23,0,1 exemplar(s)
+owlv2,full,P7.k1.s2,truck,50,37.39,24.48,51.03,0,1 exemplar(s)
+owlv2,full,P7.k5.s0,CNG,245,0.0,0.0,0.0,0,5 exemplar(s)
+owlv2,full,P7.k5.s0,bicycle,62,24.51,18.55,33.27,0,5 exemplar(s)
+owlv2,full,P7.k5.s0,bus,72,0.01,0.0,0.05,0,5 exemplar(s)
+owlv2,full,P7.k5.s0,car,541,0.03,0.01,0.07,0,5 exemplar(s)
+owlv2,full,P7.k5.s0,covered van,40,2.0,0.62,4.91,0,5 exemplar(s)
+owlv2,full,P7.k5.s0,leguna,23,0.0,0.0,0.0,0,5 exemplar(s)
+owlv2,full,P7.k5.s0,microbus,87,40.82,32.16,50.2,0,5 exemplar(s)
+owlv2,full,P7.k5.s0,motorcycle,335,20.79,17.87,24.28,0,5 exemplar(s)
+owlv2,full,P7.k5.s0,person,822,1.46,1.13,1.91,0,5 exemplar(s)
+owlv2,full,P7.k5.s0,pickup,50,3.18,0.87,8.89,0,5 exemplar(s)
+owlv2,full,P7.k5.s0,rickshaw,636,10.89,8.87,13.4,0,5 exemplar(s)
+owlv2,full,P7.k5.s0,rickshaw van,129,18.83,14.55,24.32,0,5 exemplar(s)
+owlv2,full,P7.k5.s0,truck,50,32.11,21.61,44.85,0,5 exemplar(s)
+owlv2,full,P7.k5.s1,CNG,245,18.0,13.5,23.3,0,5 exemplar(s)
+owlv2,full,P7.k5.s1,bicycle,62,17.92,12.44,25.82,0,5 exemplar(s)
+owlv2,full,P7.k5.s1,bus,72,0.01,0.0,0.1,0,5 exemplar(s)
+owlv2,full,P7.k5.s1,car,541,11.03,8.73,13.55,0,5 exemplar(s)
+owlv2,full,P7.k5.s1,covered van,40,0.28,0.03,1.93,0,5 exemplar(s)
+owlv2,full,P7.k5.s1,leguna,23,1.4,0.27,4.83,0,5 exemplar(s)
+owlv2,full,P7.k5.s1,microbus,87,33.53,24.52,43.58,0,5 exemplar(s)
+owlv2,full,P7.k5.s1,motorcycle,335,1.8,1.04,2.78,0,5 exemplar(s)
+owlv2,full,P7.k5.s1,person,822,15.81,13.56,18.35,0,5 exemplar(s)
+owlv2,full,P7.k5.s1,pickup,50,11.44,6.53,20.32,0,5 exemplar(s)
+owlv2,full,P7.k5.s1,rickshaw,636,33.41,29.99,37.05,0,5 exemplar(s)
+owlv2,full,P7.k5.s1,rickshaw van,129,22.34,17.4,28.37,0,5 exemplar(s)
+owlv2,full,P7.k5.s1,truck,50,0.0,0.0,0.0,0,5 exemplar(s)
+owlv2,full,P7.k5.s2,CNG,245,0.0,0.0,0.0,0,5 exemplar(s)
+owlv2,full,P7.k5.s2,bicycle,62,25.91,19.44,34.54,0,5 exemplar(s)
+owlv2,full,P7.k5.s2,bus,72,38.68,29.28,47.16,0,5 exemplar(s)
+owlv2,full,P7.k5.s2,car,541,46.78,43.79,50.09,0,5 exemplar(s)
+owlv2,full,P7.k5.s2,covered van,40,7.77,1.5,15.26,0,5 exemplar(s)
+owlv2,full,P7.k5.s2,leguna,23,0.15,0.0,1.0,0,5 exemplar(s)
+owlv2,full,P7.k5.s2,microbus,87,49.76,40.77,59.28,0,5 exemplar(s)
+owlv2,full,P7.k5.s2,motorcycle,335,36.94,34.21,40.04,0,5 exemplar(s)
+owlv2,full,P7.k5.s2,person,822,0.01,0.0,0.01,0,5 exemplar(s)
+owlv2,full,P7.k5.s2,pickup,50,0.0,0.0,0.0,0,5 exemplar(s)
+owlv2,full,P7.k5.s2,rickshaw,636,26.38,22.79,30.09,0,5 exemplar(s)
+owlv2,full,P7.k5.s2,rickshaw van,129,23.65,18.97,29.11,0,5 exemplar(s)
+owlv2,full,P7.k5.s2,truck,50,35.64,24.97,47.27,0,5 exemplar(s)
+owlv2,single,C1,bicycle,62,0.03,0.02,0.04,0,wug
+owlv2,single,C1,car,541,0.26,0.21,0.31,0,blicket
+owlv2,single,C1,motorcycle,335,0.56,0.47,0.67,0,dax
+owlv2,single,C1,person,822,0.64,0.56,0.74,0,fep
+owlv2,single,P0,CNG,245,18.74,15.43,23.18,0,CNG
+owlv2,single,P0,bicycle,62,19.27,13.58,27.12,0,bicycle
+owlv2,single,P0,bus,72,42.48,34.76,50.98,0,bus
+owlv2,single,P0,car,541,43.93,41.34,47.28,0,car
+owlv2,single,P0,covered van,40,2.9,1.99,4.49,0,covered van
+owlv2,single,P0,leguna,23,0.17,0.09,0.37,0,leguna
+owlv2,single,P0,microbus,87,20.57,14.91,28.71,0,microbus
+owlv2,single,P0,motorcycle,335,37.14,34.09,40.37,0,motorcycle
+owlv2,single,P0,person,822,15.32,13.75,17.31,0,person
+owlv2,single,P0,pickup,50,15.22,8.55,23.99,0,pickup truck
+owlv2,single,P0,rickshaw,636,24.94,21.91,28.44,0,rickshaw
+owlv2,single,P0,rickshaw van,129,1.29,1.0,1.79,0,rickshaw van
+owlv2,single,P0,truck,50,42.07,30.02,53.88,0,truck
+owlv2,single,P1,CNG,245,40.61,35.67,45.77,0,auto rickshaw
+owlv2,single,P1,bicycle,62,19.27,13.58,27.12,0,bicycle
+owlv2,single,P1,bus,72,42.48,34.76,50.98,0,bus
+owlv2,single,P1,car,541,43.93,41.34,47.28,0,car
+owlv2,single,P1,covered van,40,31.32,19.58,44.94,0,box truck
+owlv2,single,P1,leguna,23,3.96,2.22,9.4,0,shared minibus
+owlv2,single,P1,microbus,87,45.21,36.93,54.21,0,minivan
+owlv2,single,P1,motorcycle,335,37.14,34.09,40.37,0,motorcycle
+owlv2,single,P1,person,822,18.81,16.91,21.04,0,pedestrian
+owlv2,single,P1,pickup,50,15.22,8.55,23.99,0,pickup truck
+owlv2,single,P1,rickshaw,636,24.01,21.05,27.16,0,cycle rickshaw
+owlv2,single,P1,rickshaw van,129,1.2,0.91,1.65,0,cargo tricycle
+owlv2,single,P1,truck,50,42.07,30.02,53.88,0,truck
+owlv2,single,P2.opus,CNG,245,27.16,22.27,32.63,0,compact green three-wheeled vehicle with enclosed cabin and rounded roof
+owlv2,single,P2.opus,bicycle,62,2.46,0.75,5.33,0,slim two-wheeled pedal vehicle with thin frame and spoked wheels
+owlv2,single,P2.opus,bus,72,5.06,3.66,8.68,0,very large long passenger vehicle with rows of side windows
+owlv2,single,P2.opus,car,541,16.44,14.85,18.26,0,low four-wheeled passenger vehicle with smooth silver or white body
+owlv2,single,P2.opus,covered van,40,20.59,13.73,29.03,0,medium four-wheeled vehicle with tall white closed cargo box
+owlv2,single,P2.opus,leguna,23,0.88,0.42,2.31,0,small four-wheeled vehicle with roofed open rear passenger benches
+owlv2,single,P2.opus,microbus,87,2.66,1.99,3.69,0,tall boxy enclosed passenger vehicle with large upright rear window
+owlv2,single,P2.opus,motorcycle,335,1.87,1.59,2.28,0,two-wheeled motorised vehicle with thick tyres and red tail light
+owlv2,single,P2.opus,person,822,18.13,16.4,20.25,0,upright human figure standing or walking on the street
+owlv2,single,P2.opus,pickup,50,7.44,4.19,14.03,0,small blue four-wheeled vehicle with low open cargo bed
+owlv2,single,P2.opus,rickshaw,636,10.81,9.52,12.37,0,three-wheeled pedal vehicle with colourful decorated rounded folding hood
+owlv2,single,P2.opus,rickshaw van,129,0.79,0.59,1.15,0,flat bare wooden platform on three large thin spoked wheels
+owlv2,single,P2.opus,truck,50,35.47,24.49,47.29,0,huge heavy vehicle with high yellow cabin and large cargo body
+owlv2,single,P2.sonnet,CNG,245,31.79,26.8,37.61,0,small rounded green three-wheeled vehicle with front windscreen
+owlv2,single,P2.sonnet,bicycle,62,6.25,3.42,12.1,0,thin two-wheeled frame with large spoked wheels and pedals
+owlv2,single,P2.sonnet,bus,72,3.67,2.63,6.09,0,huge long colourful vehicle with many side passenger windows
+owlv2,single,P2.sonnet,car,541,3.82,3.46,4.26,0,low sleek enclosed four-wheeled vehicle with sloping windows
+owlv2,single,P2.sonnet,covered van,40,10.6,5.43,16.85,0,medium vehicle with tall closed white rectangular cargo box
+owlv2,single,P2.sonnet,leguna,23,1.09,0.55,2.58,0,small vehicle with open-sided railed rear cabin for riders
+owlv2,single,P2.sonnet,microbus,87,2.4,1.82,3.4,0,tall boxy enclosed four-wheeled vehicle with flat rear window
+owlv2,single,P2.sonnet,motorcycle,335,20.91,18.45,23.95,0,narrow two-wheeled engine machine with rider seen from behind
+owlv2,single,P2.sonnet,person,822,12.0,10.82,13.65,0,upright human figure with two legs walking or standing
+owlv2,single,P2.sonnet,pickup,50,1.43,0.89,2.74,0,small blue four-wheeled vehicle with open slatted cargo bed
+owlv2,single,P2.sonnet,rickshaw,636,8.53,7.37,10.07,0,pedal-driven three-wheeler with folding decorated hood over rear seat
+owlv2,single,P2.sonnet,rickshaw van,129,0.49,0.37,0.72,0,bare flat wooden platform on three thin spoked wheels
+owlv2,single,P2.sonnet,truck,50,35.56,22.7,49.19,0,large heavy vehicle with tall cab and big cargo body
+owlv2,single,P3,CNG,245,26.08,22.35,31.25,0,"Small three-wheeled motorized taxi, typically yellow, carrying passengers"
+owlv2,single,P3,bus,72,30.91,23.2,39.97,0,Large rectangular yellow coach carrying passengers
+owlv2,single,P3,car,541,12.71,11.72,14.08,0,Medium-sized four-wheeled sedan carrying passengers
+owlv2,single,P3,covered van,40,17.96,10.75,29.69,0,Large boxy cargo delivery truck
+owlv2,single,P3,leguna,23,4.54,1.19,15.49,0,"Small boxy, four-wheel bus carries passengers"
+owlv2,single,P3,microbus,87,2.19,1.63,3.38,0,"Compact van, four wheels, cabin, mostly red, carries passengers"
+owlv2,single,P3,motorcycle,335,19.72,17.1,23.07,0,"Two-wheeled, metal body scooter, red, passenger"
+owlv2,single,P3,pickup,50,1.97,1.28,3.31,0,Large boxy four-wheeled cargo carrier
+owlv2,single,P3,rickshaw,636,14.77,12.72,17.17,0,Small open three-wheeled vehicle carries passengers
+owlv2,single,P3,rickshaw van,129,0.6,0.44,0.82,0,Small three-wheeled open cargo vehicle
+owlv2,single,P3,truck,50,5.43,3.21,8.64,0,Large boxy four-wheeled cargo carrier
+owlv2,single,P4.opus,CNG,245,40.83,35.72,46.14,1,"CNG, compact green three-wheeled vehicle with enclosed cabin and rounded roof"
+owlv2,single,P4.opus,bicycle,62,3.7,1.84,7.7,1,"bicycle, slim two-wheeled pedal vehicle with thin frame and spoked wheels"
+owlv2,single,P4.opus,bus,72,7.29,5.6,10.9,0,"bus, very large long passenger vehicle with rows of side windows"
+owlv2,single,P4.opus,car,541,31.75,29.32,34.99,1,"car, low four-wheeled passenger vehicle with smooth silver or white body"
+owlv2,single,P4.opus,covered van,40,25.88,14.65,39.37,1,"covered van, medium four-wheeled vehicle with tall white closed cargo box"
+owlv2,single,P4.opus,leguna,23,1.74,0.81,4.94,1,"leguna, small four-wheeled vehicle with roofed open rear passenger benches"
+owlv2,single,P4.opus,microbus,87,12.07,8.06,18.59,0,"microbus, tall boxy enclosed passenger vehicle with large upright rear window"
+owlv2,single,P4.opus,motorcycle,335,21.35,18.87,24.65,1,"motorcycle, two-wheeled motorised vehicle with thick tyres and red tail light"
+owlv2,single,P4.opus,person,822,15.19,13.62,17.13,0,"person, upright human figure standing or walking on the street"
+owlv2,single,P4.opus,pickup,50,20.6,12.08,31.14,1,"pickup truck, small blue four-wheeled vehicle with low open cargo bed"
+owlv2,single,P4.opus,rickshaw,636,27.83,25.0,31.26,1,"rickshaw, three-wheeled pedal vehicle with colourful decorated rounded folding hood"
+owlv2,single,P4.opus,rickshaw van,129,10.31,7.79,15.07,1,"rickshaw van, flat bare wooden platform on three large thin spoked wheels"
+owlv2,single,P4.opus,truck,50,29.76,20.62,39.5,0,"truck, huge heavy vehicle with high yellow cabin and large cargo body"
+owlv2,single,P4.sonnet,CNG,245,41.54,36.72,46.89,0,"CNG, small rounded green three-wheeled vehicle with front windscreen"
+owlv2,single,P4.sonnet,bicycle,62,8.26,4.6,13.95,1,"bicycle, thin two-wheeled frame with large spoked wheels and pedals"
+owlv2,single,P4.sonnet,bus,72,3.8,2.99,5.71,0,"bus, huge long colourful vehicle with many side passenger windows"
+owlv2,single,P4.sonnet,car,541,11.13,10.2,12.55,0,"car, low sleek enclosed four-wheeled vehicle with sloping windows"
+owlv2,single,P4.sonnet,covered van,40,16.25,9.85,24.41,0,"covered van, medium vehicle with tall closed white rectangular cargo box"
+owlv2,single,P4.sonnet,leguna,23,0.51,0.28,0.91,1,"leguna, small vehicle with open-sided railed rear cabin for riders"
+owlv2,single,P4.sonnet,microbus,87,5.69,4.2,8.2,1,"microbus, tall boxy enclosed four-wheeled vehicle with flat rear window"
+owlv2,single,P4.sonnet,motorcycle,335,26.38,23.96,29.21,0,"motorcycle, narrow two-wheeled engine machine with rider seen from behind"
+owlv2,single,P4.sonnet,person,822,18.14,16.51,20.45,0,"person, upright human figure with two legs walking or standing"
+owlv2,single,P4.sonnet,pickup,50,15.95,8.11,24.65,1,"pickup truck, small blue four-wheeled vehicle with open slatted cargo bed"
+owlv2,single,P4.sonnet,rickshaw,636,26.54,23.78,29.74,1,"rickshaw, pedal-driven three-wheeler with folding decorated hood over rear seat"
+owlv2,single,P4.sonnet,rickshaw van,129,10.3,7.26,15.02,0,"rickshaw van, bare flat wooden platform on three thin spoked wheels"
+owlv2,single,P4.sonnet,truck,50,40.79,27.11,52.46,0,"truck, large heavy vehicle with tall cab and big cargo body"
+owlv2,single,P5,CNG,245,0.58,0.49,0.71,0,সিএনজি
+owlv2,single,P5,bicycle,62,0.13,0.1,0.19,0,সাইকেল
+owlv2,single,P5,bus,72,0.12,0.09,0.16,0,বাস
+owlv2,single,P5,car,541,0.72,0.64,0.82,0,গাড়ি
+owlv2,single,P5,covered van,40,0.1,0.07,0.14,1,কাভার্ড ভ্যান
+owlv2,single,P5,leguna,23,0.07,0.04,0.12,0,লেগুনা
+owlv2,single,P5,microbus,87,0.15,0.11,0.2,1,মাইক্রোবাস
+owlv2,single,P5,motorcycle,335,0.67,0.57,0.8,1,মোটরসাইকেল
+owlv2,single,P5,person,822,4.66,3.71,6.05,0,পথচারী
+owlv2,single,P5,pickup,50,0.11,0.08,0.17,0,পিকআপ
+owlv2,single,P5,rickshaw,636,2.07,1.71,2.6,0,রিকশা
+owlv2,single,P5,rickshaw van,129,0.12,0.09,0.16,0,ভ্যান
+owlv2,single,P5,truck,50,0.12,0.09,0.18,0,ট্রাক
+owlv2,single,P6.0,CNG,245,13.98,11.61,17.79,0,CNG auto
+owlv2,single,P6.0,bicycle,62,13.81,9.63,21.47,0,cycle
+owlv2,single,P6.0,car,541,34.08,31.86,37.74,0,private car
+owlv2,single,P6.0,covered van,40,12.25,6.01,23.03,0,covered van truck
+owlv2,single,P6.0,leguna,23,1.08,0.55,2.25,0,human hauler
+owlv2,single,P6.0,microbus,87,5.05,3.85,6.82,0,micro bus
+owlv2,single,P6.0,motorcycle,335,37.31,34.45,40.52,0,motorbike
+owlv2,single,P6.0,pickup,50,8.08,4.93,13.38,0,pickup van
+owlv2,single,P6.0,rickshaw,636,17.69,14.93,20.71,0,riksha
+owlv2,single,P6.0,rickshaw van,129,0.39,0.29,0.53,0,van gari
+owlv2,single,P6.0,truck,50,45.26,33.08,56.8,0,lorry
+owlv2,single,P6.1,CNG,245,11.17,9.03,14.7,0,baby taxi
+owlv2,single,P6.1,leguna,23,1.95,0.83,4.82,0,tempo
+owlv2,single,P6.1,microbus,87,44.71,35.24,54.6,0,hiace
+owlv2,single,P6.1,motorcycle,335,6.26,5.34,7.71,0,bike
+owlv2,single,P6.1,rickshaw van,129,0.77,0.59,1.04,0,pedal van
+owlv2,single,P7.k1.s0,CNG,245,0.09,0.07,0.13,0,1 exemplar(s)
+owlv2,single,P7.k1.s0,bicycle,62,24.73,18.53,32.83,0,1 exemplar(s)
+owlv2,single,P7.k1.s0,bus,72,43.09,35.4,50.64,0,1 exemplar(s)
+owlv2,single,P7.k1.s0,car,541,2.05,1.85,2.32,0,1 exemplar(s)
+owlv2,single,P7.k1.s0,covered van,40,24.72,14.45,38.49,0,1 exemplar(s)
+owlv2,single,P7.k1.s0,leguna,23,4.67,2.61,9.66,0,1 exemplar(s)
+owlv2,single,P7.k1.s0,microbus,87,28.03,19.77,37.54,0,1 exemplar(s)
+owlv2,single,P7.k1.s0,motorcycle,335,35.41,32.57,38.67,0,1 exemplar(s)
+owlv2,single,P7.k1.s0,person,822,0.7,0.61,0.81,0,1 exemplar(s)
+owlv2,single,P7.k1.s0,pickup,50,11.85,6.6,22.07,0,1 exemplar(s)
+owlv2,single,P7.k1.s0,rickshaw,636,28.94,25.74,32.14,0,1 exemplar(s)
+owlv2,single,P7.k1.s0,rickshaw van,129,0.03,0.02,0.05,0,1 exemplar(s)
+owlv2,single,P7.k1.s0,truck,50,36.95,25.17,49.16,0,1 exemplar(s)
+owlv2,single,P7.k1.s1,CNG,245,24.38,20.68,29.51,0,1 exemplar(s)
+owlv2,single,P7.k1.s1,bicycle,62,6.71,3.93,11.37,0,1 exemplar(s)
+owlv2,single,P7.k1.s1,bus,72,24.33,16.56,33.12,0,1 exemplar(s)
+owlv2,single,P7.k1.s1,car,541,50.93,48.28,54.05,0,1 exemplar(s)
+owlv2,single,P7.k1.s1,covered van,40,27.69,15.94,42.18,0,1 exemplar(s)
+owlv2,single,P7.k1.s1,leguna,23,2.89,1.53,6.14,0,1 exemplar(s)
+owlv2,single,P7.k1.s1,microbus,87,20.37,14.86,29.22,0,1 exemplar(s)
+owlv2,single,P7.k1.s1,motorcycle,335,12.64,10.7,16.12,0,1 exemplar(s)
+owlv2,single,P7.k1.s1,person,822,0.51,0.44,0.59,0,1 exemplar(s)
+owlv2,single,P7.k1.s1,pickup,50,3.9,2.43,7.09,0,1 exemplar(s)
+owlv2,single,P7.k1.s1,rickshaw,636,4.03,3.39,4.8,0,1 exemplar(s)
+owlv2,single,P7.k1.s1,rickshaw van,129,20.22,15.72,26.01,0,1 exemplar(s)
+owlv2,single,P7.k1.s1,truck,50,0.01,0.0,0.03,0,1 exemplar(s)
+owlv2,single,P7.k1.s2,CNG,245,21.93,18.99,26.59,0,1 exemplar(s)
+owlv2,single,P7.k1.s2,bicycle,62,26.67,19.8,35.36,0,1 exemplar(s)
+owlv2,single,P7.k1.s2,bus,72,17.81,11.32,25.89,0,1 exemplar(s)
+owlv2,single,P7.k1.s2,car,541,46.83,43.79,50.54,0,1 exemplar(s)
+owlv2,single,P7.k1.s2,covered van,40,33.03,19.78,46.79,0,1 exemplar(s)
+owlv2,single,P7.k1.s2,leguna,23,4.25,2.41,8.54,0,1 exemplar(s)
+owlv2,single,P7.k1.s2,microbus,87,36.61,27.59,47.32,0,1 exemplar(s)
+owlv2,single,P7.k1.s2,motorcycle,335,35.73,32.87,38.91,0,1 exemplar(s)
+owlv2,single,P7.k1.s2,person,822,0.71,0.61,0.83,0,1 exemplar(s)
+owlv2,single,P7.k1.s2,pickup,50,18.69,10.84,27.69,0,1 exemplar(s)
+owlv2,single,P7.k1.s2,rickshaw,636,32.26,28.88,35.7,0,1 exemplar(s)
+owlv2,single,P7.k1.s2,rickshaw van,129,21.02,16.05,26.32,0,1 exemplar(s)
+owlv2,single,P7.k1.s2,truck,50,39.99,27.3,52.6,0,1 exemplar(s)
+owlv2,single,P7.k5.s0,CNG,245,21.24,17.87,25.81,0,5 exemplar(s)
+owlv2,single,P7.k5.s0,bicycle,62,24.36,18.34,33.15,0,5 exemplar(s)
+owlv2,single,P7.k5.s0,bus,72,17.67,11.48,25.76,0,5 exemplar(s)
+owlv2,single,P7.k5.s0,car,541,50.77,47.8,54.22,0,5 exemplar(s)
+owlv2,single,P7.k5.s0,covered van,40,22.37,13.79,36.6,0,5 exemplar(s)
+owlv2,single,P7.k5.s0,leguna,23,10.8,4.52,24.51,0,5 exemplar(s)
+owlv2,single,P7.k5.s0,microbus,87,41.45,32.68,51.08,0,5 exemplar(s)
+owlv2,single,P7.k5.s0,motorcycle,335,32.23,29.28,35.69,0,5 exemplar(s)
+owlv2,single,P7.k5.s0,person,822,9.48,8.6,10.48,0,5 exemplar(s)
+owlv2,single,P7.k5.s0,pickup,50,7.59,4.22,14.13,0,5 exemplar(s)
+owlv2,single,P7.k5.s0,rickshaw,636,20.5,17.56,23.68,0,5 exemplar(s)
+owlv2,single,P7.k5.s0,rickshaw van,129,15.49,11.56,20.82,0,5 exemplar(s)
+owlv2,single,P7.k5.s0,truck,50,33.16,22.7,45.33,0,5 exemplar(s)
+owlv2,single,P7.k5.s1,CNG,245,26.41,22.1,32.32,0,5 exemplar(s)
+owlv2,single,P7.k5.s1,bicycle,62,16.53,11.23,24.07,0,5 exemplar(s)
+owlv2,single,P7.k5.s1,bus,72,18.3,12.08,26.73,0,5 exemplar(s)
+owlv2,single,P7.k5.s1,car,541,50.9,47.92,54.37,0,5 exemplar(s)
+owlv2,single,P7.k5.s1,covered van,40,31.39,18.57,44.72,0,5 exemplar(s)
+owlv2,single,P7.k5.s1,leguna,23,5.03,2.81,12.56,0,5 exemplar(s)
+owlv2,single,P7.k5.s1,microbus,87,36.65,27.88,47.34,0,5 exemplar(s)
+owlv2,single,P7.k5.s1,motorcycle,335,30.84,28.06,34.46,0,5 exemplar(s)
+owlv2,single,P7.k5.s1,person,822,25.79,23.31,28.34,0,5 exemplar(s)
+owlv2,single,P7.k5.s1,pickup,50,11.14,6.39,19.86,0,5 exemplar(s)
+owlv2,single,P7.k5.s1,rickshaw,636,27.2,23.57,30.96,0,5 exemplar(s)
+owlv2,single,P7.k5.s1,rickshaw van,129,8.68,6.36,12.74,0,5 exemplar(s)
+owlv2,single,P7.k5.s1,truck,50,18.52,10.55,28.02,0,5 exemplar(s)
+owlv2,single,P7.k5.s2,CNG,245,24.45,20.72,29.68,0,5 exemplar(s)
+owlv2,single,P7.k5.s2,bicycle,62,24.94,18.5,33.67,0,5 exemplar(s)
+owlv2,single,P7.k5.s2,bus,72,46.21,38.39,53.71,0,5 exemplar(s)
+owlv2,single,P7.k5.s2,car,541,49.85,47.0,53.63,0,5 exemplar(s)
+owlv2,single,P7.k5.s2,covered van,40,31.42,18.38,44.57,0,5 exemplar(s)
+owlv2,single,P7.k5.s2,leguna,23,6.07,3.35,12.87,0,5 exemplar(s)
+owlv2,single,P7.k5.s2,microbus,87,45.8,36.95,55.47,0,5 exemplar(s)
+owlv2,single,P7.k5.s2,motorcycle,335,36.25,33.4,39.45,0,5 exemplar(s)
+owlv2,single,P7.k5.s2,person,822,2.16,1.91,2.45,0,5 exemplar(s)
+owlv2,single,P7.k5.s2,pickup,50,14.88,7.91,24.95,0,5 exemplar(s)
+owlv2,single,P7.k5.s2,rickshaw,636,29.25,25.76,32.65,0,5 exemplar(s)
+owlv2,single,P7.k5.s2,rickshaw van,129,20.77,15.97,26.05,0,5 exemplar(s)
+owlv2,single,P7.k5.s2,truck,50,34.3,23.57,45.66,0,5 exemplar(s)
+yolo-world,full,C1,bicycle,62,0.0,0.0,0.0,0,wug
+yolo-world,full,C1,car,541,0.0,0.0,0.0,0,blicket
+yolo-world,full,C1,motorcycle,335,0.96,0.4,1.94,0,dax
+yolo-world,full,C1,person,822,0.25,0.05,0.74,0,fep
+yolo-world,full,P0,CNG,245,0.0,0.0,0.0,0,CNG
+yolo-world,full,P0,bicycle,62,25.95,19.42,34.22,0,bicycle
+yolo-world,full,P0,bus,72,48.46,39.72,57.56,0,bus
+yolo-world,full,P0,car,541,57.76,54.79,60.93,0,car
+yolo-world,full,P0,covered van,40,0.43,0.08,2.07,0,covered van
+yolo-world,full,P0,leguna,23,0.0,0.0,0.0,0,leguna
+yolo-world,full,P0,microbus,87,10.72,4.96,19.39,0,microbus
+yolo-world,full,P0,motorcycle,335,41.67,38.31,45.15,0,motorcycle
+yolo-world,full,P0,person,822,29.36,26.5,32.4,0,person
+yolo-world,full,P0,pickup,50,8.71,3.74,18.4,0,pickup truck
+yolo-world,full,P0,rickshaw,636,6.78,5.18,9.42,0,rickshaw
+yolo-world,full,P0,rickshaw van,129,2.14,1.34,4.24,0,rickshaw van
+yolo-world,full,P0,truck,50,38.98,26.44,51.89,0,truck
+yolo-world,full,P1,CNG,245,7.28,4.92,11.06,0,auto rickshaw
+yolo-world,full,P1,bicycle,62,25.5,18.65,33.78,0,bicycle
+yolo-world,full,P1,bus,72,47.77,38.79,56.99,0,bus
+yolo-world,full,P1,car,541,56.23,53.25,59.35,0,car
+yolo-world,full,P1,covered van,40,11.63,5.59,21.66,0,box truck
+yolo-world,full,P1,leguna,23,7.95,0.28,19.0,0,shared minibus
+yolo-world,full,P1,microbus,87,26.47,19.21,37.18,0,minivan
+yolo-world,full,P1,motorcycle,335,42.06,38.76,45.41,0,motorcycle
+yolo-world,full,P1,person,822,25.78,23.55,28.71,0,pedestrian
+yolo-world,full,P1,pickup,50,14.4,7.0,23.76,0,pickup truck
+yolo-world,full,P1,rickshaw,636,10.9,8.89,13.62,0,cycle rickshaw
+yolo-world,full,P1,rickshaw van,129,3.39,2.31,5.17,0,cargo tricycle
+yolo-world,full,P1,truck,50,32.98,20.25,45.59,0,truck
+yolo-world,full,P2.opus,CNG,245,1.57,0.46,3.48,0,compact green three-wheeled vehicle with enclosed cabin and rounded roof
+yolo-world,full,P2.opus,bicycle,62,3.11,1.7,5.41,0,slim two-wheeled pedal vehicle with thin frame and spoked wheels
+yolo-world,full,P2.opus,bus,72,19.48,11.07,27.81,0,very large long passenger vehicle with rows of side windows
+yolo-world,full,P2.opus,car,541,4.95,3.48,6.59,0,low four-wheeled passenger vehicle with smooth silver or white body
+yolo-world,full,P2.opus,covered van,40,0.0,0.0,0.01,0,medium four-wheeled vehicle with tall white closed cargo box
+yolo-world,full,P2.opus,leguna,23,0.16,0.04,0.57,0,small four-wheeled vehicle with roofed open rear passenger benches
+yolo-world,full,P2.opus,microbus,87,7.82,6.03,11.0,0,tall boxy enclosed passenger vehicle with large upright rear window
+yolo-world,full,P2.opus,motorcycle,335,30.27,26.85,34.16,0,two-wheeled motorised vehicle with thick tyres and red tail light
+yolo-world,full,P2.opus,person,822,26.57,24.24,29.43,0,upright human figure standing or walking on the street
+yolo-world,full,P2.opus,pickup,50,0.25,0.0,1.06,0,small blue four-wheeled vehicle with low open cargo bed
+yolo-world,full,P2.opus,rickshaw,636,9.14,7.19,11.54,0,three-wheeled pedal vehicle with colourful decorated rounded folding hood
+yolo-world,full,P2.opus,rickshaw van,129,0.57,0.05,1.58,0,flat bare wooden platform on three large thin spoked wheels
+yolo-world,full,P2.opus,truck,50,37.97,24.75,51.53,0,huge heavy vehicle with high yellow cabin and large cargo body
+yolo-world,full,P2.sonnet,CNG,245,0.94,0.0,2.69,0,small rounded green three-wheeled vehicle with front windscreen
+yolo-world,full,P2.sonnet,bicycle,62,19.03,12.29,27.02,0,thin two-wheeled frame with large spoked wheels and pedals
+yolo-world,full,P2.sonnet,bus,72,20.81,11.46,30.78,0,huge long colourful vehicle with many side passenger windows
+yolo-world,full,P2.sonnet,car,541,7.53,5.56,9.9,0,low sleek enclosed four-wheeled vehicle with sloping windows
+yolo-world,full,P2.sonnet,covered van,40,0.12,0.04,0.42,0,medium vehicle with tall closed white rectangular cargo box
+yolo-world,full,P2.sonnet,leguna,23,0.25,0.03,0.85,0,small vehicle with open-sided railed rear cabin for riders
+yolo-world,full,P2.sonnet,microbus,87,7.75,5.99,11.43,0,tall boxy enclosed four-wheeled vehicle with flat rear window
+yolo-world,full,P2.sonnet,motorcycle,335,17.28,14.8,20.15,0,narrow two-wheeled engine machine with rider seen from behind
+yolo-world,full,P2.sonnet,person,822,32.3,29.64,35.32,0,upright human figure with two legs walking or standing
+yolo-world,full,P2.sonnet,pickup,50,0.08,0.0,0.59,0,small blue four-wheeled vehicle with open slatted cargo bed
+yolo-world,full,P2.sonnet,rickshaw,636,8.96,7.56,11.34,0,pedal-driven three-wheeler with folding decorated hood over rear seat
+yolo-world,full,P2.sonnet,rickshaw van,129,2.25,0.1,4.44,0,bare flat wooden platform on three thin spoked wheels
+yolo-world,full,P2.sonnet,truck,50,31.53,22.67,41.96,0,large heavy vehicle with tall cab and big cargo body
+yolo-world,full,P3,CNG,245,9.1,6.19,13.18,0,"Small three-wheeled motorized taxi, typically yellow, carrying passengers"
+yolo-world,full,P3,bus,72,12.18,5.96,20.37,0,Large rectangular yellow coach carrying passengers
+yolo-world,full,P3,car,541,53.19,50.05,56.48,0,Medium-sized four-wheeled sedan carrying passengers
+yolo-world,full,P3,covered van,40,16.84,10.08,27.86,0,Large boxy cargo delivery truck
+yolo-world,full,P3,leguna,23,5.09,1.92,12.24,0,"Small boxy, four-wheel bus carries passengers"
+yolo-world,full,P3,microbus,87,17.99,10.47,28.35,0,"Compact van, four wheels, cabin, mostly red, carries passengers"
+yolo-world,full,P3,motorcycle,335,26.15,22.8,30.12,0,"Two-wheeled, metal body scooter, red, passenger"
+yolo-world,full,P3,pickup,50,0.0,0.0,0.01,0,Large boxy four-wheeled cargo carrier
+yolo-world,full,P3,rickshaw,636,16.12,13.24,19.5,0,Small open three-wheeled vehicle carries passengers
+yolo-world,full,P3,rickshaw van,129,4.08,2.73,6.7,0,Small three-wheeled open cargo vehicle
+yolo-world,full,P3,truck,50,0.0,0.0,0.0,0,Large boxy four-wheeled cargo carrier
+yolo-world,full,P4.opus,CNG,245,1.24,0.33,2.64,0,"CNG, compact green three-wheeled vehicle with enclosed cabin and rounded roof"
+yolo-world,full,P4.opus,bicycle,62,10.64,6.58,16.8,0,"bicycle, slim two-wheeled pedal vehicle with thin frame and spoked wheels"
+yolo-world,full,P4.opus,bus,72,37.75,28.56,48.41,0,"bus, very large long passenger vehicle with rows of side windows"
+yolo-world,full,P4.opus,car,541,29.26,25.92,32.84,0,"car, low four-wheeled passenger vehicle with smooth silver or white body"
+yolo-world,full,P4.opus,covered van,40,2.47,0.79,8.14,0,"covered van, medium four-wheeled vehicle with tall white closed cargo box"
+yolo-world,full,P4.opus,leguna,23,0.04,0.0,0.33,0,"leguna, small four-wheeled vehicle with roofed open rear passenger benches"
+yolo-world,full,P4.opus,microbus,87,12.32,7.92,20.48,0,"microbus, tall boxy enclosed passenger vehicle with large upright rear window"
+yolo-world,full,P4.opus,motorcycle,335,40.3,36.86,43.84,0,"motorcycle, two-wheeled motorised vehicle with thick tyres and red tail light"
+yolo-world,full,P4.opus,person,822,27.65,25.21,30.61,0,"person, upright human figure standing or walking on the street"
+yolo-world,full,P4.opus,pickup,50,3.59,0.45,9.14,0,"pickup truck, small blue four-wheeled vehicle with low open cargo bed"
+yolo-world,full,P4.opus,rickshaw,636,17.58,14.91,20.89,0,"rickshaw, three-wheeled pedal vehicle with colourful decorated rounded folding hood"
+yolo-world,full,P4.opus,rickshaw van,129,16.96,12.62,22.33,0,"rickshaw van, flat bare wooden platform on three large thin spoked wheels"
+yolo-world,full,P4.opus,truck,50,44.59,30.38,57.2,0,"truck, huge heavy vehicle with high yellow cabin and large cargo body"
+yolo-world,full,P4.sonnet,CNG,245,0.0,0.0,0.0,0,"CNG, small rounded green three-wheeled vehicle with front windscreen"
+yolo-world,full,P4.sonnet,bicycle,62,22.45,15.58,30.88,0,"bicycle, thin two-wheeled frame with large spoked wheels and pedals"
+yolo-world,full,P4.sonnet,bus,72,44.13,34.58,53.57,0,"bus, huge long colourful vehicle with many side passenger windows"
+yolo-world,full,P4.sonnet,car,541,39.61,36.1,43.49,0,"car, low sleek enclosed four-wheeled vehicle with sloping windows"
+yolo-world,full,P4.sonnet,covered van,40,0.25,0.08,1.0,0,"covered van, medium vehicle with tall closed white rectangular cargo box"
+yolo-world,full,P4.sonnet,leguna,23,0.0,0.0,0.01,0,"leguna, small vehicle with open-sided railed rear cabin for riders"
+yolo-world,full,P4.sonnet,microbus,87,5.15,3.35,9.33,0,"microbus, tall boxy enclosed four-wheeled vehicle with flat rear window"
+yolo-world,full,P4.sonnet,motorcycle,335,32.12,29.07,35.22,0,"motorcycle, narrow two-wheeled engine machine with rider seen from behind"
+yolo-world,full,P4.sonnet,person,822,34.95,32.24,37.89,0,"person, upright human figure with two legs walking or standing"
+yolo-world,full,P4.sonnet,pickup,50,7.33,2.3,14.74,0,"pickup truck, small blue four-wheeled vehicle with open slatted cargo bed"
+yolo-world,full,P4.sonnet,rickshaw,636,21.08,18.18,24.64,0,"rickshaw, pedal-driven three-wheeler with folding decorated hood over rear seat"
+yolo-world,full,P4.sonnet,rickshaw van,129,17.27,12.52,22.6,0,"rickshaw van, bare flat wooden platform on three thin spoked wheels"
+yolo-world,full,P4.sonnet,truck,50,36.47,24.37,51.02,0,"truck, large heavy vehicle with tall cab and big cargo body"
+yolo-world,full,P5,CNG,245,0.0,0.0,0.0,0,সিএনজি
+yolo-world,full,P5,bicycle,62,0.0,0.0,0.0,0,সাইকেল
+yolo-world,full,P5,bus,72,0.0,0.0,0.0,0,বাস
+yolo-world,full,P5,car,541,0.0,0.0,0.0,0,গাড়ি
+yolo-world,full,P5,covered van,40,0.0,0.0,0.0,0,কাভার্ড ভ্যান
+yolo-world,full,P5,leguna,23,0.0,0.0,0.0,0,লেগুনা
+yolo-world,full,P5,microbus,87,0.0,0.0,0.0,0,মাইক্রোবাস
+yolo-world,full,P5,motorcycle,335,0.0,0.0,0.0,0,মোটরসাইকেল
+yolo-world,full,P5,person,822,0.32,0.07,0.84,0,পথচারী
+yolo-world,full,P5,pickup,50,0.02,0.0,0.15,0,পিকআপ
+yolo-world,full,P5,rickshaw,636,0.0,0.0,0.0,0,রিকশা
+yolo-world,full,P5,rickshaw van,129,0.0,0.0,0.0,0,ভ্যান
+yolo-world,full,P5,truck,50,0.0,0.0,0.0,0,ট্রাক
+yolo-world,full,P6.0,CNG,245,6.07,3.65,10.01,0,CNG auto
+yolo-world,full,P6.0,bicycle,62,15.89,9.55,23.81,0,cycle
+yolo-world,full,P6.0,car,541,48.16,45.22,51.91,0,private car
+yolo-world,full,P6.0,covered van,40,9.33,5.04,18.16,0,covered van truck
+yolo-world,full,P6.0,leguna,23,0.0,0.0,0.0,0,human hauler
+yolo-world,full,P6.0,microbus,87,0.0,0.0,0.0,0,micro bus
+yolo-world,full,P6.0,motorcycle,335,40.66,37.28,44.23,0,motorbike
+yolo-world,full,P6.0,pickup,50,4.19,2.39,7.47,0,pickup van
+yolo-world,full,P6.0,rickshaw,636,10.42,8.02,13.4,0,riksha
+yolo-world,full,P6.0,rickshaw van,129,0.0,0.0,0.0,0,van gari
+yolo-world,full,P6.0,truck,50,38.53,25.37,50.81,0,lorry
+yolo-world,full,P6.1,CNG,245,0.69,0.21,1.98,0,baby taxi
+yolo-world,full,P6.1,leguna,23,0.0,0.0,0.0,0,tempo
+yolo-world,full,P6.1,microbus,87,24.05,16.9,33.06,0,hiace
+yolo-world,full,P6.1,motorcycle,335,18.19,15.89,21.33,0,bike
+yolo-world,full,P6.1,rickshaw van,129,0.0,0.0,0.0,0,pedal van
+yolo-world,single,C1,bicycle,62,0.0,0.0,0.01,0,wug
+yolo-world,single,C1,car,541,0.0,0.0,0.0,0,blicket
+yolo-world,single,C1,motorcycle,335,0.12,0.01,0.4,0,dax
+yolo-world,single,C1,person,822,0.89,0.54,1.38,0,fep
+yolo-world,single,P0,CNG,245,5.56,3.89,7.72,0,CNG
+yolo-world,single,P0,bicycle,62,25.57,18.88,33.55,0,bicycle
+yolo-world,single,P0,bus,72,35.52,26.27,46.28,0,bus
+yolo-world,single,P0,car,541,50.63,47.63,54.37,0,car
+yolo-world,single,P0,covered van,40,2.66,1.52,5.0,0,covered van
+yolo-world,single,P0,leguna,23,0.78,0.0,4.65,0,leguna
+yolo-world,single,P0,microbus,87,32.67,24.34,42.58,0,microbus
+yolo-world,single,P0,motorcycle,335,38.9,35.41,42.56,0,motorcycle
+yolo-world,single,P0,person,822,29.96,27.19,33.09,0,person
+yolo-world,single,P0,pickup,50,5.32,3.69,8.66,0,pickup truck
+yolo-world,single,P0,rickshaw,636,18.83,15.99,22.48,0,rickshaw
+yolo-world,single,P0,rickshaw van,129,1.6,1.1,2.36,0,rickshaw van
+yolo-world,single,P0,truck,50,36.67,23.93,48.65,0,truck
+yolo-world,single,P1,CNG,245,32.47,27.63,38.63,0,auto rickshaw
+yolo-world,single,P1,bicycle,62,25.57,18.88,33.55,0,bicycle
+yolo-world,single,P1,bus,72,35.52,26.27,46.28,0,bus
+yolo-world,single,P1,car,541,50.63,47.63,54.37,0,car
+yolo-world,single,P1,covered van,40,10.16,6.94,17.28,0,box truck
+yolo-world,single,P1,leguna,23,6.3,2.98,15.48,0,shared minibus
+yolo-world,single,P1,microbus,87,34.54,26.08,44.13,0,minivan
+yolo-world,single,P1,motorcycle,335,38.9,35.41,42.56,0,motorcycle
+yolo-world,single,P1,person,822,27.59,25.16,30.58,0,pedestrian
+yolo-world,single,P1,pickup,50,5.32,3.69,8.66,0,pickup truck
+yolo-world,single,P1,rickshaw,636,19.35,16.43,22.68,0,cycle rickshaw
+yolo-world,single,P1,rickshaw van,129,2.87,2.13,4.09,0,cargo tricycle
+yolo-world,single,P1,truck,50,36.67,23.93,48.65,0,truck
+yolo-world,single,P2.opus,CNG,245,9.49,7.95,12.39,0,compact green three-wheeled vehicle with enclosed cabin and rounded roof
+yolo-world,single,P2.opus,bicycle,62,2.17,1.45,3.37,0,slim two-wheeled pedal vehicle with thin frame and spoked wheels
+yolo-world,single,P2.opus,bus,72,10.03,6.46,15.99,0,very large long passenger vehicle with rows of side windows
+yolo-world,single,P2.opus,car,541,50.24,47.22,53.79,0,low four-wheeled passenger vehicle with smooth silver or white body
+yolo-world,single,P2.opus,covered van,40,2.28,1.34,4.75,0,medium four-wheeled vehicle with tall white closed cargo box
+yolo-world,single,P2.opus,leguna,23,1.58,0.66,4.32,0,small four-wheeled vehicle with roofed open rear passenger benches
+yolo-world,single,P2.opus,microbus,87,25.1,17.61,35.88,0,tall boxy enclosed passenger vehicle with large upright rear window
+yolo-world,single,P2.opus,motorcycle,335,25.93,22.67,29.71,0,two-wheeled motorised vehicle with thick tyres and red tail light
+yolo-world,single,P2.opus,person,822,29.82,27.27,32.96,0,upright human figure standing or walking on the street
+yolo-world,single,P2.opus,pickup,50,3.19,2.2,5.09,0,small blue four-wheeled vehicle with low open cargo bed
+yolo-world,single,P2.opus,rickshaw,636,12.58,10.71,14.91,0,three-wheeled pedal vehicle with colourful decorated rounded folding hood
+yolo-world,single,P2.opus,rickshaw van,129,6.61,3.95,10.34,0,flat bare wooden platform on three large thin spoked wheels
+yolo-world,single,P2.opus,truck,50,27.52,17.56,40.99,0,huge heavy vehicle with high yellow cabin and large cargo body
+yolo-world,single,P2.sonnet,CNG,245,10.51,8.47,13.49,0,small rounded green three-wheeled vehicle with front windscreen
+yolo-world,single,P2.sonnet,bicycle,62,22.13,15.49,30.64,0,thin two-wheeled frame with large spoked wheels and pedals
+yolo-world,single,P2.sonnet,bus,72,19.4,12.65,28.55,0,huge long colourful vehicle with many side passenger windows
+yolo-world,single,P2.sonnet,car,541,34.96,32.27,39.24,0,low sleek enclosed four-wheeled vehicle with sloping windows
+yolo-world,single,P2.sonnet,covered van,40,9.84,3.96,20.72,0,medium vehicle with tall closed white rectangular cargo box
+yolo-world,single,P2.sonnet,leguna,23,3.76,1.72,9.49,0,small vehicle with open-sided railed rear cabin for riders
+yolo-world,single,P2.sonnet,microbus,87,23.36,16.03,34.02,0,tall boxy enclosed four-wheeled vehicle with flat rear window
+yolo-world,single,P2.sonnet,motorcycle,335,16.82,14.66,19.8,0,narrow two-wheeled engine machine with rider seen from behind
+yolo-world,single,P2.sonnet,person,822,27.78,25.02,30.97,0,upright human figure with two legs walking or standing
+yolo-world,single,P2.sonnet,pickup,50,2.71,1.77,4.22,0,small blue four-wheeled vehicle with open slatted cargo bed
+yolo-world,single,P2.sonnet,rickshaw,636,11.12,9.48,13.33,0,pedal-driven three-wheeler with folding decorated hood over rear seat
+yolo-world,single,P2.sonnet,rickshaw van,129,5.5,3.02,9.34,0,bare flat wooden platform on three thin spoked wheels
+yolo-world,single,P2.sonnet,truck,50,24.59,18.55,34.75,0,large heavy vehicle with tall cab and big cargo body
+yolo-world,single,P3,CNG,245,12.79,10.36,16.22,0,"Small three-wheeled motorized taxi, typically yellow, carrying passengers"
+yolo-world,single,P3,bus,72,32.38,24.03,41.96,0,Large rectangular yellow coach carrying passengers
+yolo-world,single,P3,car,541,47.98,45.11,51.45,0,Medium-sized four-wheeled sedan carrying passengers
+yolo-world,single,P3,covered van,40,14.43,7.68,24.64,0,Large boxy cargo delivery truck
+yolo-world,single,P3,leguna,23,6.34,3.19,14.49,0,"Small boxy, four-wheel bus carries passengers"
+yolo-world,single,P3,microbus,87,12.85,8.74,20.53,0,"Compact van, four wheels, cabin, mostly red, carries passengers"
+yolo-world,single,P3,motorcycle,335,26.69,23.39,30.84,0,"Two-wheeled, metal body scooter, red, passenger"
+yolo-world,single,P3,pickup,50,3.87,2.63,6.31,0,Large boxy four-wheeled cargo carrier
+yolo-world,single,P3,rickshaw,636,19.18,16.17,22.8,0,Small open three-wheeled vehicle carries passengers
+yolo-world,single,P3,rickshaw van,129,1.26,0.91,1.88,0,Small three-wheeled open cargo vehicle
+yolo-world,single,P3,truck,50,1.46,0.98,2.71,0,Large boxy four-wheeled cargo carrier
+yolo-world,single,P4.opus,CNG,245,12.25,9.74,15.1,0,"CNG, compact green three-wheeled vehicle with enclosed cabin and rounded roof"
+yolo-world,single,P4.opus,bicycle,62,7.75,4.83,13.15,0,"bicycle, slim two-wheeled pedal vehicle with thin frame and spoked wheels"
+yolo-world,single,P4.opus,bus,72,40.31,31.17,50.37,0,"bus, very large long passenger vehicle with rows of side windows"
+yolo-world,single,P4.opus,car,541,55.12,52.3,58.33,0,"car, low four-wheeled passenger vehicle with smooth silver or white body"
+yolo-world,single,P4.opus,covered van,40,3.72,2.11,8.34,0,"covered van, medium four-wheeled vehicle with tall white closed cargo box"
+yolo-world,single,P4.opus,leguna,23,0.9,0.47,2.25,0,"leguna, small four-wheeled vehicle with roofed open rear passenger benches"
+yolo-world,single,P4.opus,microbus,87,35.16,26.38,45.31,0,"microbus, tall boxy enclosed passenger vehicle with large upright rear window"
+yolo-world,single,P4.opus,motorcycle,335,36.71,33.38,40.28,0,"motorcycle, two-wheeled motorised vehicle with thick tyres and red tail light"
+yolo-world,single,P4.opus,person,822,32.88,30.06,36.0,0,"person, upright human figure standing or walking on the street"
+yolo-world,single,P4.opus,pickup,50,6.17,3.97,10.61,0,"pickup truck, small blue four-wheeled vehicle with low open cargo bed"
+yolo-world,single,P4.opus,rickshaw,636,15.66,13.44,18.45,0,"rickshaw, three-wheeled pedal vehicle with colourful decorated rounded folding hood"
+yolo-world,single,P4.opus,rickshaw van,129,8.32,5.35,13.27,0,"rickshaw van, flat bare wooden platform on three large thin spoked wheels"
+yolo-world,single,P4.opus,truck,50,40.45,26.99,52.81,0,"truck, huge heavy vehicle with high yellow cabin and large cargo body"
+yolo-world,single,P4.sonnet,CNG,245,10.9,8.84,14.09,0,"CNG, small rounded green three-wheeled vehicle with front windscreen"
+yolo-world,single,P4.sonnet,bicycle,62,24.83,17.97,33.05,0,"bicycle, thin two-wheeled frame with large spoked wheels and pedals"
+yolo-world,single,P4.sonnet,bus,72,45.52,36.57,54.75,0,"bus, huge long colourful vehicle with many side passenger windows"
+yolo-world,single,P4.sonnet,car,541,50.26,47.28,53.75,0,"car, low sleek enclosed four-wheeled vehicle with sloping windows"
+yolo-world,single,P4.sonnet,covered van,40,5.57,3.18,10.88,0,"covered van, medium vehicle with tall closed white rectangular cargo box"
+yolo-world,single,P4.sonnet,leguna,23,1.78,1.05,3.77,0,"leguna, small vehicle with open-sided railed rear cabin for riders"
+yolo-world,single,P4.sonnet,microbus,87,30.65,21.45,41.59,0,"microbus, tall boxy enclosed four-wheeled vehicle with flat rear window"
+yolo-world,single,P4.sonnet,motorcycle,335,26.21,23.03,30.26,0,"motorcycle, narrow two-wheeled engine machine with rider seen from behind"
+yolo-world,single,P4.sonnet,person,822,32.43,29.57,35.62,0,"person, upright human figure with two legs walking or standing"
+yolo-world,single,P4.sonnet,pickup,50,4.47,2.64,8.59,0,"pickup truck, small blue four-wheeled vehicle with open slatted cargo bed"
+yolo-world,single,P4.sonnet,rickshaw,636,18.21,15.56,21.65,0,"rickshaw, pedal-driven three-wheeler with folding decorated hood over rear seat"
+yolo-world,single,P4.sonnet,rickshaw van,129,9.31,6.02,14.75,0,"rickshaw van, bare flat wooden platform on three thin spoked wheels"
+yolo-world,single,P4.sonnet,truck,50,29.57,19.88,43.53,0,"truck, large heavy vehicle with tall cab and big cargo body"
+yolo-world,single,P5,CNG,245,0.2,0.04,0.72,0,সিএনজি
+yolo-world,single,P5,bicycle,62,0.0,0.0,0.0,0,সাইকেল
+yolo-world,single,P5,bus,72,0.07,0.0,0.55,0,বাস
+yolo-world,single,P5,car,541,0.01,0.0,0.04,0,গাড়ি
+yolo-world,single,P5,covered van,40,0.14,0.0,0.86,0,কাভার্ড ভ্যান
+yolo-world,single,P5,leguna,23,0.0,0.0,0.0,0,লেগুনা
+yolo-world,single,P5,microbus,87,0.0,0.0,0.0,0,মাইক্রোবাস
+yolo-world,single,P5,motorcycle,335,0.0,0.0,0.0,0,মোটরসাইকেল
+yolo-world,single,P5,person,822,0.83,0.49,1.45,0,পথচারী
+yolo-world,single,P5,pickup,50,0.0,0.0,0.0,0,পিকআপ
+yolo-world,single,P5,rickshaw,636,1.22,0.2,1.74,0,রিকশা
+yolo-world,single,P5,rickshaw van,129,0.0,0.0,0.0,0,ভ্যান
+yolo-world,single,P5,truck,50,0.0,0.0,0.0,0,ট্রাক
+yolo-world,single,P6.0,CNG,245,16.56,13.8,21.12,0,CNG auto
+yolo-world,single,P6.0,bicycle,62,8.67,5.11,15.45,0,cycle
+yolo-world,single,P6.0,car,541,55.11,52.35,58.47,0,private car
+yolo-world,single,P6.0,covered van,40,16.53,7.76,29.7,0,covered van truck
+yolo-world,single,P6.0,leguna,23,0.69,0.33,2.51,0,human hauler
+yolo-world,single,P6.0,microbus,87,24.28,16.02,34.28,0,micro bus
+yolo-world,single,P6.0,motorcycle,335,39.63,36.15,43.41,0,motorbike
+yolo-world,single,P6.0,pickup,50,3.86,2.74,5.77,0,pickup van
+yolo-world,single,P6.0,rickshaw,636,18.01,15.36,21.69,0,riksha
+yolo-world,single,P6.0,rickshaw van,129,0.09,0.03,0.22,0,van gari
+yolo-world,single,P6.0,truck,50,34.6,22.24,46.37,0,lorry
+yolo-world,single,P6.1,CNG,245,10.21,8.4,13.27,0,baby taxi
+yolo-world,single,P6.1,leguna,23,0.52,0.02,2.57,0,tempo
+yolo-world,single,P6.1,microbus,87,42.48,33.03,52.21,0,hiace
+yolo-world,single,P6.1,motorcycle,335,16.82,14.71,19.78,0,bike
+yolo-world,single,P6.1,rickshaw van,129,0.57,0.37,0.86,0,pedal van
+yoloe,full,C1,bicycle,62,0.0,0.0,0.0,0,wug
+yoloe,full,C1,car,541,0.0,0.0,0.0,0,blicket
+yoloe,full,C1,motorcycle,335,0.6,0.35,0.99,0,dax
+yoloe,full,C1,person,822,4.82,3.85,6.31,0,fep
+yoloe,full,P0,CNG,245,0.0,0.0,0.0,0,CNG
+yoloe,full,P0,bicycle,62,15.04,8.85,23.15,0,bicycle
+yoloe,full,P0,bus,72,33.9,24.92,44.35,0,bus
+yoloe,full,P0,car,541,48.79,45.83,52.03,0,car
+yoloe,full,P0,covered van,40,0.95,0.1,3.55,0,covered van
+yoloe,full,P0,leguna,23,0.0,0.0,0.0,0,leguna
+yoloe,full,P0,microbus,87,14.55,7.79,23.25,0,microbus
+yoloe,full,P0,motorcycle,335,16.16,13.56,19.19,0,motorcycle
+yoloe,full,P0,person,822,23.05,20.3,25.97,0,person
+yoloe,full,P0,pickup,50,5.66,1.48,13.44,0,pickup truck
+yoloe,full,P0,rickshaw,636,0.14,0.04,0.35,0,rickshaw
+yoloe,full,P0,rickshaw van,129,0.29,0.11,0.67,0,rickshaw van
+yoloe,full,P0,truck,50,23.4,13.99,36.14,0,truck
+yoloe,full,P1,CNG,245,2.04,0.66,3.73,0,auto rickshaw
+yoloe,full,P1,bicycle,62,15.34,8.92,23.51,0,bicycle
+yoloe,full,P1,bus,72,33.17,23.72,44.22,0,bus
+yoloe,full,P1,car,541,49.33,46.51,52.47,0,car
+yoloe,full,P1,covered van,40,29.83,20.67,41.32,0,box truck
+yoloe,full,P1,leguna,23,0.92,0.09,3.25,0,shared minibus
+yoloe,full,P1,microbus,87,1.78,0.0,3.56,0,minivan
+yoloe,full,P1,motorcycle,335,17.89,15.38,20.83,0,motorcycle
+yoloe,full,P1,person,822,25.44,22.9,28.23,0,pedestrian
+yoloe,full,P1,pickup,50,5.63,1.44,13.4,0,pickup truck
+yoloe,full,P1,rickshaw,636,1.09,0.08,1.28,0,cycle rickshaw
+yoloe,full,P1,rickshaw van,129,0.63,0.32,1.31,0,cargo tricycle
+yoloe,full,P1,truck,50,26.7,14.7,40.79,0,truck
+yoloe,full,P2.opus,CNG,245,7.39,4.6,10.7,0,compact green three-wheeled vehicle with enclosed cabin and rounded roof
+yoloe,full,P2.opus,bicycle,62,4.89,2.76,8.65,0,slim two-wheeled pedal vehicle with thin frame and spoked wheels
+yoloe,full,P2.opus,bus,72,8.87,4.88,15.22,0,very large long passenger vehicle with rows of side windows
+yoloe,full,P2.opus,car,541,40.39,37.12,43.9,0,low four-wheeled passenger vehicle with smooth silver or white body
+yoloe,full,P2.opus,covered van,40,10.6,2.86,20.45,0,medium four-wheeled vehicle with tall white closed cargo box
+yoloe,full,P2.opus,leguna,23,0.0,0.0,0.02,0,small four-wheeled vehicle with roofed open rear passenger benches
+yoloe,full,P2.opus,microbus,87,19.04,11.76,27.42,0,tall boxy enclosed passenger vehicle with large upright rear window
+yoloe,full,P2.opus,motorcycle,335,13.43,11.06,16.25,0,two-wheeled motorised vehicle with thick tyres and red tail light
+yoloe,full,P2.opus,person,822,27.0,24.51,29.51,0,upright human figure standing or walking on the street
+yoloe,full,P2.opus,pickup,50,7.63,3.1,15.99,0,small blue four-wheeled vehicle with low open cargo bed
+yoloe,full,P2.opus,rickshaw,636,14.78,12.34,17.71,0,three-wheeled pedal vehicle with colourful decorated rounded folding hood
+yoloe,full,P2.opus,rickshaw van,129,3.58,1.48,6.57,0,flat bare wooden platform on three large thin spoked wheels
+yoloe,full,P2.opus,truck,50,29.71,20.26,43.05,0,huge heavy vehicle with high yellow cabin and large cargo body
+yoloe,full,P2.sonnet,CNG,245,3.35,1.63,5.19,0,small rounded green three-wheeled vehicle with front windscreen
+yoloe,full,P2.sonnet,bicycle,62,13.19,7.46,21.39,0,thin two-wheeled frame with large spoked wheels and pedals
+yoloe,full,P2.sonnet,bus,72,16.45,9.5,25.65,0,huge long colourful vehicle with many side passenger windows
+yoloe,full,P2.sonnet,car,541,13.74,11.52,17.16,0,low sleek enclosed four-wheeled vehicle with sloping windows
+yoloe,full,P2.sonnet,covered van,40,12.46,3.64,22.71,0,medium vehicle with tall closed white rectangular cargo box
+yoloe,full,P2.sonnet,leguna,23,0.1,0.0,0.96,0,small vehicle with open-sided railed rear cabin for riders
+yoloe,full,P2.sonnet,microbus,87,0.0,0.0,0.02,0,tall boxy enclosed four-wheeled vehicle with flat rear window
+yoloe,full,P2.sonnet,motorcycle,335,13.05,10.95,15.76,0,narrow two-wheeled engine machine with rider seen from behind
+yoloe,full,P2.sonnet,person,822,26.38,23.57,29.19,0,upright human figure with two legs walking or standing
+yoloe,full,P2.sonnet,pickup,50,8.78,4.17,16.65,0,small blue four-wheeled vehicle with open slatted cargo bed
+yoloe,full,P2.sonnet,rickshaw,636,19.12,16.31,22.52,0,pedal-driven three-wheeler with folding decorated hood over rear seat
+yoloe,full,P2.sonnet,rickshaw van,129,2.94,0.84,5.34,0,bare flat wooden platform on three thin spoked wheels
+yoloe,full,P2.sonnet,truck,50,24.99,17.16,37.01,0,large heavy vehicle with tall cab and big cargo body
+yoloe,full,P3,CNG,245,0.89,0.0,2.02,0,"Small three-wheeled motorized taxi, typically yellow, carrying passengers"
+yoloe,full,P3,bus,72,14.16,7.34,22.94,0,Large rectangular yellow coach carrying passengers
+yoloe,full,P3,car,541,35.79,32.4,39.32,0,Medium-sized four-wheeled sedan carrying passengers
+yoloe,full,P3,covered van,40,33.5,22.41,44.91,0,Large boxy cargo delivery truck
+yoloe,full,P3,leguna,23,4.68,1.28,14.45,0,"Small boxy, four-wheel bus carries passengers"
+yoloe,full,P3,microbus,87,4.27,2.26,7.51,0,"Compact van, four wheels, cabin, mostly red, carries passengers"
+yoloe,full,P3,motorcycle,335,8.56,6.74,10.84,0,"Two-wheeled, metal body scooter, red, passenger"
+yoloe,full,P3,pickup,50,3.77,0.02,10.31,0,Large boxy four-wheeled cargo carrier
+yoloe,full,P3,rickshaw,636,22.79,19.7,26.45,0,Small open three-wheeled vehicle carries passengers
+yoloe,full,P3,rickshaw van,129,1.61,0.91,2.71,0,Small three-wheeled open cargo vehicle
+yoloe,full,P3,truck,50,0.0,0.0,0.0,0,Large boxy four-wheeled cargo carrier
+yoloe,full,P4.opus,CNG,245,10.25,7.06,14.34,0,"CNG, compact green three-wheeled vehicle with enclosed cabin and rounded roof"
+yoloe,full,P4.opus,bicycle,62,10.0,4.87,17.89,0,"bicycle, slim two-wheeled pedal vehicle with thin frame and spoked wheels"
+yoloe,full,P4.opus,bus,72,19.92,12.1,30.26,0,"bus, very large long passenger vehicle with rows of side windows"
+yoloe,full,P4.opus,car,541,47.07,44.09,50.42,0,"car, low four-wheeled passenger vehicle with smooth silver or white body"
+yoloe,full,P4.opus,covered van,40,6.65,1.47,15.32,0,"covered van, medium four-wheeled vehicle with tall white closed cargo box"
+yoloe,full,P4.opus,leguna,23,0.0,0.0,0.0,0,"leguna, small four-wheeled vehicle with roofed open rear passenger benches"
+yoloe,full,P4.opus,microbus,87,12.53,6.5,20.44,0,"microbus, tall boxy enclosed passenger vehicle with large upright rear window"
+yoloe,full,P4.opus,motorcycle,335,16.14,13.77,19.03,0,"motorcycle, two-wheeled motorised vehicle with thick tyres and red tail light"
+yoloe,full,P4.opus,person,822,27.79,25.16,30.41,0,"person, upright human figure standing or walking on the street"
+yoloe,full,P4.opus,pickup,50,25.86,16.23,36.2,0,"pickup truck, small blue four-wheeled vehicle with low open cargo bed"
+yoloe,full,P4.opus,rickshaw,636,5.63,4.24,7.31,0,"rickshaw, three-wheeled pedal vehicle with colourful decorated rounded folding hood"
+yoloe,full,P4.opus,rickshaw van,129,9.86,6.81,14.64,0,"rickshaw van, flat bare wooden platform on three large thin spoked wheels"
+yoloe,full,P4.opus,truck,50,26.45,18.16,38.78,0,"truck, huge heavy vehicle with high yellow cabin and large cargo body"
+yoloe,full,P4.sonnet,CNG,245,11.8,8.26,16.11,0,"CNG, small rounded green three-wheeled vehicle with front windscreen"
+yoloe,full,P4.sonnet,bicycle,62,14.33,8.21,22.14,0,"bicycle, thin two-wheeled frame with large spoked wheels and pedals"
+yoloe,full,P4.sonnet,bus,72,28.61,19.92,38.49,0,"bus, huge long colourful vehicle with many side passenger windows"
+yoloe,full,P4.sonnet,car,541,41.02,37.9,44.71,0,"car, low sleek enclosed four-wheeled vehicle with sloping windows"
+yoloe,full,P4.sonnet,covered van,40,8.34,1.17,17.88,0,"covered van, medium vehicle with tall closed white rectangular cargo box"
+yoloe,full,P4.sonnet,leguna,23,0.0,0.0,0.0,0,"leguna, small vehicle with open-sided railed rear cabin for riders"
+yoloe,full,P4.sonnet,microbus,87,0.0,0.0,0.0,0,"microbus, tall boxy enclosed four-wheeled vehicle with flat rear window"
+yoloe,full,P4.sonnet,motorcycle,335,16.2,13.9,19.14,0,"motorcycle, narrow two-wheeled engine machine with rider seen from behind"
+yoloe,full,P4.sonnet,person,822,27.73,25.03,30.52,0,"person, upright human figure with two legs walking or standing"
+yoloe,full,P4.sonnet,pickup,50,23.52,14.34,32.89,0,"pickup truck, small blue four-wheeled vehicle with open slatted cargo bed"
+yoloe,full,P4.sonnet,rickshaw,636,7.07,5.31,8.84,0,"rickshaw, pedal-driven three-wheeler with folding decorated hood over rear seat"
+yoloe,full,P4.sonnet,rickshaw van,129,10.57,7.28,15.1,0,"rickshaw van, bare flat wooden platform on three thin spoked wheels"
+yoloe,full,P4.sonnet,truck,50,22.13,14.56,33.91,0,"truck, large heavy vehicle with tall cab and big cargo body"
+yoloe,full,P5,CNG,245,0.01,0.0,0.06,0,সিএনজি
+yoloe,full,P5,bicycle,62,0.0,0.0,0.0,0,সাইকেল
+yoloe,full,P5,bus,72,0.0,0.0,0.0,0,বাস
+yoloe,full,P5,car,541,0.04,0.0,0.13,0,গাড়ি
+yoloe,full,P5,covered van,40,0.0,0.0,0.0,0,কাভার্ড ভ্যান
+yoloe,full,P5,leguna,23,0.0,0.0,0.0,0,লেগুনা
+yoloe,full,P5,microbus,87,0.0,0.0,0.0,0,মাইক্রোবাস
+yoloe,full,P5,motorcycle,335,0.0,0.0,0.0,0,মোটরসাইকেল
+yoloe,full,P5,person,822,0.0,0.0,0.0,0,পথচারী
+yoloe,full,P5,pickup,50,0.0,0.0,0.0,0,পিকআপ
+yoloe,full,P5,rickshaw,636,0.0,0.0,0.0,0,রিকশা
+yoloe,full,P5,rickshaw van,129,0.0,0.0,0.0,0,ভ্যান
+yoloe,full,P5,truck,50,0.0,0.0,0.0,0,ট্রাক
+yoloe,full,P6.0,CNG,245,1.31,0.32,3.45,0,CNG auto
+yoloe,full,P6.0,bicycle,62,9.94,6.12,15.67,0,cycle
+yoloe,full,P6.0,car,541,40.4,37.07,43.79,0,private car
+yoloe,full,P6.0,covered van,40,17.11,8.54,28.35,0,covered van truck
+yoloe,full,P6.0,leguna,23,0.0,0.0,0.0,0,human hauler
+yoloe,full,P6.0,microbus,87,5.94,1.98,11.88,0,micro bus
+yoloe,full,P6.0,motorcycle,335,14.64,12.12,17.53,0,motorbike
+yoloe,full,P6.0,pickup,50,1.4,0.34,3.76,0,pickup van
+yoloe,full,P6.0,rickshaw,636,8.53,6.45,11.0,0,riksha
+yoloe,full,P6.0,rickshaw van,129,0.0,0.0,0.0,0,van gari
+yoloe,full,P6.0,truck,50,5.17,2.41,10.45,0,lorry
+yoloe,full,P6.1,CNG,245,0.46,0.0,1.79,0,baby taxi
+yoloe,full,P6.1,leguna,23,0.0,0.0,0.0,0,tempo
+yoloe,full,P6.1,microbus,87,0.0,0.0,0.0,0,hiace
+yoloe,full,P6.1,motorcycle,335,10.76,8.54,13.84,0,bike
+yoloe,full,P6.1,rickshaw van,129,0.0,0.0,0.0,0,pedal van
+yoloe,single,C1,bicycle,62,0.0,0.0,0.0,0,wug
+yoloe,single,C1,car,541,0.0,0.0,0.01,0,blicket
+yoloe,single,C1,motorcycle,335,0.72,0.5,1.04,0,dax
+yoloe,single,C1,person,822,2.79,2.19,3.7,0,fep
+yoloe,single,P0,CNG,245,17.03,13.5,21.4,0,CNG
+yoloe,single,P0,bicycle,62,15.81,9.55,23.85,0,bicycle
+yoloe,single,P0,bus,72,35.99,26.62,46.49,0,bus
+yoloe,single,P0,car,541,50.17,47.46,53.24,0,car
+yoloe,single,P0,covered van,40,7.03,4.33,13.04,0,covered van
+yoloe,single,P0,leguna,23,1.41,0.21,8.45,0,leguna
+yoloe,single,P0,microbus,87,29.72,21.58,39.57,0,microbus
+yoloe,single,P0,motorcycle,335,17.87,15.25,20.85,0,motorcycle
+yoloe,single,P0,person,822,23.04,20.28,25.98,0,person
+yoloe,single,P0,pickup,50,21.72,13.89,33.64,0,pickup truck
+yoloe,single,P0,rickshaw,636,14.52,12.12,17.41,0,rickshaw
+yoloe,single,P0,rickshaw van,129,1.39,1.0,2.01,0,rickshaw van
+yoloe,single,P0,truck,50,24.12,14.78,36.84,0,truck
+yoloe,single,P1,CNG,245,17.29,14.86,21.97,0,auto rickshaw
+yoloe,single,P1,bicycle,62,15.81,9.55,23.85,0,bicycle
+yoloe,single,P1,bus,72,35.99,26.62,46.49,0,bus
+yoloe,single,P1,car,541,50.17,47.46,53.24,0,car
+yoloe,single,P1,covered van,40,40.48,30.47,51.25,0,box truck
+yoloe,single,P1,leguna,23,4.25,2.4,8.67,0,shared minibus
+yoloe,single,P1,microbus,87,14.33,10.42,19.77,0,minivan
+yoloe,single,P1,motorcycle,335,17.87,15.25,20.85,0,motorcycle
+yoloe,single,P1,person,822,27.3,24.98,29.91,0,pedestrian
+yoloe,single,P1,pickup,50,21.72,13.89,33.64,0,pickup truck
+yoloe,single,P1,rickshaw,636,16.46,13.75,19.01,0,cycle rickshaw
+yoloe,single,P1,rickshaw van,129,2.03,1.48,2.99,0,cargo tricycle
+yoloe,single,P1,truck,50,24.12,14.78,36.84,0,truck
+yoloe,single,P2.opus,CNG,245,18.38,15.06,22.63,0,compact green three-wheeled vehicle with enclosed cabin and rounded roof
+yoloe,single,P2.opus,bicycle,62,3.02,1.67,5.63,0,slim two-wheeled pedal vehicle with thin frame and spoked wheels
+yoloe,single,P2.opus,bus,72,8.48,5.79,12.62,0,very large long passenger vehicle with rows of side windows
+yoloe,single,P2.opus,car,541,41.43,38.24,45.1,0,low four-wheeled passenger vehicle with smooth silver or white body
+yoloe,single,P2.opus,covered van,40,13.71,5.56,25.14,0,medium four-wheeled vehicle with tall white closed cargo box
+yoloe,single,P2.opus,leguna,23,0.96,0.51,2.04,0,small four-wheeled vehicle with roofed open rear passenger benches
+yoloe,single,P2.opus,microbus,87,26.53,18.0,35.96,0,tall boxy enclosed passenger vehicle with large upright rear window
+yoloe,single,P2.opus,motorcycle,335,8.16,6.68,10.17,0,two-wheeled motorised vehicle with thick tyres and red tail light
+yoloe,single,P2.opus,person,822,26.84,24.34,29.39,0,upright human figure standing or walking on the street
+yoloe,single,P2.opus,pickup,50,5.01,2.88,8.86,0,small blue four-wheeled vehicle with low open cargo bed
+yoloe,single,P2.opus,rickshaw,636,23.62,20.43,27.38,0,three-wheeled pedal vehicle with colourful decorated rounded folding hood
+yoloe,single,P2.opus,rickshaw van,129,8.15,5.28,11.6,0,flat bare wooden platform on three large thin spoked wheels
+yoloe,single,P2.opus,truck,50,26.61,17.51,39.36,0,huge heavy vehicle with high yellow cabin and large cargo body
+yoloe,single,P2.sonnet,CNG,245,17.07,13.59,21.35,0,small rounded green three-wheeled vehicle with front windscreen
+yoloe,single,P2.sonnet,bicycle,62,13.3,7.61,21.49,0,thin two-wheeled frame with large spoked wheels and pedals
+yoloe,single,P2.sonnet,bus,72,23.31,16.34,31.96,0,huge long colourful vehicle with many side passenger windows
+yoloe,single,P2.sonnet,car,541,18.26,16.45,20.12,0,low sleek enclosed four-wheeled vehicle with sloping windows
+yoloe,single,P2.sonnet,covered van,40,22.06,10.92,33.47,0,medium vehicle with tall closed white rectangular cargo box
+yoloe,single,P2.sonnet,leguna,23,1.16,0.66,2.23,0,small vehicle with open-sided railed rear cabin for riders
+yoloe,single,P2.sonnet,microbus,87,8.2,5.6,13.79,0,tall boxy enclosed four-wheeled vehicle with flat rear window
+yoloe,single,P2.sonnet,motorcycle,335,7.1,5.94,8.93,0,narrow two-wheeled engine machine with rider seen from behind
+yoloe,single,P2.sonnet,person,822,27.52,24.78,30.26,0,upright human figure with two legs walking or standing
+yoloe,single,P2.sonnet,pickup,50,5.37,3.36,8.69,0,small blue four-wheeled vehicle with open slatted cargo bed
+yoloe,single,P2.sonnet,rickshaw,636,25.43,22.16,29.05,0,pedal-driven three-wheeler with folding decorated hood over rear seat
+yoloe,single,P2.sonnet,rickshaw van,129,7.52,4.86,10.83,0,bare flat wooden platform on three thin spoked wheels
+yoloe,single,P2.sonnet,truck,50,22.37,14.83,33.49,0,large heavy vehicle with tall cab and big cargo body
+yoloe,single,P3,CNG,245,12.78,10.34,16.57,0,"Small three-wheeled motorized taxi, typically yellow, carrying passengers"
+yoloe,single,P3,bus,72,16.42,10.86,24.78,0,Large rectangular yellow coach carrying passengers
+yoloe,single,P3,car,541,38.71,35.84,42.54,0,Medium-sized four-wheeled sedan carrying passengers
+yoloe,single,P3,covered van,40,32.36,21.36,43.58,0,Large boxy cargo delivery truck
+yoloe,single,P3,leguna,23,5.67,2.53,12.96,0,"Small boxy, four-wheel bus carries passengers"
+yoloe,single,P3,microbus,87,7.34,5.48,10.22,0,"Compact van, four wheels, cabin, mostly red, carries passengers"
+yoloe,single,P3,motorcycle,335,7.35,6.02,9.41,0,"Two-wheeled, metal body scooter, red, passenger"
+yoloe,single,P3,pickup,50,3.8,2.37,6.98,0,Large boxy four-wheeled cargo carrier
+yoloe,single,P3,rickshaw,636,25.89,22.54,29.68,0,Small open three-wheeled vehicle carries passengers
+yoloe,single,P3,rickshaw van,129,1.67,1.18,2.43,0,Small three-wheeled open cargo vehicle
+yoloe,single,P3,truck,50,4.25,2.46,7.14,0,Large boxy four-wheeled cargo carrier
+yoloe,single,P4.opus,CNG,245,20.21,16.47,24.96,0,"CNG, compact green three-wheeled vehicle with enclosed cabin and rounded roof"
+yoloe,single,P4.opus,bicycle,62,10.06,5.03,18.0,0,"bicycle, slim two-wheeled pedal vehicle with thin frame and spoked wheels"
+yoloe,single,P4.opus,bus,72,23.04,16.61,32.14,0,"bus, very large long passenger vehicle with rows of side windows"
+yoloe,single,P4.opus,car,541,51.17,48.58,54.28,0,"car, low four-wheeled passenger vehicle with smooth silver or white body"
+yoloe,single,P4.opus,covered van,40,11.54,5.13,20.98,0,"covered van, medium four-wheeled vehicle with tall white closed cargo box"
+yoloe,single,P4.opus,leguna,23,1.13,0.66,2.23,0,"leguna, small four-wheeled vehicle with roofed open rear passenger benches"
+yoloe,single,P4.opus,microbus,87,31.22,22.98,40.83,0,"microbus, tall boxy enclosed passenger vehicle with large upright rear window"
+yoloe,single,P4.opus,motorcycle,335,14.73,12.45,17.58,0,"motorcycle, two-wheeled motorised vehicle with thick tyres and red tail light"
+yoloe,single,P4.opus,person,822,27.7,25.11,30.32,0,"person, upright human figure standing or walking on the street"
+yoloe,single,P4.opus,pickup,50,26.67,17.0,36.75,0,"pickup truck, small blue four-wheeled vehicle with low open cargo bed"
+yoloe,single,P4.opus,rickshaw,636,23.52,20.3,27.32,0,"rickshaw, three-wheeled pedal vehicle with colourful decorated rounded folding hood"
+yoloe,single,P4.opus,rickshaw van,129,7.28,4.85,11.1,0,"rickshaw van, flat bare wooden platform on three large thin spoked wheels"
+yoloe,single,P4.opus,truck,50,25.05,16.99,36.75,0,"truck, huge heavy vehicle with high yellow cabin and large cargo body"
+yoloe,single,P4.sonnet,CNG,245,21.1,17.24,25.91,0,"CNG, small rounded green three-wheeled vehicle with front windscreen"
+yoloe,single,P4.sonnet,bicycle,62,14.55,8.53,22.45,0,"bicycle, thin two-wheeled frame with large spoked wheels and pedals"
+yoloe,single,P4.sonnet,bus,72,32.85,24.24,42.79,0,"bus, huge long colourful vehicle with many side passenger windows"
+yoloe,single,P4.sonnet,car,541,44.93,42.26,48.35,0,"car, low sleek enclosed four-wheeled vehicle with sloping windows"
+yoloe,single,P4.sonnet,covered van,40,15.29,6.83,26.3,0,"covered van, medium vehicle with tall closed white rectangular cargo box"
+yoloe,single,P4.sonnet,leguna,23,1.44,0.85,2.53,0,"leguna, small vehicle with open-sided railed rear cabin for riders"
+yoloe,single,P4.sonnet,microbus,87,30.07,21.79,39.57,0,"microbus, tall boxy enclosed four-wheeled vehicle with flat rear window"
+yoloe,single,P4.sonnet,motorcycle,335,14.66,12.42,17.55,0,"motorcycle, narrow two-wheeled engine machine with rider seen from behind"
+yoloe,single,P4.sonnet,person,822,28.04,25.25,30.72,0,"person, upright human figure with two legs walking or standing"
+yoloe,single,P4.sonnet,pickup,50,28.31,18.88,38.1,0,"pickup truck, small blue four-wheeled vehicle with open slatted cargo bed"
+yoloe,single,P4.sonnet,rickshaw,636,25.01,21.72,28.76,0,"rickshaw, pedal-driven three-wheeler with folding decorated hood over rear seat"
+yoloe,single,P4.sonnet,rickshaw van,129,7.92,5.35,11.72,0,"rickshaw van, bare flat wooden platform on three thin spoked wheels"
+yoloe,single,P4.sonnet,truck,50,20.65,13.61,31.73,0,"truck, large heavy vehicle with tall cab and big cargo body"
+yoloe,single,P5,CNG,245,0.03,0.01,0.08,0,সিএনজি
+yoloe,single,P5,bicycle,62,0.17,0.01,0.86,0,সাইকেল
+yoloe,single,P5,bus,72,0.0,0.0,0.02,0,বাস
+yoloe,single,P5,car,541,0.04,0.01,0.11,0,গাড়ি
+yoloe,single,P5,covered van,40,0.0,0.0,0.0,0,কাভার্ড ভ্যান
+yoloe,single,P5,leguna,23,0.0,0.0,0.0,0,লেগুনা
+yoloe,single,P5,microbus,87,0.0,0.0,0.0,0,মাইক্রোবাস
+yoloe,single,P5,motorcycle,335,1.3,0.82,2.23,0,মোটরসাইকেল
+yoloe,single,P5,person,822,0.01,0.0,0.03,0,পথচারী
+yoloe,single,P5,pickup,50,0.0,0.0,0.0,0,পিকআপ
+yoloe,single,P5,rickshaw,636,2.65,1.72,4.14,0,রিকশা
+yoloe,single,P5,rickshaw van,129,0.06,0.01,0.22,0,ভ্যান
+yoloe,single,P5,truck,50,0.02,0.0,0.14,0,ট্রাক
+yoloe,single,P6.0,CNG,245,16.71,13.07,21.41,0,CNG auto
+yoloe,single,P6.0,bicycle,62,9.29,5.53,14.86,0,cycle
+yoloe,single,P6.0,car,541,50.28,47.56,53.33,0,private car
+yoloe,single,P6.0,covered van,40,18.2,10.05,29.05,0,covered van truck
+yoloe,single,P6.0,leguna,23,0.6,0.3,1.22,0,human hauler
+yoloe,single,P6.0,microbus,87,26.15,18.18,35.76,0,micro bus
+yoloe,single,P6.0,motorcycle,335,17.54,14.79,20.51,0,motorbike
+yoloe,single,P6.0,pickup,50,4.89,3.2,7.87,0,pickup van
+yoloe,single,P6.0,rickshaw,636,20.03,16.96,23.44,0,riksha
+yoloe,single,P6.0,rickshaw van,129,0.08,0.05,0.13,0,van gari
+yoloe,single,P6.0,truck,50,17.33,10.52,27.8,0,lorry
+yoloe,single,P6.1,CNG,245,11.33,8.68,15.28,0,baby taxi
+yoloe,single,P6.1,leguna,23,0.36,0.17,0.8,0,tempo
+yoloe,single,P6.1,microbus,87,32.47,24.21,42.23,0,hiace
+yoloe,single,P6.1,motorcycle,335,6.36,5.18,8.22,0,bike
+yoloe,single,P6.1,rickshaw van,129,0.41,0.27,0.6,0,pedal van

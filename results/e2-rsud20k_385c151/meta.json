@@ -1,0 +1,9 @@
+{
+ "e1": "results/e1-rsud20k_20261224-1802_0f0bee0",
+ "sup": "results/sup-rsud20k_20261209-0949_96da998",
+ "out": "results/e2-rsud20k_385c151",
+ "n_boot": 1000,
+ "workers": 6,
+ "n_images": 400,
+ "commit": "385c1516619c41ae8367e4877fcce35c6940c9a7"
+}

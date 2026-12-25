@@ -1,0 +1,23 @@
+[{"stream_name":"stderr","time":22.361235312,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":22.361277605,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.361283206,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.361306576,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":72.891649099,"data":"2 GPU(s)\n"}
+,{"stream_name":"stdout","time":8209.626918358,"data":"gdino-tiny_single: ok (gpu 1)\n"}
+,{"stream_name":"stdout","time":9886.502103674,"data":"gdino-base_single: ok (gpu 0)\n"}
+,{"stream_name":"stdout","time":11814.45159933,"data":"yolo-world_single: ok (gpu 1)\n"}
+,{"stream_name":"stdout","time":12166.6131653,"data":"gdino-base_full: ok (gpu 0)\n"}
+,{"stream_name":"stdout","time":13762.340229001,"data":"gdino-tiny_full: ok (gpu 1)\n"}
+,{"stream_name":"stdout","time":15195.586106624,"data":"yoloe_single: ok (gpu 0)\n"}
+,{"stream_name":"stdout","time":16959.694504276,"data":"owlv2_single: ok (gpu 1)\n"}
+,{"stream_name":"stdout","time":17386.119611881,"data":"yolo-world_full: ok (gpu 1)\n"}
+,{"stream_name":"stdout","time":17742.945427295,"data":"yoloe_full: ok (gpu 1)\n"}
+,{"stream_name":"stdout","time":18163.856291343,"data":"owlv2_full: ok (gpu 0)\n"}
+,{"stream_name":"stdout","time":21106.422933393,"data":"owlv2_p7: ok (gpu 1)\n"}
+,{"stream_name":"stderr","time":21109.040033151,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":21109.040065136,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":21109.247292302,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":21109.247318606,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":21110.030001643,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":21110.899891161,"data":"[NbConvertApp] Writing 653812 bytes to __results__.html\n"}
+]

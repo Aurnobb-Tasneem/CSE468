@@ -37,3 +37,4 @@
 | 2026-12-10 | aurnobb | cse468-sup-bmd45 / sup-bmd45_20261209-2206_8a88dbd | Kaggle GPU | <= 0.79 | sup-bmd45 | 8a88dbd |
 | 2026-12-24 | aurnobb | cse468-e1-smoke-bnvd / e1-smoke-bnvd_20261223-2028_739fba3 | Kaggle GPU | ~0.97 (1.94 h for both smoke runs, from `kaggle quota`) | e1-smoke-bnvd | 739fba3 |
 | 2026-12-24 | aurnobb | cse468-e1-smoke-rsud20k / e1-smoke-rsud20k_20261223-2028_739fba3 | Kaggle GPU | ~0.97 (1.94 h for both smoke runs, from `kaggle quota`) | e1-smoke-rsud20k | 739fba3 |
+| 2026-12-25 | aurnobb | cse468-e1-rsud20k / e1-rsud20k_20261224-1802_0f0bee0 | Kaggle GPU | 5.86 (kaggle.log) | e1-rsud20k | 0f0bee0 |

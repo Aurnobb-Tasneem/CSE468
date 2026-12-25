@@ -362,3 +362,21 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - E2 figure script written and tested on made-up numbers only; the scatter's labels overlap and need fixing on the real data.
 - **Next:** E2 tables and figures when the runs land, then the demo and README.
 - Resumed at 02:17 local after the app closed: both E1 runs still running on Kaggle, pollers re-attached, Poribohon queued behind RSUD20K. Quota: 23.61 of 30 GPU-h left. Scatter figure fixed: every point sits at its true caption count, only labels are moved (checked on made-up numbers).
+
+### E1 + E2 on RSUD20K (dev subset): first real results
+- **Done:** all 11 E1 jobs, 5.86 GPU-h, [results/e1-rsud20k_20261224-1802_0f0bee0/](results/e1-rsud20k_20261224-1802_0f0bee0/) (raw predictions stay local). E2 with 1,000 paired resamples: [results/e2-rsud20k_385c151/](results/e2-rsud20k_385c151/) (`ap.csv`, `decomposition.csv`, `summary.json`). Figures: `figures/lexical_share_*`, `figures/ap_gap_*`. The supervised detector is scored on the same images. Person is excluded from group numbers.
+- **Name-free prompts help rare names a little and hurt common names** (class × model cells; single-class / full-vocabulary):
+
+| Group | Median lexical gain | Gain CI above 0 | Gain CI below 0 | Median gain, P2 only | Median lexical share |
+|---|---|---|---|---|---|
+| Unfamiliar name (5 classes, 25 cells) | +5.01 / +7.26 | 15 / 22 | 2 / 2 | +0.69 / +0.40 | 0.11 / 0.12 |
+| Familiar name (7 classes, 35 cells) | −9.16 / −7.48 | 2 / 6 | 23 / 19 | −16.33 / −12.58 | −0.36 / −0.19 |
+
+- **H1 is at best partly supported here.** The direction is as predicted, but the recovered share is small (median 11–12% of the gap), not "a large share". The gain uses the best of up to five name-free prompts, which biases it upward; the unbiased P2-only gain is near zero. Largest single-class shares: covered van 0.64 [0.44, 0.87] (YOLOE) and 0.59 [0.42, 0.83] (OWLv2), microbus 0.56 [0.40, 0.71] (OWLv2 exemplars; negative or not significant for the other four models).
+- **Leguna stays poor under every prompt:** best name-free AP 7.30 (OWLv2, 5 exemplars) against 37.54 supervised.
+- **Exploratory, not pre-registered:** the English category name (P1) often beats every description. OWLv2 single: CNG 18.74 → 40.6, microbus 20.57 → 45.2, covered van 2.9 → 31.3. P1 is not name-free, so the frozen lexical gain does not count it and may understate the naming problem. Needs a decision on how to report it.
+- **H3, first half holds:** Bangla-script median AP is 1.08 or lower for every model and mode. Grounding DINO reaches 11.01 on CNG, probably by detecting salient objects whatever the text says.
+- **C1 control:** with the nonce word, car AP falls to 0.26 or lower for OWLv2, YOLO-World and YOLOE, but Grounding DINO Base keeps 37.38 of 51.82 (Tiny 21.32 of 54.76). Grounding DINO's single-class scores therefore partly measure objectness, not word understanding.
+- **Caveats:** one dataset, dev only, CIs not corrected for multiple comparisons; `gain_p` of 0.0 means < 0.002.
+- **Correction:** the 06:25 chat update gave OWLv2's best leguna AP as 10.8; that was one exemplar seed. The three-seed mean is 7.30.
+- **Next:** the same for BNVD and Poribohon (both running).

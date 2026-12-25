@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[2]
 COLORS = {"familiar": "#257de0", "unfamiliar": "#f47230", "borderline": "#00b894"}
 MARKERS = {"familiar": "o", "unfamiliar": "s", "borderline": "D"}
-YLIM = (-0.5, 1.1)
+YLIM = (-1.0, 1.0)
 plt.rcParams.update({"font.size": 9, "text.color": "#191919", "axes.labelcolor": "#191919", "axes.edgecolor": "#bbbbbb",
                      "xtick.color": "#666666", "ytick.color": "#666666", "axes.spines.top": False,
                      "axes.spines.right": False, "pdf.fonttype": 42})
@@ -69,7 +69,7 @@ def share_figure(e2, mode, out):
             placed.append((x, ly))
             ax.annotate(c + ("" if shown == y else f" ({y:.1f})"), (x, shown), xytext=(x * 1.6, ly), fontsize=7,
                         va="center", color="#666666", arrowprops={"arrowstyle": "-", "color": "#cccccc", "lw": 0.6})
-        ax.set(xscale="log", xlim=(0.6, 1e6), ylim=(YLIM[0] - .1, YLIM[1] + .4), title=name,
+        ax.set(xscale="log", xlim=(0.6, 1e6), ylim=(YLIM[0] - .1, YLIM[1] + .15), title=name,
                xlabel="Name count in 3.3M captions + 1 (log)")
         ax.grid(axis="y", color="#efefef", lw=0.8, zorder=0)
     axes[0][0].set_ylabel("Lexical share of the gap (median of detectors)")
