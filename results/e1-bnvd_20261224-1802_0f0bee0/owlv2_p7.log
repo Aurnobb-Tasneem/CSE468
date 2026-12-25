@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:  60%|█████▉    | 250/418 [00:00<00:00, 2492.12it/s]Loading weights: 100%|██████████| 418/418 [00:00<00:00, 3698.35it/s]
+P7 k=1 seed=0: done at 193s
+P7 k=5 seed=0: done at 348s
+P7 k=1 seed=1: done at 520s
+P7 k=5 seed=1: done at 677s
+P7 k=1 seed=2: done at 846s
+P7 k=5 seed=2: done at 1004s

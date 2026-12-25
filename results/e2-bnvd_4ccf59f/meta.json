@@ -1,0 +1,9 @@
+{
+ "e1": "results/e1-bnvd_20261224-1802_0f0bee0",
+ "sup": "results/sup-bnvd_20261209-0937_6ddbb0f",
+ "out": "results/e2-bnvd_4ccf59f",
+ "n_boot": 1000,
+ "workers": 6,
+ "n_images": 400,
+ "commit": "7de03c64e4f57b6e37228f33eada83d94b890aaa"
+}

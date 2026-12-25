@@ -380,3 +380,19 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - **Caveats:** one dataset, dev only, CIs not corrected for multiple comparisons; `gain_p` of 0.0 means < 0.002.
 - **Correction:** the 06:25 chat update gave OWLv2's best leguna AP as 10.8; that was one exemplar seed. The three-seed mean is 7.30.
 - **Next:** the same for BNVD and Poribohon (both running).
+
+### E1 + E2 on BNVD (dev subset, 400 images)
+- **Done:** 11 jobs, 6.45 GPU-h, [results/e1-bnvd_20261224-1802_0f0bee0/](results/e1-bnvd_20261224-1802_0f0bee0/); E2 in [results/e2-bnvd_4ccf59f/](results/e2-bnvd_4ccf59f/). Figures now show both datasets.
+
+| Group (single-class / full-vocabulary) | Median lexical gain | Gain CI above 0 | Gain CI below 0 | Median gain, P2 only | Median lexical share |
+|---|---|---|---|---|---|
+| Unfamiliar name (8 classes, 40 cells) | +2.34 / +4.13 | 23 / 31 | 3 / 1 | +1.34 / +1.31 | 0.04 / 0.06 |
+| Familiar name (8 classes, 40 cells) | −3.95 / −5.08 | 7 / 5 | 22 / 21 | −9.45 / −8.44 | −0.11 / −0.11 |
+
+- **The direction replicates, the size is smaller still.** Rare names gain, common names lose, but the median recovered share is only 4–6% of the gap. H1's "large share" is not supported on either dataset.
+- **Two RSUD20K readings do not hold here:**
+  - *Leguna:* on RSUD20K nothing helped; on BNVD OWLv2 with one exemplar goes from 0.29 to 35.49 (three-seed mean; share 0.47), while the other four models gain nothing significant in single-class mode. So leguna is not simply an "appearance" failure; it depends on dataset and prompt type.
+  - *P1 for CNG:* "auto rickshaw" does **not** help OWLv2 on BNVD (24.96 → 17.93; RSUD20K 18.74 → 40.61). P1 does replicate for microbus ("minivan", 13.84 → 32.41). P1 is not a general fix. The exploratory median P1 − P0 for rare names is +5.98 / +2.92 (RSUD20K +3.79 / +4.89).
+- **Exemplars are the strongest name-free prompt for OWLv2** in several rare classes (leguna, easybike, rickshaw van, shopping van), but only OWLv2 was run with exemplars, so this is one model.
+- **H3 first half and C1 replicate:** Bangla-script medians are 0.42 or lower (highest single cells: Grounding DINO Base 13.16 in full mode, YOLO-World 9.82 in single mode). Nonce word for car: 0.02 or lower for OWLv2, YOLO-World and YOLOE; Grounding DINO Base keeps 6.16 of 22.93 (single) and 32.49 of 41.33 (full).
+- **Caveats:** as for RSUD20K. Several classes have only 50–55 instances. BNVD's supervised detector reaches 74.54 on leguna against 37.54 on RSUD20K, so lexical shares are not directly comparable across datasets.

@@ -1,0 +1,190 @@
+{
+ "single / familiar name": {
+  "classes": [
+   "bicycle",
+   "bus",
+   "car",
+   "motorcycle",
+   "pickup",
+   "rickshaw",
+   "truck",
+   "wheelbarrow"
+  ],
+  "cells (class x model)": 40,
+  "lexical_gain": {
+   "median": -3.95,
+   "CI above 0": 7,
+   "CI below 0": 22
+  },
+  "p2_gain": {
+   "median": -9.45,
+   "CI above 0": 3,
+   "CI below 0": 31
+  },
+  "median lexical_share": -0.11,
+  "exploratory: median P1 - P0": 0.0
+ },
+ "single / unfamiliar name": {
+  "classes": [
+   "CNG",
+   "bhotbhoti",
+   "easybike",
+   "leguna",
+   "microbus",
+   "power tiller",
+   "rickshaw van",
+   "shopping van"
+  ],
+  "cells (class x model)": 40,
+  "lexical_gain": {
+   "median": 2.34,
+   "CI above 0": 23,
+   "CI below 0": 3
+  },
+  "p2_gain": {
+   "median": 1.34,
+   "CI above 0": 20,
+   "CI below 0": 10
+  },
+  "median lexical_share": 0.04,
+  "exploratory: median P1 - P0": 5.98
+ },
+ "single / P5 Bangla script AP": {
+  "gdino-base": {
+   "median": 0.42,
+   "max": 4.03
+  },
+  "gdino-tiny": {
+   "median": 0.34,
+   "max": 1.33
+  },
+  "owlv2": {
+   "median": 0.07,
+   "max": 0.43
+  },
+  "yolo-world": {
+   "median": 0.08,
+   "max": 9.82
+  },
+  "yoloe": {
+   "median": 0.03,
+   "max": 1.3
+  }
+ },
+ "single / C1 nonce vs P0 (car)": {
+  "gdino-base": [
+   6.16,
+   22.93
+  ],
+  "gdino-tiny": [
+   4.41,
+   21.48
+  ],
+  "owlv2": [
+   0.02,
+   38.47
+  ],
+  "yolo-world": [
+   0.0,
+   30.1
+  ],
+  "yoloe": [
+   0.0,
+   49.2
+  ]
+ },
+ "full / familiar name": {
+  "classes": [
+   "bicycle",
+   "bus",
+   "car",
+   "motorcycle",
+   "pickup",
+   "rickshaw",
+   "truck",
+   "wheelbarrow"
+  ],
+  "cells (class x model)": 40,
+  "lexical_gain": {
+   "median": -5.08,
+   "CI above 0": 5,
+   "CI below 0": 21
+  },
+  "p2_gain": {
+   "median": -8.44,
+   "CI above 0": 2,
+   "CI below 0": 32
+  },
+  "median lexical_share": -0.11,
+  "exploratory: median P1 - P0": 0.13
+ },
+ "full / unfamiliar name": {
+  "classes": [
+   "CNG",
+   "bhotbhoti",
+   "easybike",
+   "leguna",
+   "microbus",
+   "power tiller",
+   "rickshaw van",
+   "shopping van"
+  ],
+  "cells (class x model)": 40,
+  "lexical_gain": {
+   "median": 4.13,
+   "CI above 0": 31,
+   "CI below 0": 1
+  },
+  "p2_gain": {
+   "median": 1.31,
+   "CI above 0": 25,
+   "CI below 0": 5
+  },
+  "median lexical_share": 0.06,
+  "exploratory: median P1 - P0": 2.92
+ },
+ "full / P5 Bangla script AP": {
+  "gdino-base": {
+   "median": 0.11,
+   "max": 13.16
+  },
+  "gdino-tiny": {
+   "median": 0.01,
+   "max": 1.3
+  },
+  "owlv2": {
+   "median": 0.0,
+   "max": 0.21
+  },
+  "yolo-world": {
+   "median": 0.0,
+   "max": 1.18
+  },
+  "yoloe": {
+   "median": 0.0,
+   "max": 0.02
+  }
+ },
+ "full / C1 nonce vs P0 (car)": {
+  "gdino-base": [
+   32.49,
+   41.33
+  ],
+  "gdino-tiny": [
+   5.0,
+   40.46
+  ],
+  "owlv2": [
+   0.0,
+   36.73
+  ],
+  "yolo-world": [
+   0.0,
+   48.67
+  ],
+  "yoloe": [
+   0.0,
+   48.77
+  ]
+ }
+}

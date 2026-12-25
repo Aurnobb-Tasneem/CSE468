@@ -1,0 +1,25 @@
+{
+ "dataset": "bangladeshi-native",
+ "split": "",
+ "split_file": "splits/bnvd/dev_subset.txt",
+ "model": "gdino-base",
+ "prompts": "prompts/v1.json",
+ "conditions": "P0,P1,P2,P3,P4,P5,P6,C1",
+ "mode": "full",
+ "max_images": 0,
+ "n_boot": 0,
+ "data_base": "/kaggle/input",
+ "fp16": true,
+ "out": "results/e1-bnvd_20261224-1802_0f0bee0/gdino-base_full",
+ "n_images": 400,
+ "checkpoint": [
+  "IDEA-Research/grounding-dino-base",
+  "12bdfa3120f3e7ec7b434d90674b3396eccf88eb"
+ ],
+ "label_map_status": "Bangladesh blocks (rsud20k, bangladeshi-native, poribohon) FROZEN 2026-12-25 with the taxonomy, approved by the user. bmd45 block is still a DRAFT (entries marked ?).",
+ "prompts_version": "v1 (FROZEN 2026-12-25, approved by the user; never edit, add v2 instead)",
+ "transformers": "5.27.0",
+ "ultralytics": "8.4.230",
+ "seconds": 2727,
+ "commit": "0f0bee0b1f12a0ed4fd99ea9271a8b7ec0c99d99"
+}
