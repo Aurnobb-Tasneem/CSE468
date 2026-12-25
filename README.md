@@ -1,5 +1,5 @@
 # Is it the word or the object?
-### Decomposing open-vocabulary detector failures on South Asian vehicles (CSE 553, NSU)
+### Decomposing open-vocabulary detector failures on South Asian vehicles (CSE 468, NSU)
 
 Open-vocabulary detectors (Grounding DINO, OWLv2, YOLO-World, YOLOE) do badly on Bangladeshi and Indian vehicles such as CNGs, legunas, easybikes and cycle rickshaws. This project asks **why**:
 - Does the model **not know the word** ("CNG", "leguna")? This is a lexical gap.
@@ -8,9 +8,10 @@ Open-vocabulary detectors (Grounding DINO, OWLv2, YOLO-World, YOLOE) do badly on
 We compare prompts that use the name, a name-free visual description, and an image exemplar, plus few-shot adaptation. The full protocol is in [CLAUDE.md](CLAUDE.md); progress is in [RESEARCH_LOG.md](RESEARCH_LOG.md).
 
 ## Demo (course checkpoint)
-Upload a traffic photo and compare, side by side, what a detector finds when prompted with:
-- **P0:** the vehicle's name;
-- **P2:** a name-free description you type;
+Upload a traffic photo, pick a vehicle (this fills in the prompts used in the experiments; you can edit them), and compare side by side what a detector finds when prompted with:
+- **P0:** the vehicle's local name, such as "CNG";
+- **P1:** a common English name, such as "auto rickshaw";
+- **P2:** a name-free description;
 - **P7:** a tight crop of one example vehicle (OWLv2 image-guided detection).
 
 ```
@@ -21,7 +22,7 @@ python -m venv .venv-ml
 ```
 - **No NVIDIA GPU:** install torch from `https://download.pytorch.org/whl/cpu` instead. The demo runs on CPU, just slower (a few seconds per model).
 - **Colab:** run the same three install commands, then start the demo with `python demo/app.py --share` for a public link.
-- The first run downloads model weights (about 1–2 GB) from Hugging Face and Ultralytics.
+- The first run downloads model weights (about 1–2 GB, plus about 0.6 GB the first time you use YOLOE) from Hugging Face and Ultralytics.
 
 Tips:
 - Crop the exemplar **tightly** around one vehicle. Another object inside the crop can become the query instead.
@@ -36,6 +37,8 @@ Heavy runs go to Kaggle GPUs via `kaggle/push.py`. It bundles `src/` with the co
 | `src/e0_coco.py` | E0 sanity check on COCO (passed, see `docs/e0_reference.md`) |
 | `src/yolo_data.py`, `src/audit.py` | Dataset loading (RSUD20K, BNVD, Poribohon-BD) and the data audit |
 | `src/tokenizer_check.py`, `src/name_freq.py`, `src/appearance_sim.py` | Familiarity proxies |
+| `src/run_e1.py`, `src/e1_prompts.py`, `src/e1_exemplars.py` | E1: every prompt condition on one dataset |
+| `src/e2_decompose.py`, `src/e2_summary.py`, `src/plots/e2_figures.py` | E2: lexical gain, visual gap, confidence intervals, figures |
 | `src/p2_kit.py` | Crops and checker for the P2 descriptions (written by two AI models from training crops) |
 | `docs/` | Taxonomy, decisions, related work, venues, GPU log |
 
@@ -43,4 +46,4 @@ Heavy runs go to Kaggle GPUs via `kaggle/push.py`. It bundles `src/` with the co
 We do not redistribute data. Datasets are attached on Kaggle from their original uploads: RSUD20K (CC BY-NC 4.0), BNVD (license unconfirmed), Poribohon-BD (CC BY 4.0).
 
 ## AI assistance
-Code, experiment runs and the research log were produced with Claude Code (Anthropic) under the group's direction. `RESEARCH_LOG.md` records what was done. The name-free P2 descriptions were written by two AI models (Claude Opus and Claude Sonnet) from anonymised training crops, not by people.
+Code, experiment runs and the research log were produced with Claude Code (Anthropic) under the student's direction. `RESEARCH_LOG.md` records what was done. The name-free P2 descriptions were written by two AI models (Claude Opus and Claude Sonnet) from anonymised training crops, not by people.
