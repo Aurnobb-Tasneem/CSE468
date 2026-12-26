@@ -26,7 +26,7 @@ python -m venv .venv-ml
 
 Tips:
 - Crop the exemplar **tightly** around one vehicle. Another object inside the crop can become the query instead.
-- Exemplar scores bunch near 1, so the P7 threshold slider starts at 0.97.
+- P7 shows the best N matches (default 3) instead of using a score threshold, because each exemplar's scores sit in a different range. It always draws N boxes, even if the vehicle is not in the photo.
 
 ## Running experiments
 Heavy runs go to Kaggle GPUs via `kaggle/push.py`. It bundles `src/` with the commit hash, attaches datasets, waits for a free GPU slot, downloads results into `results/<run_id>/`, and logs GPU time in `docs/gpu_log.md`. Each script's docstring says how to run it.

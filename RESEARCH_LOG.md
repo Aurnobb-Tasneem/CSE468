@@ -434,3 +434,10 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - **For E2D:** the baseline to beat is the better of P1 and the exemplars, not P0.
 - `src/e2_summary.py` now reports both exemplar detectors, the P1 comparison and the share per detector. Course report corrected (abstract, 4.1, 4.2, 5, 8).
 - **Next:** user reviews the report. Open: India (E4), few-shot (E3), E2D (E6). Weekly novelty check due 2026-12-28.
+
+## 2026-12-26 (later): demo checked for the course presentation
+- **Ran:** the demo on one wide street photo (BMD-45 `250973.png`, 1920x1080), through its API with all five detectors, and once through the browser page with OWLv2. All ran without errors.
+- **Problem found:** the P7 panel used a fixed score threshold (0.97), but each exemplar's scores sit in a different range. One crop gave 20 boxes and another gave none.
+- **Fix:** the slider now shows the best N matches (default 3). With nine single exemplars on this photo, the top match was a labelled three-wheeler (IoU >= 0.6) for seven. This is a demo check on one photo, not a result.
+- **Not affected:** E1/E2 numbers, which use AP over all scores and no threshold.
+- **Not tested:** CPU-only run, Colab.

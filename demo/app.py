@@ -35,12 +35,12 @@ def get(name):
     return _cache[name]
 
 
-def draw(image, boxes, scores, thr, color):
+def draw(image, boxes, scores, thr, color, top=None):
     keep = scores >= thr
     boxes, scores = torch.as_tensor(boxes[keep]).float(), torch.as_tensor(scores[keep]).float()
     if len(boxes):
         k = torchvision.ops.nms(boxes, scores, 0.5)  # wrappers return raw overlapping candidates
-        boxes, scores = boxes[k], scores[k]
+        boxes, scores = boxes[k][:top], scores[k][:top]  # nms sorts best first
     out = image.copy()
     d = ImageDraw.Draw(out)
     for (x1, y1, x2, y2), s in zip(boxes.tolist(), scores.tolist()):
@@ -54,7 +54,7 @@ def fill(vehicle):
     return e["P0"], e["P1"], e["P2"]["opus"]
 
 
-def run(image, model, name, english, description, exemplar, thr_text, thr_ex):
+def run(image, model, name, english, description, exemplar, thr_text, top_ex):
     if image is None:
         raise gr.Error("Upload a traffic image first.")
     image = image.convert("RGB")
@@ -71,8 +71,8 @@ def run(image, model, name, english, description, exemplar, thr_text, thr_ex):
         outs.append(img)
     if exemplar is not None:
         b, s, _ = get("owlv2").predict_exemplars(image, [exemplar.convert("RGB")])
-        img, n = draw(image, b, s, thr_ex, "green")
-        notes.append(f"P7 exemplar (OWLv2): {n} box(es)")
+        img, n = draw(image, b, s, 0, "green", int(top_ex))
+        notes.append(f"P7 exemplar (OWLv2): best {n} match(es)")
     else:
         img = None
         notes.append("P7 exemplar: (no crop given)")
@@ -94,7 +94,8 @@ with gr.Blocks(title="Word or object?") as app:
         description = gr.Textbox(fill("CNG")[2], label="P2: visual description, no name (max ~14 words)")
     with gr.Row():
         thr_text = gr.Slider(0.05, 0.9, value=0.25, step=0.01, label="Score threshold (P0 / P1 / P2)")
-        thr_ex = gr.Slider(0.8, 1.0, value=0.97, step=0.001, label="Score threshold (P7; exemplar scores bunch near 1)")
+        # A count, not a threshold: each exemplar's scores sit in a different range.
+        top_ex = gr.Slider(1, 20, value=3, step=1, label="P7: show the best N matches (always shows N, even if the vehicle is absent)")
     go = gr.Button("Detect", variant="primary")
     with gr.Row():
         o0, o1 = gr.Image(label="P0: local name"), gr.Image(label="P1: common English name")
@@ -102,7 +103,7 @@ with gr.Blocks(title="Word or object?") as app:
         o2, o7 = gr.Image(label="P2: description"), gr.Image(label="P7: exemplar")
     summary = gr.Textbox(label="Summary")
     vehicle.change(fill, vehicle, [name, english, description])
-    go.click(run, [image, model, name, english, description, exemplar, thr_text, thr_ex], [o0, o1, o2, o7, summary])
+    go.click(run, [image, model, name, english, description, exemplar, thr_text, top_ex], [o0, o1, o2, o7, summary])
 
 if __name__ == "__main__":
     app.launch(share="--share" in sys.argv)
