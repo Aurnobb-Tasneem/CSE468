@@ -101,6 +101,7 @@
 <ul>
 <li><b>Name and appearance overlap.</b> Every rare-named class except microbus also looks unfamiliar, so the two causes cannot be fully separated with these classes.</li>
 <li><b>Development data only.</b> The final test split is still locked, and the CIs are not corrected for testing many combinations.</li>
+<li><b>Trained detector scored slightly high.</b> Its best training epoch was chosen on the same development images it is scored on. Compared with the last epoch, this adds up to 1.6 AP (RSUD20K), 0.3 (BNVD) and 0 (Poribohon-BD). Subtracting this changes no detector's median share of the gap for rare names by more than 1.4 percentage points.</li>
 <li><b>Descriptions written by AI models.</b> With one group member, two AI models (Claude Opus and Claude Sonnet) wrote the P2 descriptions from anonymised training images. People might describe the vehicles differently.</li>
 <li><b>Small classes.</b> Some classes have only about 50 examples or fewer, so their intervals are wide.</li>
 <li><b>Example images were tested on two detectors only.</b> The other three were run with text only. OWLv2 receives a cropped vehicle and YOLOE the whole photo with a box, as each model requires.</li>

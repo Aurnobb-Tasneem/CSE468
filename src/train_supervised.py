@@ -7,7 +7,7 @@ Run (Kaggle GPU; ask the user first if the estimate is over 2 GPU-hours):
       --weights yolo11m.pt --epochs 50 --out results/{run_id}
   # our splits: --train-split "" --train-file splits/bnvd/fewshot_pool.txt --dev-split "" --dev-file splits/bnvd/dev.txt
 Training uses the dataset's own labels; predictions are mapped to shared classes for scoring.
-Out: predictions_dev.json.gz, metrics.csv, ultralytics_val.csv (cross-check), train/ (Ultralytics results.csv, args.yaml, best.pt not kept), meta.json
+Out: predictions_dev.json.gz, metrics.csv, ultralytics_val.csv (cross-check), train/ (Ultralytics results.csv, args.yaml, weights/best.pt and last.pt), meta.json
 """
 import argparse
 import csv
@@ -117,10 +117,12 @@ def main():
                         "supervised", c, n_gt[c], *(round(float(x), 3) for x in ci[c])])
     keep = out / "train"
     keep.mkdir(exist_ok=True)
-    for f in ("results.csv", "args.yaml"):
+    (keep / "weights").mkdir(exist_ok=True)
+    # Both checkpoints: best.pt is picked on dev, so dev AP from it is slightly optimistic; last.pt is not picked.
+    for f in ("results.csv", "args.yaml", "weights/best.pt", "weights/last.pt"):
         if (work / "train" / f).exists():
             shutil.copy(work / "train" / f, keep / f)
-    shutil.rmtree(work)  # weights and image lists are not kept (licensed data paths, large files)
+    shutil.rmtree(work)  # image lists are not kept (licensed data paths)
     import ultralytics
     commit = ROOT / "COMMIT"
     (out / "meta.json").write_text(json.dumps({

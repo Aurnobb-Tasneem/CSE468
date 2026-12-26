@@ -441,3 +441,9 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - **Fix:** the slider now shows the best N matches (default 3). With nine single exemplars on this photo, the top match was a labelled three-wheeler (IoU >= 0.6) for seven. This is a demo check on one photo, not a result.
 - **Not affected:** E1/E2 numbers, which use AP over all scores and no threshold.
 - **Not tested:** CPU-only run, Colab.
+
+## 2026-12-26 (later): two problems with the supervised upper bound (raised by the user, confirmed)
+- **Weights were not kept.** `src/train_supervised.py` deleted them after scoring dev, so no upper-bound model can be scored on test. Retraining all four takes about 10.3 GPU-h (`train_seconds` in the four `meta.json`: RSUD20K 3.52, BNVD 4.49, Poribohon 1.57, BMD-45 0.72), plus setup and scoring. **Needs the user's OK.** The script now keeps `best.pt` and `last.pt` (gitignored); this change is compiled but not yet run.
+- **Checkpoint chosen on dev.** Ultralytics picks `best.pt` on the dev images we then score, so AP_sup is optimistic. Best minus last epoch, overall dev mAP50-95 (`train/results.csv`): RSUD20K 1.64, BNVD 0.28, Poribohon 0, BMD-45 0. This is an estimate of the size, not an exact bias, and single classes may differ more.
+- **Effect on E2:** subtracting these amounts from every class's AP_sup moves the median lexical share per detector, rare names, by at most 1.4 points (RSUD20K OWLv2 full 0.368 to 0.381). The H1 reading does not change. E2 files are left as they are.
+- **Open decision:** which checkpoint the final test numbers use. Proposal: `last.pt`, fixed before the test split is unlocked, because no dev image influences the choice.
