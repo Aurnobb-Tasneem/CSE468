@@ -22,6 +22,7 @@ python -m venv .venv-ml
 .venv-ml\Scripts\pip install -r requirements.txt
 .venv-ml\Scripts\python demo\app.py            # then open http://127.0.0.1:7860
 ```
+- **Speed on CPU:** about 15 seconds (YOLOE) to 1 minute (OWLv2 with an example image) per click on our laptop.
 - **NVIDIA GPU (faster):** in the second command use `torch==2.14.1+cu130 torchvision==0.29.1+cu130` and `https://download.pytorch.org/whl/cu130`.
 - **Linux / macOS (not tested):** use `.venv-ml/bin/` instead of `.venv-ml\Scripts\`, and `/` in paths.
 - **Colab (not tested):** run `pip install -r requirements.txt`, then `python demo/app.py --share` for a public link.

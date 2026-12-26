@@ -453,3 +453,8 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - **Correct count** (IoU >= 0.6): the top match was the LCV for six exemplars, the labelled Three-wheeler for one, and neither for two.
 - **So on this photo** every prompt also marks vehicles of other classes. The switch to best-N in the demo still stands (a fixed cutoff gave 0 to 20 boxes), but this photo is not evidence that P7 finds auto rickshaws.
 - E1/E2 numbers are not affected: they are scored against dataset labels, and this photo is not part of them.
+
+## 2026-12-26 (later): setup instructions tested in a clean environment
+- **Gap fixed:** `clip` (Ultralytics fork, needed by YOLO-World and YOLOE) was missing from `requirements.txt`; now pinned to the installed commit. README setup rewritten, with a check step.
+- **Tested:** fresh Python 3.13 environment on Windows, CPU-only torch, installed from `requirements.txt`; `pip check` clean; `test_evaluate.py` and `test_e2.py` pass; the demo function runs on CPU with OWLv2 (58 s) and YOLOE (14 s), with the same box counts as on the GPU.
+- **Not tested:** downloading the weights from scratch (they were already cached), Linux, macOS, Colab.
