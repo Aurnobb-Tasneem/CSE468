@@ -5,7 +5,7 @@ Open-vocabulary detectors (Grounding DINO, OWLv2, YOLO-World, YOLOE) do badly on
 - Does the model **not know the word** ("CNG", "leguna")? This is a lexical gap.
 - Or has it **never seen the object**? This is a visual gap.
 
-We compare prompts that use the name, a name-free visual description, and an image exemplar, plus few-shot adaptation. The full protocol is in [CLAUDE.md](CLAUDE.md); progress is in [RESEARCH_LOG.md](RESEARCH_LOG.md).
+We compare prompts that use the name, a name-free visual description and an image exemplar. Few-shot training and the Indian data are planned but not done yet. The full protocol is in [CLAUDE.md](CLAUDE.md); progress is in [RESEARCH_LOG.md](RESEARCH_LOG.md).
 
 ## Demo (course checkpoint)
 Upload a traffic photo, pick a vehicle (this fills in the prompts used in the experiments; you can edit them), and compare side by side what a detector finds when prompted with:
@@ -14,19 +14,29 @@ Upload a traffic photo, pick a vehicle (this fills in the prompts used in the ex
 - **P2:** a name-free description;
 - **P7:** a tight crop of one example vehicle (OWLv2 image-guided detection).
 
+### Setup
+You need Python 3.13 and [git](https://git-scm.com/). Run these from the project folder (Windows PowerShell):
 ```
 python -m venv .venv-ml
-.venv-ml\Scripts\pip install torch==2.14.1+cu130 torchvision==0.29.1+cu130 --index-url https://download.pytorch.org/whl/cu130
+.venv-ml\Scripts\pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cpu
 .venv-ml\Scripts\pip install -r requirements.txt
 .venv-ml\Scripts\python demo\app.py            # then open http://127.0.0.1:7860
 ```
-- **No NVIDIA GPU:** install torch from `https://download.pytorch.org/whl/cpu` instead. The demo runs on CPU, just slower (a few seconds per model).
-- **Colab:** run the same three install commands, then start the demo with `python demo/app.py --share` for a public link.
+- **NVIDIA GPU (faster):** in the second command use `torch==2.14.1+cu130 torchvision==0.29.1+cu130` and `https://download.pytorch.org/whl/cu130`.
+- **Linux / macOS (not tested):** use `.venv-ml/bin/` instead of `.venv-ml\Scripts\`, and `/` in paths.
+- **Colab (not tested):** run `pip install -r requirements.txt`, then `python demo/app.py --share` for a public link.
 - The first run downloads model weights (about 1–2 GB, plus about 0.6 GB the first time you use YOLOE) from Hugging Face and Ultralytics.
 
 Tips:
 - Crop the exemplar **tightly** around one vehicle. Another object inside the crop can become the query instead.
 - P7 shows the best N matches (default 3) instead of using a score threshold, because each exemplar's scores sit in a different range. It always draws N boxes, even if the vehicle is not in the photo.
+
+### Check that it works
+```
+.venv-ml\Scripts\python tests\test_evaluate.py    # AP scoring; no model needed
+.venv-ml\Scripts\python tests\test_e2.py          # gap calculation; no model needed
+```
+Each finishes without an error if the setup is correct.
 
 ## Running experiments
 Heavy runs go to Kaggle GPUs via `kaggle/push.py`. It bundles `src/` with the commit hash, attaches datasets, waits for a free GPU slot, downloads results into `results/<run_id>/`, and logs GPU time in `docs/gpu_log.md`. Each script's docstring says how to run it.

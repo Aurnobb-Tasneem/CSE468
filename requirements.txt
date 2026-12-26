@@ -18,3 +18,4 @@ matplotlib==3.11.2
 gradio==6.33.0
 kaggle==2.2.5
 accelerate==1.16.0  # splits the 7B VLM (P3/E6) across GPUs / CPU on Kaggle
+clip @ git+https://github.com/ultralytics/CLIP.git@7ffa84b3bfa40c42ecc1c77147a855e69cb2dd40  # text encoder/tokenizer for YOLO-World and YOLOE; needs git
