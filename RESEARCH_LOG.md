@@ -447,3 +447,9 @@ Dated entries: what ran, results (with links to result files), interpretation, o
 - **Checkpoint chosen on dev.** Ultralytics picks `best.pt` on the dev images we then score, so AP_sup is optimistic. Best minus last epoch, overall dev mAP50-95 (`train/results.csv`): RSUD20K 1.64, BNVD 0.28, Poribohon 0, BMD-45 0. This is an estimate of the size, not an exact bias, and single classes may differ more.
 - **Effect on E2:** subtracting these amounts from every class's AP_sup moves the median lexical share per detector, rare names, by at most 1.4 points (RSUD20K OWLv2 full 0.368 to 0.381). The H1 reading does not change. E2 files are left as they are.
 - **Open decision:** which checkpoint the final test numbers use. Proposal: `last.pt`, fixed before the test split is unlocked, because no dev image influences the choice.
+
+## 2026-12-26 (later): correction to the demo check (spotted by the user)
+- **Wrong above:** "the top match was a labelled three-wheeler for seven" of nine exemplars. In BMD-45 `250973.png` only the small yellow auto rickshaw is labelled Three-wheeler. The large orange box vehicle is labelled **LCV** (light commercial vehicle).
+- **Correct count** (IoU >= 0.6): the top match was the LCV for six exemplars, the labelled Three-wheeler for one, and neither for two.
+- **So on this photo** every prompt also marks vehicles of other classes. The switch to best-N in the demo still stands (a fixed cutoff gave 0 to 20 boxes), but this photo is not evidence that P7 finds auto rickshaws.
+- E1/E2 numbers are not affected: they are scored against dataset labels, and this photo is not part of them.
